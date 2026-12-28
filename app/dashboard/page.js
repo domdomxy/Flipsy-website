@@ -36,6 +36,7 @@ export default async function Dashboard({ searchParams }) {
               ? <img src={`https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=128`} alt="" />
               : <span className="avatar">{g.name[0]}</span>}
             <h3>{g.name}</h3>
+            {(g.owner || (BigInt(g.permissions) & 0x8n) !== 0n) && <p><a href={`/dashboard/${g.id}/prefix`}>Manage</a></p>}
             <a href={`https://discord.com/oauth2/authorize?client_id=${process.env.NEXT_PUBLIC_CLIENT_ID}&scope=bot+applications.commands&guild_id=${g.id}`}>Add Flipsy</a>
           </article>
         ))}

@@ -81,3 +81,6 @@ body::after { content:''; position:fixed; inset:0; z-index:-1; pointer-events:no
 .servers { display:grid; grid-template-columns:repeat(auto-fill,minmax(14rem,1fr)); gap:1rem; }
 .servers article { background:var(--panel); border-radius:1rem; padding:1.25rem; }
 .servers img { width:4rem; height:4rem; border-radius:1rem; }
+.card { background:var(--panel); border-radius:1.25rem; padding:1.5rem; max-width:34rem; }
+.card .actions { justify-content:flex-start; }
+button.button { font:inherit; font-weight:600; border:0; cursor:pointer; }
