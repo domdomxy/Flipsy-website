@@ -1,0 +1,932 @@
+[
+ {
+  "name": "warn",
+  "category": "moderation",
+  "description": "Warn a member and keep it on record."
+ },
+ {
+  "name": "warnings",
+  "category": "moderation",
+  "description": "See a member's warnings."
+ },
+ {
+  "name": "warnings remove",
+  "category": "moderation",
+  "description": "Delete one warning by its number."
+ },
+ {
+  "name": "warnings clear",
+  "category": "moderation",
+  "description": "Delete all of a member's warnings."
+ },
+ {
+  "name": "remind",
+  "category": "utility",
+  "description": "Get a reminder later."
+ },
+ {
+  "name": "remind list",
+  "category": "utility",
+  "description": "See your waiting reminders."
+ },
+ {
+  "name": "remind cancel",
+  "category": "utility",
+  "description": "Cancel one of your reminders."
+ },
+ {
+  "name": "ban",
+  "category": "moderation",
+  "description": "Ban a user and delete their last 24 hours of messages."
+ },
+ {
+  "name": "softban",
+  "category": "moderation",
+  "description": "Ban a user for a set time. They are unbanned automatically."
+ },
+ {
+  "name": "unban",
+  "category": "moderation",
+  "description": "Lift a ban, using the user's ID."
+ },
+ {
+  "name": "kick",
+  "category": "moderation",
+  "description": "Kick a member out of the server. They can rejoin with an invite."
+ },
+ {
+  "name": "timeout",
+  "category": "moderation",
+  "description": "Time out a member for a set time using a Discord timeout."
+ },
+ {
+  "name": "untimeout",
+  "category": "moderation",
+  "description": "End a member's timeout early so they can talk again."
+ },
+ {
+  "name": "mute",
+  "category": "moderation",
+  "description": "Give a member the Muted role, for a set time or until unmuted."
+ },
+ {
+  "name": "unmute",
+  "category": "moderation",
+  "description": "Take the Muted role off a member."
+ },
+ {
+  "name": "role",
+  "category": "moderation",
+  "description": "Give a role to a member, or take one away."
+ },
+ {
+  "name": "role add",
+  "category": "moderation",
+  "description": "Give a role to a member."
+ },
+ {
+  "name": "role remove",
+  "category": "moderation",
+  "description": "Take a role from a member."
+ },
+ {
+  "name": "restore",
+  "category": "moderation",
+  "description": "Give back the roles a member had before leaving, a kick or a ban."
+ },
+ {
+  "name": "modlog",
+  "category": "moderation",
+  "description": "Choose where moderation logs go and what gets logged."
+ },
+ {
+  "name": "status",
+  "category": "moderation",
+  "description": "See which server features are on, and change them."
+ },
+ {
+  "name": "modlog status",
+  "category": "moderation",
+  "description": "Show the log channel and enabled log types."
+ },
+ {
+  "name": "modlog reset",
+  "category": "moderation",
+  "description": "Remove the log channel and enable every log type again."
+ },
+ {
+  "name": "modlog enable",
+  "category": "moderation",
+  "description": "Turn on one log type, or all of them."
+ },
+ {
+  "name": "modlog disable",
+  "category": "moderation",
+  "description": "Turn off one log type, or all of them."
+ },
+ {
+  "name": "clear",
+  "category": "moderation",
+  "description": "Delete 1 to 100 recent messages here. Pinned messages are kept."
+ },
+ {
+  "name": "lock",
+  "category": "moderation",
+  "description": "Stop @everyone from sending messages in a channel."
+ },
+ {
+  "name": "unlock",
+  "category": "moderation",
+  "description": "Let @everyone send messages in a locked channel again."
+ },
+ {
+  "name": "cooldown",
+  "category": "moderation",
+  "description": "Check, set or reset a channel's slowmode."
+ },
+ {
+  "name": "calc",
+  "category": "utility",
+  "description": "Calculate something. Understands 8k, 3e4, brackets and powers."
+ },
+ {
+  "name": "prefix",
+  "category": "utility",
+  "description": "Show or change the prefix used for text commands."
+ },
+ {
+  "name": "poll",
+  "category": "utility",
+  "description": "Create a poll. Answers are separated with |, or leave them out for Yes and No."
+ },
+ {
+  "name": "endpoll",
+  "category": "utility",
+  "description": "End one of the bot's polls early."
+ },
+ {
+  "name": "translate",
+  "category": "utility",
+  "description": "Translate text or a replied message. The source language is detected."
+ },
+ {
+  "name": "snipe",
+  "category": "utility",
+  "description": "Show the last message deleted in this channel (kept for 10 minutes)."
+ },
+ {
+  "name": "snipe list",
+  "category": "utility",
+  "description": "Browse recently deleted messages in this channel."
+ },
+ {
+  "name": "snipe clear",
+  "category": "utility",
+  "description": "Forget this channel's deleted messages."
+ },
+ {
+  "name": "tz",
+  "category": "utility",
+  "description": "Show a member's location, time zone and local time."
+ },
+ {
+  "name": "tz set",
+  "category": "utility",
+  "description": "Set your location and time zone."
+ },
+ {
+  "name": "tz remove",
+  "category": "utility",
+  "description": "Delete your saved location and time zone."
+ },
+ {
+  "name": "tz list",
+  "category": "utility",
+  "description": "List members who have set a time zone."
+ },
+ {
+  "name": "tag",
+  "category": "utility",
+  "description": "Send a saved message."
+ },
+ {
+  "name": "tag create",
+  "category": "utility",
+  "description": "Save a new plain text tag."
+ },
+ {
+  "name": "tag embed",
+  "category": "utility",
+  "description": "Save a new embed tag."
+ },
+ {
+  "name": "tag edit",
+  "category": "utility",
+  "description": "Change a tag's text."
+ },
+ {
+  "name": "tag set",
+  "category": "utility",
+  "description": "Customize a tag's embed: title, color, footer, images and more."
+ },
+ {
+  "name": "tag delete",
+  "category": "utility",
+  "description": "Delete a tag and the triggers that use it."
+ },
+ {
+  "name": "tag list",
+  "category": "utility",
+  "description": "List this server's tags."
+ },
+ {
+  "name": "trigger",
+  "category": "utility",
+  "description": "Open the trigger menu to list or add react/reply triggers."
+ },
+ {
+  "name": "trigger reply",
+  "category": "utility",
+  "description": "Reply with a message when a phrase is said."
+ },
+ {
+  "name": "trigger tag",
+  "category": "utility",
+  "description": "Send a tag when a phrase is said."
+ },
+ {
+  "name": "trigger react",
+  "category": "utility",
+  "description": "React with an emoji when a phrase is said."
+ },
+ {
+  "name": "trigger delete",
+  "category": "utility",
+  "description": "Remove a phrase's reaction and reply."
+ },
+ {
+  "name": "servers",
+  "category": "utility",
+  "description": "Bot owner only: browse, search, leave or blacklist the bot's servers."
+ },
+ {
+  "name": "blacklist",
+  "category": "utility",
+  "description": "Bot owner only: show blacklisted users and servers."
+ },
+ {
+  "name": "blacklist list",
+  "category": "utility",
+  "description": "Bot owner only: show blacklisted users and servers."
+ },
+ {
+  "name": "blacklist user",
+  "category": "utility",
+  "description": "Bot owner only: block a user from using the bot."
+ },
+ {
+  "name": "blacklist server",
+  "category": "utility",
+  "description": "Bot owner only: block a server and leave it."
+ },
+ {
+  "name": "blacklist remove",
+  "category": "utility",
+  "description": "Bot owner only: unblock a user or server."
+ },
+ {
+  "name": "giveaway",
+  "category": "utility",
+  "description": "Show the giveaways that are running."
+ },
+ {
+  "name": "giveaway start",
+  "category": "utility",
+  "description": "Start a giveaway that members enter with a button."
+ },
+ {
+  "name": "giveaway end",
+  "category": "utility",
+  "description": "End a giveaway now and draw the winners."
+ },
+ {
+  "name": "giveaway reroll",
+  "category": "utility",
+  "description": "Draw new winners for an ended giveaway."
+ },
+ {
+  "name": "giveaway cancel",
+  "category": "utility",
+  "description": "Delete a running giveaway without drawing winners."
+ },
+ {
+  "name": "daily",
+  "category": "economy",
+  "description": "Claim your daily noodles. Claim every day to build a streak."
+ },
+ {
+  "name": "pot",
+  "category": "economy",
+  "description": "Start a midnight pot and cook for a customer together."
+ },
+ {
+  "name": "pot guide",
+  "category": "economy",
+  "description": "How the Midnight Pot works."
+ },
+ {
+  "name": "pot pantry",
+  "category": "economy",
+  "description": "See which ingredients fit each craving."
+ },
+ {
+  "name": "pot book",
+  "category": "economy",
+  "description": "See the customers you have served."
+ },
+ {
+  "name": "cook",
+  "category": "economy",
+  "description": "Cook a dish for noodles."
+ },
+ {
+  "name": "balance",
+  "category": "economy",
+  "description": "See a member's noodles, rank and daily streak."
+ },
+ {
+  "name": "inventory",
+  "category": "economy",
+  "description": "See what you own: weapons, trophies, tools, cosmetics and dishes."
+ },
+ {
+  "name": "recipes",
+  "category": "economy",
+  "description": "Open your recipe book."
+ },
+ {
+  "name": "shop",
+  "category": "economy",
+  "description": "Browse and buy weapons, kitchen tools, and rank card or leaderboard cosmetics."
+ },
+ {
+  "name": "use",
+  "category": "economy",
+  "description": "Equip a weapon, background or frame you own."
+ },
+ {
+  "name": "item",
+  "category": "economy",
+  "description": "See everything about a shop item or an animal."
+ },
+ {
+  "name": "buy",
+  "category": "economy",
+  "description": "Buy an item without opening the shop."
+ },
+ {
+  "name": "give",
+  "category": "economy",
+  "description": "Give some of your noodles to someone."
+ },
+ {
+  "name": "economyrules",
+  "category": "economy",
+  "description": "Read the economy rules and how-to-play guide."
+ },
+ {
+  "name": "cooldowns",
+  "category": "economy",
+  "description": "See your cooldowns and daily cooking goal."
+ },
+ {
+  "name": "tasks",
+  "category": "economy",
+  "description": "View and claim rewards for daily, weekly, and monthly economy tasks."
+ },
+ {
+  "name": "reminders",
+  "category": "economy",
+  "description": "Enable or disable cooldown reminders for economy commands."
+ },
+ {
+  "name": "deliver",
+  "category": "economy",
+  "description": "Deliver an order for noodles. Further places pay more and take longer."
+ },
+ {
+  "name": "coinflip",
+  "category": "economy",
+  "description": "Bet noodles on a coin flip."
+ },
+ {
+  "name": "gift",
+  "category": "economy",
+  "description": "Bot owner only: give noodles to a member."
+ },
+ {
+  "name": "take",
+  "category": "economy",
+  "description": "Bot owner only: remove noodles from a member."
+ },
+ {
+  "name": "slots",
+  "category": "economy",
+  "description": "Spin the noodle slot machine."
+ },
+ {
+  "name": "blackjack",
+  "category": "economy",
+  "description": "Play blackjack against the dealer."
+ },
+ {
+  "name": "hunt",
+  "category": "economy",
+  "description": "Go hunting: aim with the buttons and shoot."
+ },
+ {
+  "name": "profile",
+  "category": "economy",
+  "description": "See a member's levels, noodles, gear, kitchen and trophies."
+ },
+ {
+  "name": "roulette",
+  "category": "economy",
+  "description": "Bet on the roulette wheel."
+ },
+ {
+  "name": "trade",
+  "category": "economy",
+  "description": "Offer a weapon or trophy to a member for noodles."
+ },
+ {
+  "name": "rich",
+  "category": "economy",
+  "description": "See who has the most noodles."
+ },
+ {
+  "name": "rank",
+  "category": "levels",
+  "description": "Show the level, XP and server rank of you or another member."
+ },
+ {
+  "name": "leaderboard",
+  "category": "levels",
+  "description": "Show the rank or economy leaderboard, 10 per page."
+ },
+ {
+  "name": "levels",
+  "category": "levels",
+  "description": "Manage the XP system: turn it on, off or check it."
+ },
+ {
+  "name": "levels enable",
+  "category": "levels",
+  "description": "Turn on XP earning and level-up messages."
+ },
+ {
+  "name": "levels disable",
+  "category": "levels",
+  "description": "Pause XP earning. Saved progress is kept."
+ },
+ {
+  "name": "levelreward",
+  "category": "levels",
+  "description": "Manage the roles given when members reach a level."
+ },
+ {
+  "name": "levelreward add",
+  "category": "levels",
+  "description": "Give a role automatically at a chosen level."
+ },
+ {
+  "name": "levelreward remove",
+  "category": "levels",
+  "description": "Delete one or all role rewards from a level."
+ },
+ {
+  "name": "levelreward list",
+  "category": "levels",
+  "description": "List every level that has a role reward."
+ },
+ {
+  "name": "play",
+  "category": "music",
+  "description": "Play a song in your voice channel, or add it to the queue."
+ },
+ {
+  "name": "pause",
+  "category": "music",
+  "description": "Pause the current song."
+ },
+ {
+  "name": "resume",
+  "category": "music",
+  "description": "Continue a paused song."
+ },
+ {
+  "name": "skip",
+  "category": "music",
+  "description": "Skip to the next song in the queue."
+ },
+ {
+  "name": "stop",
+  "category": "music",
+  "description": "Clear the queue and leave the voice channel."
+ },
+ {
+  "name": "queue",
+  "category": "music",
+  "description": "Show the song playing now and what comes next."
+ },
+ {
+  "name": "tts",
+  "category": "voice",
+  "description": "Say something in your voice channel with text to speech."
+ },
+ {
+  "name": "tts join",
+  "category": "voice",
+  "description": "Bring the bot into your voice channel."
+ },
+ {
+  "name": "tts leave",
+  "category": "voice",
+  "description": "Make the bot leave the voice channel."
+ },
+ {
+  "name": "tts skip",
+  "category": "voice",
+  "description": "Skip the line being said."
+ },
+ {
+  "name": "tts voice",
+  "category": "voice",
+  "description": "Choose the voice that reads your messages."
+ },
+ {
+  "name": "tts voices",
+  "category": "voice",
+  "description": "List the available voices for a language."
+ },
+ {
+  "name": "tts speed",
+  "category": "voice",
+  "description": "Change how fast your messages are read."
+ },
+ {
+  "name": "tts pitch",
+  "category": "voice",
+  "description": "Make your reading voice deeper or higher."
+ },
+ {
+  "name": "tts reset",
+  "category": "voice",
+  "description": "Reset your voice, speed and pitch."
+ },
+ {
+  "name": "tts settings",
+  "category": "voice",
+  "description": "Show your speech settings and the server's."
+ },
+ {
+  "name": "tts channel",
+  "category": "voice",
+  "description": "Pick a channel for the bot to join and read aloud, or none."
+ },
+ {
+  "name": "tts maxlength",
+  "category": "voice",
+  "description": "Set the longest message the bot will read."
+ },
+ {
+  "name": "tts names",
+  "category": "voice",
+  "description": "Say or skip the author's name when reading a channel."
+ },
+ {
+  "name": "tts toggle",
+  "category": "voice",
+  "description": "Turn text to speech on or off for this server."
+ },
+ {
+  "name": "tts defaultvoice",
+  "category": "voice",
+  "description": "Set the voice used by members without their own."
+ },
+ {
+  "name": "vc",
+  "category": "voice",
+  "description": "Show the control buttons for your voice channel."
+ },
+ {
+  "name": "vc name",
+  "category": "voice",
+  "description": "Rename your voice channel."
+ },
+ {
+  "name": "vc limit",
+  "category": "voice",
+  "description": "Limit how many people can join your channel."
+ },
+ {
+  "name": "vc lock",
+  "category": "voice",
+  "description": "Stop new people from joining your channel."
+ },
+ {
+  "name": "vc unlock",
+  "category": "voice",
+  "description": "Let people join your channel again."
+ },
+ {
+  "name": "vc hide",
+  "category": "voice",
+  "description": "Hide your channel from the channel list."
+ },
+ {
+  "name": "vc show",
+  "category": "voice",
+  "description": "Make your hidden channel visible again."
+ },
+ {
+  "name": "vc permit",
+  "category": "voice",
+  "description": "Let someone into your locked or hidden channel."
+ },
+ {
+  "name": "vc remove",
+  "category": "voice",
+  "description": "Disconnect someone from your channel and block them."
+ },
+ {
+  "name": "vc transfer",
+  "category": "voice",
+  "description": "Give your channel to someone in it."
+ },
+ {
+  "name": "vc claim",
+  "category": "voice",
+  "description": "Take over a channel whose owner has left."
+ },
+ {
+  "name": "vc reset",
+  "category": "voice",
+  "description": "Forget your saved channel name and limit."
+ },
+ {
+  "name": "vc setup",
+  "category": "voice",
+  "description": "Set up the channel people join to get their own."
+ },
+ {
+  "name": "vc disable",
+  "category": "voice",
+  "description": "Stop creating personal voice channels."
+ },
+ {
+  "name": "modlog add",
+  "category": "moderation",
+  "description": "Add a log channel, or change whether it shows public or private logs."
+ },
+ {
+  "name": "modlog remove",
+  "category": "moderation",
+  "description": "Stop sending moderation logs to a channel."
+ },
+ {
+  "name": "command",
+  "category": "moderation",
+  "description": "Show every command and whether it is enabled."
+ },
+ {
+  "name": "command list",
+  "category": "moderation",
+  "description": "Show every command and whether it is enabled."
+ },
+ {
+  "name": "command disable",
+  "category": "moderation",
+  "description": "Turn off a command or category, everywhere or in one channel."
+ },
+ {
+  "name": "command enable",
+  "category": "moderation",
+  "description": "Turn a command or category back on. Channel rules beat server rules."
+ },
+ {
+  "name": "command reset",
+  "category": "moderation",
+  "description": "Turn every command back on everywhere."
+ },
+ {
+  "name": "antiraid",
+  "category": "moderation",
+  "description": "Show whether very new accounts are kicked when they join."
+ },
+ {
+  "name": "antiraid on",
+  "category": "moderation",
+  "description": "Kick accounts younger than a set age when they join."
+ },
+ {
+  "name": "antiraid off",
+  "category": "moderation",
+  "description": "Stop kicking new accounts."
+ },
+ {
+  "name": "antispam",
+  "category": "moderation",
+  "description": "Show the anti-spam settings."
+ },
+ {
+  "name": "antispam on",
+  "category": "moderation",
+  "description": "Delete spam and time out whoever sends it."
+ },
+ {
+  "name": "antispam off",
+  "category": "moderation",
+  "description": "Stop checking messages for spam."
+ },
+ {
+  "name": "antispam limit",
+  "category": "moderation",
+  "description": "Set how many messages in how many seconds counts as spam."
+ },
+ {
+  "name": "antispam timeout",
+  "category": "moderation",
+  "description": "Set how long spammers are timed out."
+ },
+ {
+  "name": "antispam ignore",
+  "category": "moderation",
+  "description": "Ignore a channel or role, or watch it again."
+ },
+ {
+  "name": "lockdown",
+  "category": "moderation",
+  "description": "Stop members from talking in every public channel."
+ },
+ {
+  "name": "lockdown end",
+  "category": "moderation",
+  "description": "End the lockdown and restore the old permissions."
+ },
+ {
+  "name": "lockdown ignore",
+  "category": "moderation",
+  "description": "Keep channels or categories unlocked in lockdowns, or undo that."
+ },
+ {
+  "name": "ticket",
+  "category": "tickets",
+  "description": "Show open tickets and how to get help."
+ },
+ {
+  "name": "ticket setup",
+  "category": "tickets",
+  "description": "Set the staff role and post the Open a ticket button."
+ },
+ {
+  "name": "ticket panel",
+  "category": "tickets",
+  "description": "Edit the ticket panel, its categories and the new-ticket message."
+ },
+ {
+  "name": "ticket transcripts",
+  "category": "tickets",
+  "description": "Choose a private channel for transcripts of deleted tickets."
+ },
+ {
+  "name": "ticket disable",
+  "category": "tickets",
+  "description": "Stop members from opening new tickets."
+ },
+ {
+  "name": "ticket claim",
+  "category": "tickets",
+  "description": "Take charge of this ticket."
+ },
+ {
+  "name": "ticket unclaim",
+  "category": "tickets",
+  "description": "Release a claimed ticket for other staff."
+ },
+ {
+  "name": "ticket close",
+  "category": "tickets",
+  "description": "Close this ticket and hide it from the person who opened it."
+ },
+ {
+  "name": "ticket reopen",
+  "category": "tickets",
+  "description": "Reopen a closed ticket."
+ },
+ {
+  "name": "ticket delete",
+  "category": "tickets",
+  "description": "Save the transcript, then delete a closed ticket."
+ },
+ {
+  "name": "ticket add",
+  "category": "tickets",
+  "description": "Let another member into this ticket."
+ },
+ {
+  "name": "ticket remove",
+  "category": "tickets",
+  "description": "Take an added member out of this ticket."
+ },
+ {
+  "name": "help",
+  "category": "general",
+  "description": "Browse commands by category or look up a single command."
+ },
+ {
+  "name": "ping",
+  "category": "general",
+  "description": "Check how fast the bot is responding."
+ },
+ {
+  "name": "server",
+  "category": "general",
+  "description": "Show information about this server."
+ },
+ {
+  "name": "user",
+  "category": "general",
+  "description": "Show information about you or another user."
+ },
+ {
+  "name": "info",
+  "category": "general",
+  "description": "Show details about the bot, this server and uptime."
+ },
+ {
+  "name": "hug",
+  "category": "fun",
+  "description": "Give another member a warm hug."
+ },
+ {
+  "name": "slap",
+  "category": "fun",
+  "description": "Playfully slap another member."
+ },
+ {
+  "name": "poke",
+  "category": "fun",
+  "description": "Poke another member to get their attention."
+ },
+ {
+  "name": "pat",
+  "category": "fun",
+  "description": "Give another member a gentle headpat."
+ },
+ {
+  "name": "bonk",
+  "category": "fun",
+  "description": "Bonk another member for being silly."
+ },
+ {
+  "name": "highfive",
+  "category": "fun",
+  "description": "Give another member a crisp high-five."
+ },
+ {
+  "name": "cuddle",
+  "category": "fun",
+  "description": "Cuddle up with another member."
+ },
+ {
+  "name": "roast",
+  "category": "fun",
+  "description": "Hit another member with a lighthearted roast."
+ },
+ {
+  "name": "compliment",
+  "category": "fun",
+  "description": "Send another member a wholesome compliment."
+ },
+ {
+  "name": "ship",
+  "category": "fun",
+  "description": "Check the compatibility score between two members."
+ },
+ {
+  "name": "vibecheck",
+  "category": "fun",
+  "description": "Check a member's current vibe."
+ },
+ {
+  "name": "rps",
+  "category": "fun",
+  "description": "Challenge another member to Rock Paper Scissors."
+ },
+ {
+  "name": "duel",
+  "category": "fun",
+  "description": "Challenge another member to a playful noodle duel."
+ }
+]
