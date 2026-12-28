@@ -1,3 +1,4 @@
+import { cookies } from 'next/headers';
 import './globals.css';
 import ThemeToggle from '../components/ThemeToggle';
 
@@ -5,7 +6,8 @@ export const metadata = { title: 'Flipsy', description: 'One Discord bot for mod
 
 const initTheme = `try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}`;
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const signedIn = (await cookies()).has('token');
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -19,6 +21,9 @@ export default function RootLayout({ children }) {
             <a href="/#features">Features</a>
             <a href="/commands">Commands</a>
             <a href="/dashboard">Dashboard</a>
+            {signedIn
+              ? <a href="/api/logout">Sign out</a>
+              : <a href="/api/login">Sign in</a>}
             <ThemeToggle />
           </nav>
         </div>
