@@ -1,5 +1,4 @@
 import { cookies } from 'next/headers';
-import Modules from '../../components/Modules';
 
 async function discord(path, token) {
   const res = await fetch(`https://discord.com/api${path}`, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
@@ -36,15 +35,12 @@ export default async function Dashboard({ searchParams }) {
               ? <img src={`https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=128`} alt="" />
               : <span className="avatar">{g.name[0]}</span>}
             <h3>{g.name}</h3>
-            {(g.owner || (BigInt(g.permissions) & 0x8n) !== 0n) && <p><a href={`/dashboard/${g.id}/prefix`}>Manage</a></p>}
+            {(g.owner || (BigInt(g.permissions) & 0x8n) !== 0n) && <p><a href={`/dashboard/${g.id}`}>Manage</a></p>}
             <a href={`https://discord.com/oauth2/authorize?client_id=${process.env.NEXT_PUBLIC_CLIENT_ID}&scope=bot+applications.commands&guild_id=${g.id}`}>Add Flipsy</a>
           </article>
         ))}
       </div>
       {managed.length === 0 && <p>You have no server with the Manage Server permission.</p>}
-      <h2>Modules</h2>
-      <p>This is a preview. Changes are not saved yet.</p>
-      <Modules />
     </main>
   );
 }

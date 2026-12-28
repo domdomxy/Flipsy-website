@@ -20,18 +20,11 @@ export default async function Prefix({ params, searchParams }) {
   const { guildId } = await params;
   const { status } = await searchParams;
   const guild = await adminGuild(guildId);
-  if (!guild) return <main><h2>No access</h2><p>You need to be an administrator of this server. <a href="/dashboard">Back to servers</a></p></main>;
+  if (!guild) return null;
   const current = (await redis('HGET', 'prefixes', guildId)) ?? '!';
 
   return (
-    <main className="dash">
-      <aside>
-        <strong>{guild.name}</strong>
-        <a href={`/dashboard/${guildId}/prefix`} aria-current="page">Prefix</a>
-        <a href="/commands">Commands</a>
-        <a href="/dashboard">All servers</a>
-      </aside>
-      <section>
+    <>
         <h2>Command prefix</h2>
         <p>The characters that start Flipsy’s text commands in this server.</p>
         <form action={save} className="card">
@@ -45,7 +38,6 @@ export default async function Prefix({ params, searchParams }) {
           {MESSAGES[status] && <p role="status">{MESSAGES[status]}</p>}
         </form>
         <p>In Discord: <code>{current}prefix set &lt;new_prefix&gt;</code></p>
-      </section>
-    </main>
+    </>
   );
 }

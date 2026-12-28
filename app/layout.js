@@ -17,7 +17,7 @@ export default async function RootLayout({ children }) {
       <body>
         <div className="bar">
           <nav>
-            <a href="/" className="brand"><span className="avatar bot">F</span> Flipsy</a>
+            <a href="/" className="brand"><img src="/logo.png" alt="" className="avatar" /> Flipsy</a>
             <a href="/#features">Features</a>
             <a href="/commands">Commands</a>
             <a href="/dashboard">Dashboard</a>

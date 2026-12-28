@@ -84,3 +84,25 @@ body::after { content:''; position:fixed; inset:0; z-index:-1; pointer-events:no
 .card { background:var(--panel); border-radius:1.25rem; padding:1.5rem; max-width:34rem; }
 .card .actions { justify-content:flex-start; }
 button.button { font:inherit; font-weight:600; border:0; cursor:pointer; }
+
+/* server dashboard */
+body:has(.shell) .bar, body:has(.shell) footer { display:none; }
+body:has(.shell)::before, body:has(.shell)::after { opacity:.4; }
+.shell { display:grid; grid-template-columns:17rem minmax(0,1fr); min-height:100vh; }
+.shell > aside { position:sticky; top:0; height:100vh; display:flex; flex-direction:column; gap:1.2rem; padding:1.25rem; background:var(--panel); }
+.shell > main { max-width:none; width:100%; margin:0; padding:2rem clamp(1rem,4vw,4rem); }
+.sidenav { display:grid; gap:.25rem; }
+.sidenav a { display:flex; gap:.75rem; align-items:center; padding:.55rem .75rem; border-radius:.6rem; text-decoration:none; }
+.sidenav a[aria-current] { background:color-mix(in srgb,var(--accent) 16%,transparent); font-weight:600; }
+.account { margin-top:auto; display:grid; gap:.4rem; }
+.banner { display:flex; flex-wrap:wrap; gap:1.25rem; align-items:center; background:var(--panel); border-radius:1.25rem; padding:2rem; }
+.banner img { width:4.5rem; height:4.5rem; border-radius:1rem; }
+.banner h1 { margin:0; font-size:2.5rem; max-width:none; } .banner p { margin:0; }
+.banner dl { flex-basis:100%; display:grid; grid-template-columns:repeat(auto-fit,minmax(12rem,1fr)); gap:1rem; margin:0; }
+.banner dl div { border:1px solid color-mix(in srgb,var(--ink) 12%,transparent); border-radius:1rem; padding:1rem; }
+.banner dd { margin:0; font-size:2rem; font-weight:800; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(16rem,1fr)); gap:1rem; }
+.tiles a { background:var(--panel); border-radius:1.25rem; padding:1.5rem; text-decoration:none; }
+.tiles a:hover { outline:2px solid var(--accent); }
+.tiles h3 { margin:1rem 0 0; } .tiles p { margin:0; opacity:.75; }
+@media (max-width:45rem) { .shell { grid-template-columns:1fr; } .shell > aside { position:static; height:auto; } }

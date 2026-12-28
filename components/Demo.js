@@ -21,7 +21,7 @@ export default function Demo() {
       </div>
       <div className="screen" key={tab}>
         <div className="msg"><span className="avatar">{user[0].toUpperCase()}</span><p><strong>{user}</strong><br />{command}</p></div>
-        <div className="msg"><span className="avatar bot">F</span><p><strong>Flipsy</strong> <em>APP</em><br />{reply}</p></div>
+        <div className="msg"><img src="/logo.png" alt="" className="avatar" /><p><strong>Flipsy</strong> <em>APP</em><br />{reply}</p></div>
       </div>
     </div>
   );
