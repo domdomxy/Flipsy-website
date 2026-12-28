@@ -1,7 +1,7 @@
 import './globals.css';
 import ThemeToggle from '../components/ThemeToggle';
 
-export const metadata = { title: 'Flipsy', description: 'A Discord bot you set up with switches.' };
+export const metadata = { title: 'Flipsy', description: 'One Discord bot for moderation, levels, music, games and tickets.' };
 
 const initTheme = `try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}`;
 
@@ -13,13 +13,22 @@ export default function RootLayout({ children }) {
         <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet" />
       </head>
       <body>
-        <nav>
-          <a href="/" className="brand">Flipsy</a>
+        <div className="bar">
+          <nav>
+            <a href="/" className="brand"><span className="avatar bot">F</span> Flipsy</a>
+            <a href="/#features">Features</a>
+            <a href="/commands">Commands</a>
+            <a href="/dashboard">Dashboard</a>
+            <ThemeToggle />
+          </nav>
+        </div>
+        {children}
+        <footer>
+          <strong>Flipsy</strong>
           <a href="/commands">Commands</a>
           <a href="/dashboard">Dashboard</a>
-          <ThemeToggle />
-        </nav>
-        {children}
+          <a href="https://github.com/domdomxy/Flipsy">GitHub</a>
+        </footer>
       </body>
     </html>
   );
