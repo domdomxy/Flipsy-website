@@ -23,7 +23,7 @@ function Cards({ title, list, empty }) {
                   ? <a className="outline" href={invite(s.id)}><Plus size={16} />Add Flipsy</a>
                   : s.admin
                     ? <Link href={`/dashboard/${s.id}`}>Open<ChevronRight size={16} /></Link>
-                    : <span>Admins only</span>}
+                    : <Link href={`/dashboard/member/${s.id}`}>View<ChevronRight size={16} /></Link>}
               </p>
             </article>
           );
@@ -53,12 +53,13 @@ export default async function Dashboard({ searchParams }) {
       <section className="banner welcome">
         <div>
           <h1>Hi, {user.global_name || user.username}</h1>
-          <p>Open a server Flipsy is in, or add Flipsy to a new one.</p>
+          <p>Open one of your servers, or add Flipsy to a new one.</p>
         </div>
         <img src="/banner.jpg" alt="" />
       </section>
-      <Cards title="Servers with Flipsy" list={list.filter((s) => s.hasBot)} empty="Flipsy isn’t in any of your servers yet. Add it below." />
-      <Cards title="Add Flipsy to another server" list={list.filter((s) => !s.hasBot)} empty="Flipsy is already in every server you manage." />
+      <Cards title="Servers you manage" list={list.filter((s) => s.hasBot && s.manage)} empty="Flipsy isn’t in any server you manage yet." />
+      <Cards title="Servers you’re a member of" list={list.filter((s) => s.hasBot && !s.manage)} empty="No other servers share Flipsy with you." />
+      <Cards title="Add Flipsy to another server" list={list.filter((s) => !s.hasBot)} empty="There’s no other server you can add Flipsy to." />
     </>
   );
 }

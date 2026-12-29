@@ -369,3 +369,8 @@ input[role="switch"]:disabled { opacity:.5; cursor:not-allowed; }
   :is(.button, .theme, .servers p a, .variables button, .tabs button):not(:disabled):active { transform:translateY(0) scale(.96); }
 }
 :is(.button, .theme, .servers p a, .variables button, .tabs button):not(:disabled):hover { box-shadow:0 .5rem 1rem -.375rem color-mix(in srgb,var(--accent) 55%,transparent); }
+
+/* member page */
+.topics > details.card { padding:var(--s3); }
+.topics > details.card > summary { margin:0; }
+.topics > details[open] > summary { margin-bottom:var(--s3); }
