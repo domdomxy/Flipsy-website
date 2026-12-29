@@ -77,6 +77,7 @@ export default function Sidebar({ user, servers }) {
         </div>
       </details>
 
+      <div className="navscroll">
       <nav className="sidenav">
         {links.map((item) => {
           if (!Array.isArray(item)) return <p key={item.heading ?? item.sub} className={item.heading ? 'navhead' : 'navsub'}>{item.heading ?? item.sub}</p>;
@@ -90,6 +91,7 @@ export default function Sidebar({ user, servers }) {
           );
         })}
       </nav>
+      </div>
 
       <details className="menu up" key={`u${path}`}>
         <summary><Icon src={avatar} name={name} /><span><b>{name}</b></span><ChevronsUpDown size={16} /></summary>

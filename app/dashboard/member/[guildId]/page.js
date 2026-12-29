@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Star, Trophy, TrendingUp, Wallet, ChevronRight } from 'lucide-react';
 import { coins } from '../../../../components/Coins';
 import { discord } from '../../../../lib/discord';
 import { redis } from '../../../../lib/redis';
@@ -33,17 +34,17 @@ export default async function Page({ params }) {
   const items = JSON.parse(catalog ?? 'null');
   const number = (n) => n.toLocaleString('en-US');
   const stats = mine && [
-    ['Level', mine.rank?.level ?? 0],
-    ['Server rank', mine.rank ? `#${mine.rank.position}` : '—'],
-    ['XP to next level', mine.rank ? number(mine.rank.needed - mine.rank.xp) : '—'],
-    ['Balance', coins(mine.balance)],
+    ['Level', Star, mine.rank?.level ?? 0],
+    ['Server rank', Trophy, mine.rank ? `#${mine.rank.position}` : '—'],
+    ['XP to next level', TrendingUp, mine.rank ? number(mine.rank.needed - mine.rank.xp) : '—'],
+    ['Balance', Wallet, coins(mine.balance)],
   ];
   return (
     <>
-      <section className="banner">
+      <section className="banner profile">
         {server.icon && <img src={`https://cdn.discordapp.com/icons/${server.id}/${server.icon}.png?size=128`} alt="" />}
         <div><h1>{server.name}</h1><p>Your overview, {name}.</p></div>
-        {stats && <dl>{stats.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+        {stats && <dl>{stats.map(([k, I, v]) => <div key={k}><dt><I size={16} />{k}</dt><dd>{v}</dd></div>)}</dl>}
       </section>
       {!mine ? <p>Flipsy hasn’t shared your information yet. Try again shortly.</p> : (
         <div className="facts">
@@ -70,10 +71,14 @@ export default async function Page({ params }) {
           {items && (
             <section className="card">
               <h2>Your collection</h2>
-              <ul>
+              <ul className="collection">
                 {[['backgrounds', 'Rank background', 'rank'], ['frames', 'Frame', 'rank'], ['boards', 'Leaderboard', 'leaderboard']].map(([kind, label, page]) => (
                   <li key={kind}>
-                    <Link href={`/dashboard/member/${guildId}/backgrounds/${page}`}>{label}</Link>: {items[kind].find((i) => i.key === mine[kind].active)?.name} ({mine[kind].owned.length} of {items[kind].length} owned)
+                    <Link href={`/dashboard/member/${guildId}/backgrounds/${page}`}>
+                      <span><small>{label}</small>{items[kind].find((i) => i.key === mine[kind].active)?.name}</span>
+                      <em>{mine[kind].owned.length}/{items[kind].length}</em>
+                      <ChevronRight size={16} />
+                    </Link>
                   </li>
                 ))}
               </ul>
