@@ -1,5 +1,5 @@
-import { Waiting, Form } from '../../../../../components/Editor';
-import { PanelEditor } from '../../../../../components/TicketEditors';
+import { Waiting } from '../../../../../components/Editor';
+import DataTable from '../../../../../components/DataTable';
 import { load } from '../../../../../lib/state';
 
 export default async function Page({ params, searchParams }) {
@@ -7,26 +7,21 @@ export default async function Page({ params, searchParams }) {
   const { sent } = await searchParams;
   const { state, notice } = await load(g);
   if (state === undefined) return null;
+  const base = `/dashboard/${g}/tickets/panels`;
+  const channel = (id) => state.channels.find((c) => c.id === id)?.name;
+  const rows = (state?.panels ?? []).map((p) => ({
+    key: p.slot,
+    cells: [p.title || 'Need help?', p.posted ? `#${channel(p.posted) ?? 'unknown'}` : 'Not posted', p.button || 'Open a ticket'],
+    edit: `${base}/edit?slot=${p.slot}`,
+    remove: { slot: p.slot },
+  }));
 
   return (
     <>
       <h1>Panels</h1>
-      <p>The message members use to open a ticket.</p>
+      <p>The messages members use to open a ticket. You can have up to three.</p>
       <Waiting sent={sent} notice={notice} />
-      {!state ? <p>Waiting for Flipsy. Make sure the bot is running, then refresh.</p> : (
-        <>
-          <PanelEditor key={JSON.stringify(state.panel)} guild={g} panel={state.panel} />
-          <h2>Channel</h2>
-          <div className="card">
-            <Form guild={g} type="panel_post" label={state.posted ? 'Move panel' : 'Post panel'} remove={state.posted && 'panel_remove'}>
-              <select name="channel" aria-label="Panel channel" defaultValue={state.posted} key={state.posted} required>
-                <option value="">Choose a channel</option>
-                {state.channels.map((c) => <option key={c.id} value={c.id}>#{c.name}</option>)}
-              </select>
-            </Form>
-          </div>
-        </>
-      )}
+      {state?.panels ? <DataTable guild={g} noun="panel" columns={['Title', 'Channel', 'Button']} rows={rows} newHref={`${base}/edit`} removeType="panel_delete" full={rows.length >= 3 && '3 of 3 panels used'} /> : <p>Waiting for Flipsy. Make sure the updated bot is running, then refresh.</p>}
     </>
   );
 }

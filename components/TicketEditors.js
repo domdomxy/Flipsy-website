@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
 import { send } from '../lib/actions';
 import EmbedFields, { embedState } from './EmbedFields';
 import { Chat, Message, TagBody } from './Preview';
@@ -8,7 +9,7 @@ import Variables from './Variables';
 const PANEL = ['server', 'membercount', 'channel', 'role'];
 const Hidden = ({ guild, type }) => (<><input type="hidden" name="guild" value={guild} /><input type="hidden" name="type" value={type} /></>);
 
-export function PanelEditor({ guild, panel }) {
+export function PanelEditor({ guild, panel = {}, channels }) {
   const [embed, setEmbed] = useState(embedState(panel, panel.title ?? ''));
   const [description, setDescription] = useState(panel.description ?? '');
   const [button, setButton] = useState(panel.button ?? '');
@@ -16,24 +17,34 @@ export function PanelEditor({ guild, panel }) {
   return (
     <form action={send} className="card editor">
       <Hidden guild={guild} type="panel_save" />
+      <input type="hidden" name="slot" value={panel.slot ?? ''} />
       <div className="editorform">
       <Variables only={PANEL} />
+      <div className="pair">
+        <label>Channel
+          <select name="channel" defaultValue={panel.posted ?? ''}>
+            <option value="">Don’t post yet</option>
+            {channels.map((c) => <option key={c.id} value={c.id}>#{c.name}</option>)}
+          </select>
+        </label>
+        <label>Button text<input name="button" value={button} maxLength={80} placeholder="Open a ticket" onChange={(e) => setButton(e.target.value)} /></label>
+      </div>
       <label>Message<textarea name="description" value={description} maxLength={2000} placeholder="Open a private ticket to talk with our staff." onChange={(e) => setDescription(e.target.value)} /></label>
-      <label>Button text<input name="button" value={button} maxLength={80} placeholder="Open a ticket" onChange={(e) => setButton(e.target.value)} /></label>
       <EmbedFields value={embed} onChange={setEmbed} />
       </div>
       <div className="previewpane">
-      </div>
-      <div className="previewpane">
       <span>Preview</span>
-      <Chat channel="support">
+      <Chat channel={channels.find((c) => c.id === panel.posted)?.name ?? 'support'}>
         <Message>
           <TagBody embed only={PANEL} tag={{ title: embed.title || 'Need help?', content: description || 'Open a private ticket to talk with our staff.', options: embed }} />
           <span className="fakebutton">{button || 'Open a ticket'}</span>
         </Message>
       </Chat>
       </div>
-      <p className="actions"><button className="button">Save panel</button></p>
+      <p className="actions end">
+        <Link href={`/dashboard/${guild}/tickets/panels`} className="button ghost">Cancel</Link>
+        <button className="button">{panel.slot ? 'Save panel' : 'Create panel'}</button>
+      </p>
     </form>
   );
 }
@@ -51,11 +62,15 @@ export function TopicEditor({ guild, topic }) {
       <input type="hidden" name="id" value={topic?.id ?? ''} />
       <div className="editorform">
       <Variables />
+      <div className="pair">
       <label>Name<input name="name" value={name} required maxLength={80} onChange={(e) => setName(e.target.value)} /></label>
       <label>Short description<input name="summary" defaultValue={topic?.summary} maxLength={100} /></label>
+      </div>
       <label>Information shown when picked<textarea name="answer" value={answer} required={!tickets} maxLength={4000} onChange={(e) => setAnswer(e.target.value)} /></label>
       <label className="toggle">Members can open a ticket<input type="checkbox" role="switch" name="tickets" checked={tickets} onChange={(e) => setTickets(e.target.checked)} /></label>
       <EmbedFields value={embed} onChange={setEmbed} />
+      </div>
+      <div className="previewpane">
       <span>Preview</span>
       <Chat channel="support">
         <Message>
@@ -64,9 +79,10 @@ export function TopicEditor({ guild, topic }) {
         </Message>
       </Chat>
       </div>
-      <p className="actions">
-        <button className="button">Save category</button>
+      <p className="actions end">
         {topic && <button className="button ghost danger" name="type" value="topic_delete" formNoValidate>Delete</button>}
+        <Link href={`/dashboard/${guild}/tickets/categories`} className="button ghost">Cancel</Link>
+        <button className="button">{topic ? 'Save category' : 'Create category'}</button>
       </p>
     </form>
   );

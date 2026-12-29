@@ -6,7 +6,7 @@ import { send } from '../lib/actions';
 const SIZE = 10;
 
 // rows: { key, cells: [text], edit: href, remove: { hidden fields } }
-export default function DataTable({ guild, noun, columns, rows, newHref, removeType }) {
+export default function DataTable({ guild, noun, columns, rows, newHref, removeType, plural = `${noun}s`, full }) {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(0);
   const q = search.trim().toLowerCase();
@@ -17,8 +17,8 @@ export default function DataTable({ guild, noun, columns, rows, newHref, removeT
   return (
     <>
       <div className="toolbar">
-        <input type="search" className="search" placeholder={`Search ${noun}s…`} aria-label={`Search ${noun}s`} value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} />
-        <Link href={newHref} className="button">New {noun}</Link>
+        <input type="search" className="search" placeholder={`Search ${plural}…`} aria-label={`Search ${plural}`} value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} />
+        {full ? <span className="limit">{full}</span> : <Link href={newHref} className="button">New {noun}</Link>}
       </div>
       <div className="card table">
         <table>
@@ -38,12 +38,12 @@ export default function DataTable({ guild, noun, columns, rows, newHref, removeT
                 </td>
               </tr>
             ))}
-            {!found.length && <tr><td colSpan={columns.length + 1}>{rows.length ? `No ${noun}s match.` : `No ${noun}s yet.`}</td></tr>}
+            {!found.length && <tr><td colSpan={columns.length + 1}>{rows.length ? `No ${plural} match.` : `No ${plural} yet.`}</td></tr>}
           </tbody>
         </table>
       </div>
       <div className="pager">
-        <span>Page {current + 1} of {pages}, {found.length} {noun}{found.length === 1 ? '' : 's'}</span>
+        <span>Page {current + 1} of {pages}, {found.length} {found.length === 1 ? noun : plural}</span>
         <button type="button" className="button ghost" disabled={current === 0} onClick={() => setPage(current - 1)}>Previous</button>
         <button type="button" className="button ghost" disabled={current >= pages - 1} onClick={() => setPage(current + 1)}>Next</button>
       </div>

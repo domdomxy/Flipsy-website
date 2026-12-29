@@ -14,6 +14,14 @@ export default function Sidebar({ user, servers }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
+  // Tickets starts closed unless you are already on one of its pages
+  const [tickets, setTickets] = useState(path.includes('/tickets'));
+  const [mini, setMini] = useState(false);
+  useEffect(() => { try { setMini(localStorage.getItem('sidebar') === 'mini'); } catch {} }, []);
+  const collapse = (next) => {
+    setMini(next);
+    try { localStorage.setItem('sidebar', next ? 'mini' : 'full'); } catch {}
+  };
   const id = path.split('/')[2];
   const current = servers.find((s) => s.id === id);
   const name = user.global_name || user.username;
@@ -33,7 +41,10 @@ export default function Sidebar({ user, servers }) {
   }, []);
 
   return (
-    <aside data-open={open}>
+    <aside data-open={open} data-mini={mini}>
+      <div className="edge">
+        <button type="button" aria-label={mini ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!mini} onClick={() => collapse(!mini)}>{mini ? '›' : '‹'}</button>
+      </div>
       <div className="topbar">
       <Link href="/" className="brand"><img src="/logo.png" alt="" className="avatar" />Flipsy</Link>
         <button type="button" className="theme burger" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
@@ -55,9 +66,11 @@ export default function Sidebar({ user, servers }) {
 
       <nav className="sidenav">
         {links.map(([href, label, I, child]) => label === null ? (
-          <p key={href} className="navgroup"><I size={18} />{href}</p>
-        ) : (
-          <Link key={href} href={href} className={child ? 'child' : undefined} aria-current={path === href || path === `${href}/edit` ? 'page' : undefined}>{I && <I size={20} />}{label}</Link>
+          <button key={href} type="button" className="navgroup" title={href} aria-expanded={tickets && !mini} onClick={() => { setTickets(mini || !tickets); if (mini) collapse(false); }}>
+            <I size={20} /><span>{href}</span><i aria-hidden="true">›</i>
+          </button>
+        ) : child && (!tickets || mini) ? null : (
+          <Link key={href} href={href} title={label} className={child ? 'child' : undefined} aria-current={path === href || path === `${href}/edit` ? 'page' : undefined}>{I && <I size={20} />}<span>{label}</span></Link>
         ))}
       </nav>
 
