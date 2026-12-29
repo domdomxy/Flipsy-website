@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutGrid, Terminal, Server, ChevronsUpDown, Tag, Zap, Ticket, LogOut, Menu, X } from 'lucide-react';
+import { LayoutGrid, CircleHelp, Terminal, Server, ChevronsUpDown, Tag, Zap, Ticket, LogOut, Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 function Icon({ src, name }) {
@@ -27,7 +27,10 @@ export default function Sidebar({ user, servers }) {
   const name = user.global_name || user.username;
   const avatar = user.avatar && `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`;
   const links = current
-    ? [[`/dashboard/${id}`, 'Overview', LayoutGrid], [`/dashboard/${id}/tags`, 'Tags', Tag], [`/dashboard/${id}/triggers`, 'Triggers', Zap], ['Tickets', null, Ticket], [`/dashboard/${id}/tickets/panels`, 'Panels', null, true], [`/dashboard/${id}/tickets/categories`, 'Categories', null, true]]
+    ? [[`/dashboard/${id}`, 'Overview', LayoutGrid],
+      { heading: 'Personal' }, [`/dashboard/member/${id}`, 'Server help', CircleHelp],
+      { heading: 'Management' }, { sub: 'General' }, [`/dashboard/${id}/tags`, 'Tags', Tag], [`/dashboard/${id}/triggers`, 'Triggers', Zap],
+      { sub: 'Moderation' }, ['Tickets', null, Ticket], [`/dashboard/${id}/tickets/panels`, 'Panels', null, true], [`/dashboard/${id}/tickets/categories`, 'Categories', null, true]]
     : [['/dashboard', 'Servers', Server]];
 
   // close open menus on an outside click, a link click or Escape
@@ -65,13 +68,17 @@ export default function Sidebar({ user, servers }) {
       </details>
 
       <nav className="sidenav">
-        {links.map(([href, label, I, child]) => label === null ? (
+        {links.map((item) => {
+          if (!Array.isArray(item)) return <p key={item.heading ?? item.sub} className={item.heading ? 'navhead' : 'navsub'}>{item.heading ?? item.sub}</p>;
+          const [href, label, I, child] = item;
+          return label === null ? (
           <button key={href} type="button" className="navgroup" title={href} aria-expanded={tickets && !mini} onClick={() => { setTickets(mini || !tickets); if (mini) collapse(false); }}>
             <I size={20} /><span>{href}</span><i aria-hidden="true">›</i>
           </button>
         ) : child && (!tickets || mini) ? null : (
           <Link key={href} href={href} title={label} className={child ? 'child' : undefined} aria-current={path === href || path === `${href}/edit` ? 'page' : undefined}>{I && <I size={20} />}<span>{label}</span></Link>
-        ))}
+          );
+        })}
       </nav>
 
       <details className="menu up" key={`u${path}`}>
