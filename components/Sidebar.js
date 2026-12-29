@@ -1,8 +1,8 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutGrid, SquareSlash, Terminal, Server, ChevronsUpDown, Tag, Zap, Ticket, LogOut } from 'lucide-react';
+import { LayoutGrid, Terminal, Server, ChevronsUpDown, Tag, Zap, Ticket, LogOut, Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 function Icon({ src, name }) {
@@ -12,12 +12,14 @@ const guildIcon = (g) => g.icon && `https://cdn.discordapp.com/icons/${g.id}/${g
 
 export default function Sidebar({ user, servers }) {
   const path = usePathname();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [path]);
   const id = path.split('/')[2];
   const current = servers.find((s) => s.id === id);
   const name = user.global_name || user.username;
   const avatar = user.avatar && `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`;
   const links = current
-    ? [[`/dashboard/${id}`, 'Overview', LayoutGrid], [`/dashboard/${id}/prefix`, 'Prefix', SquareSlash], [`/dashboard/${id}/tags`, 'Tags', Tag], [`/dashboard/${id}/triggers`, 'Triggers', Zap], [`/dashboard/${id}/tickets`, 'Tickets', Ticket]]
+    ? [[`/dashboard/${id}`, 'Overview', LayoutGrid], [`/dashboard/${id}/tags`, 'Tags', Tag], [`/dashboard/${id}/triggers`, 'Triggers', Zap], [`/dashboard/${id}/tickets`, 'Tickets', Ticket]]
     : [['/dashboard', 'Servers', Server]];
 
   // close open menus on an outside click, a link click or Escape
@@ -31,8 +33,11 @@ export default function Sidebar({ user, servers }) {
   }, []);
 
   return (
-    <aside>
+    <aside data-open={open}>
+      <div className="topbar">
       <Link href="/" className="brand"><img src="/logo.png" alt="" className="avatar" />Flipsy</Link>
+        <button type="button" className="theme burger" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
+      </div>
 
       {/* key closes the menu after navigating */}
       <details className="menu" key={`s${path}`}>

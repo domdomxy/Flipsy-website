@@ -1,12 +1,26 @@
-import Link from 'next/link';
-import { SquareSlash } from 'lucide-react';
+import { redirect } from 'next/navigation';
 import CategoryCards from '../../../components/CategoryCards';
 import { adminGuild } from '../../../lib/discord';
 import { redis } from '../../../lib/redis';
 import commands from '../../../data/commands.json';
 
-export default async function Overview({ params }) {
+async function save(formData) {
+  'use server';
+  const id = String(formData.get('guild'));
+  const prefix = formData.get('reset') ? '!' : String(formData.get('prefix') ?? '');
+  const page = `/dashboard/${id}`;
+  if (!(await adminGuild(id))) redirect('/dashboard');
+  // Same rules as the bot's prefix command
+  if (!/^[^\s`]{1,5}$/.test(prefix) || /^[<\/]/.test(prefix)) redirect(`${page}?status=invalid`);
+  await redis('HSET', 'prefixes', id, prefix);
+  redirect(`${page}?status=saved`);
+}
+
+const MESSAGES = { saved: 'Saved. Flipsy picks it up within 30 seconds.', invalid: 'Use 1 to 5 characters, no spaces or backticks, not starting with / or <.' };
+
+export default async function Overview({ params, searchParams }) {
   const { guildId } = await params;
+  const { status } = await searchParams;
   const guild = await adminGuild(guildId);
   if (!guild) return null;
   const prefix = (await redis('HGET', 'prefixes', guildId)) ?? '!';
@@ -22,10 +36,17 @@ export default async function Overview({ params }) {
         <div><h1>{guild.name}</h1><p>Manage Flipsy in this server.</p></div>
         <dl>{stats.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </section>
-      <h2>Settings</h2>
-      <div className="tiles">
-        <Link href={`/dashboard/${guildId}/prefix`}><SquareSlash /><h3>Prefix</h3><p>Change how text commands start.</p></Link>
-      </div>
+      <h2>Command prefix</h2>
+      <form action={save} className="card editor">
+        <input type="hidden" name="guild" value={guildId} />
+        <label htmlFor="prefix">The characters that start Flipsy’s text commands.</label>
+        <input id="prefix" name="prefix" defaultValue={prefix} key={prefix} maxLength={5} />
+        <p className="actions">
+          <button className="button">Save prefix</button>
+          <button className="button ghost" name="reset" value="1">Reset to !</button>
+        </p>
+        {MESSAGES[status] && <p role="status">{MESSAGES[status]}</p>}
+      </form>
       <h2>Command categories</h2>
       <CategoryCards key={guildId} guild={guildId} counts={counts} off={state.off ?? null} />
     </>
