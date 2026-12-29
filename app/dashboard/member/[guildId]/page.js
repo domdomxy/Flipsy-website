@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Chat, Message, TagBody } from '../../../../components/Preview';
+import { coins } from '../../../../components/Coins';
 import { discord } from '../../../../lib/discord';
 import { redis } from '../../../../lib/redis';
 import { servers } from '../../../../lib/servers';
@@ -19,7 +20,15 @@ export default async function Page({ params }) {
     );
   }
 
-  const [raw, saved] = await Promise.all([redis('GET', `state:${guildId}`), redis('HGET', 'prefixes', guildId)]);
+  const [raw, saved, wallets] = await Promise.all([redis('GET', `state:${guildId}`), redis('HGET', 'prefixes', guildId), redis('GET', `wallets:${guildId}`)]);
+  const mine = JSON.parse(wallets ?? '{}')[user.id];
+  const number = (n) => n.toLocaleString('en-US');
+  const stats = mine && [
+    ['Level', mine.rank?.level ?? 0],
+    ['Server rank', mine.rank ? `#${mine.rank.position}` : '—'],
+    ['XP to next level', mine.rank ? number(mine.rank.needed - mine.rank.xp) : '—'],
+    ['Balance', coins(mine.balance)],
+  ];
   const state = JSON.parse(raw ?? 'null');
   const prefix = saved ?? '!';
   const name = user.global_name || user.username;
@@ -39,7 +48,11 @@ export default async function Page({ params }) {
 
   return (
     <>
-      <h1>{server.name}</h1>
+      <section className="banner">
+        {server.icon && <img src={`https://cdn.discordapp.com/icons/${server.id}/${server.icon}.png?size=128`} alt="" />}
+        <div><h1>{server.name}</h1><p>Your overview, {name}.</p></div>
+        {stats && <dl>{stats.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+      </section>
       <p>Type <code>{prefix}help</code> in the server to use Flipsy. <Link href="/commands">See all commands</Link>.</p>
       {!state ? <p>Flipsy hasn’t shared this server’s information yet. Try again shortly.</p> : (
         <>

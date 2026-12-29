@@ -28,14 +28,15 @@ export default function Sidebar({ user, servers }) {
   const current = servers.find((s) => s.id === id);
   const name = user.global_name || user.username;
   const avatar = user.avatar && `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`;
-  const personal = [{ heading: 'Personal' }, [`/dashboard/member/${id}`, 'Server help', CircleHelp],
+  const personal = [{ heading: 'Personal' },
     { sub: 'Backgrounds' }, [`/dashboard/member/${id}/backgrounds/rank`, 'Rank', Image], [`/dashboard/member/${id}/backgrounds/leaderboard`, 'Leaderboard', Trophy]];
   const links = current?.admin
     ? [[`/dashboard/${id}`, 'Overview', LayoutGrid],
-      ...personal,
+      { heading: 'Personal' }, [`/dashboard/member/${id}`, 'Server help', CircleHelp], ...personal.slice(1),
       { heading: 'Management' }, { sub: 'General' }, [`/dashboard/${id}/tags`, 'Tags', Tag], [`/dashboard/${id}/triggers`, 'Triggers', Zap],
       { sub: 'Moderation' }, ['Tickets', null, Ticket], [`/dashboard/${id}/tickets/panels`, 'Panels', null, true], [`/dashboard/${id}/tickets/categories`, 'Categories', null, true]]
-    : [['/dashboard', 'Servers', Server], ...(member ? personal : [])];
+    : member ? [[`/dashboard/member/${id}`, 'Overview', LayoutGrid], ...personal]
+    : [['/dashboard', 'Servers', Server]];
 
   // close open menus on an outside click, a link click or Escape
   useEffect(() => {
