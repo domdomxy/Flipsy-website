@@ -14,7 +14,7 @@ function enabled(rules, { name, category }) {
   return rules[keys.find((k) => k in rules)] ?? true;
 }
 
-export default function CommandSwitches({ guild, prefix, commands, rules }) {
+export default function CommandSwitches({ guild, prefix, commands, rules, readOnly }) {
   const [changed, setChanged] = useState({});
   const [error, setError] = useState('');
 
@@ -31,7 +31,7 @@ export default function CommandSwitches({ guild, prefix, commands, rules }) {
   return (
     <>
       <h1>Commands</h1>
-      <p role="status">{error || (rules ? 'Changes reach Flipsy in about 10 seconds. These switches apply to the whole server.' : 'Update and restart Flipsy to use the switches.')}</p>
+      <p role="status">{readOnly ? 'Everything Flipsy can do in this server.' : error || (rules ? 'Changes reach Flipsy in about 10 seconds. These switches apply to the whole server.' : 'Update and restart Flipsy to use the switches.')}</p>
       <nav className="jump" aria-label="Categories">
         {CATEGORIES.map((c) => <a key={c} href={`#${c}`}>{title(c)}</a>)}
       </nav>
@@ -42,11 +42,12 @@ export default function CommandSwitches({ guild, prefix, commands, rules }) {
             {commands.filter((c) => c.category === category).map((c) => {
               const locked = PROTECTED.includes(c.name.split(' ')[0]);
               const on = locked || (changed[c.name] ?? (rules ? enabled(rules, c) : false));
+              const off = !locked && rules && !enabled(rules, c);
               return (
                 <article key={c.name} className="card">
                   <header>
                     <h3>{prefix}{c.name}</h3>
-                    {locked ? <small>Always on</small> : (
+                    {readOnly ? off && <small>Turned off here</small> : locked ? <small>Always on</small> : (
                       <input type="checkbox" role="switch" aria-label={`${c.name} command`} checked={on} disabled={!rules} onChange={(e) => set(c.name, e.target.checked)} />
                     )}
                   </header>
