@@ -252,9 +252,9 @@ input[role="switch"]:disabled { opacity:.5; cursor:not-allowed; }
 
 /* glass brand box in the sidebar */
 .topbar { gap:var(--s2); }
-.shell .brand { flex:1; margin:0; padding:var(--s2) .625rem; border:1px solid color-mix(in srgb,var(--accent) 30%,transparent); border-radius:var(--r-card);
-  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 18%,transparent),color-mix(in srgb,var(--panel) 50%,transparent));
-  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); box-shadow:inset 0 1px 0 #ffffff40, 0 4px 14px color-mix(in srgb,var(--accent) 12%,transparent); }
+.shell .brand { flex:1; margin:0; padding:var(--s2) .625rem; border:1px solid var(--line); border-radius:var(--r-button);
+  background:color-mix(in srgb,var(--accent) 10%,transparent);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
 
 /* flash message */
 .flash { position:fixed; right:var(--s4); bottom:var(--s4); z-index:20; margin:0; padding:var(--s3) var(--s4); max-width:min(24rem,calc(100vw - 3rem)); background:var(--panel); color:var(--ink); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:var(--r-button); box-shadow:0 .75rem 2rem -.75rem #0006; }
@@ -354,7 +354,8 @@ input[role="switch"]:disabled { opacity:.5; cursor:not-allowed; }
 .shell .table th { padding:.625rem var(--s3); background:color-mix(in srgb,var(--ink) 5%,transparent); font-size:.8125rem; }
 .shell .table td { padding:.75rem var(--s3); vertical-align:middle; }
 .shell .table tbody tr:hover { background:color-mix(in srgb,var(--accent) 6%,transparent); }
-.table td:first-child { width:45%; }
+.table td:first-child { width:30%; }
+.table td:not(:first-child) :is(.primary, .secondary) { max-width:11rem; }
 .table td .primary { font-weight:600; }
 .table td .secondary { color:var(--muted); font-size:.8125rem; max-width:32rem; }
 .table td .badge { display:inline-block; padding:.125rem .625rem; border-radius:999px; font-size:.8125rem; font-weight:600; --tone:var(--ink); background:color-mix(in srgb,var(--tone) 13%,transparent); color:color-mix(in srgb,var(--tone) 65%,var(--ink)); }
