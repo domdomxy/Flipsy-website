@@ -2,931 +2,2119 @@
  {
   "name": "warn",
   "category": "moderation",
-  "description": "Warn a member and keep it on record."
+  "description": "Warn a member and keep it on record.",
+  "usage": "<@member> <reason>",
+  "permissions": "Moderate Members",
+  "examples": [
+   "{prefix}warn @member Spamming"
+  ],
+  "aliases": []
  },
  {
   "name": "warnings",
   "category": "moderation",
-  "description": "See a member's warnings."
+  "description": "See a member's warnings.",
+  "usage": "<@member>",
+  "permissions": "Moderate Members",
+  "examples": [
+   "{prefix}warnings @member"
+  ],
+  "aliases": []
  },
  {
   "name": "warnings remove",
   "category": "moderation",
-  "description": "Delete one warning by its number."
+  "description": "Delete one warning by its number.",
+  "usage": "<number>",
+  "permissions": "Moderate Members",
+  "examples": [
+   "{prefix}warnings remove 4"
+  ],
+  "aliases": []
  },
  {
   "name": "warnings clear",
   "category": "moderation",
-  "description": "Delete all of a member's warnings."
+  "description": "Delete all of a member's warnings.",
+  "usage": "<@member>",
+  "permissions": "Moderate Members",
+  "examples": [
+   "{prefix}warnings clear @member"
+  ],
+  "aliases": []
  },
  {
   "name": "remind",
   "category": "utility",
-  "description": "Get a reminder later."
+  "description": "Get a reminder later.",
+  "usage": "<duration> <text>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}remind 2h Check the oven"
+  ],
+  "aliases": []
  },
  {
   "name": "remind list",
   "category": "utility",
-  "description": "See your waiting reminders."
+  "description": "See your waiting reminders.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}remind list"
+  ],
+  "aliases": []
  },
  {
   "name": "remind cancel",
   "category": "utility",
-  "description": "Cancel one of your reminders."
+  "description": "Cancel one of your reminders.",
+  "usage": "<number>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}remind cancel 3"
+  ],
+  "aliases": []
  },
  {
   "name": "ban",
   "category": "moderation",
-  "description": "Ban a user and delete their last 24 hours of messages."
+  "description": "Ban a user and delete their last 24 hours of messages.",
+  "usage": "<@user|ID> [reason]",
+  "permissions": "Ban Members",
+  "examples": [
+   "{prefix}ban @member Severe rule violation"
+  ],
+  "aliases": []
  },
  {
   "name": "softban",
   "category": "moderation",
-  "description": "Ban a user for a set time. They are unbanned automatically."
+  "description": "Ban a user for a set time. They are unbanned automatically.",
+  "usage": "<@user|ID> <duration> [reason]",
+  "permissions": "Ban Members",
+  "examples": [
+   "{prefix}softban @member 7d Spamming",
+   "{prefix}tempban @member 12h"
+  ],
+  "aliases": [
+   "tempban"
+  ]
  },
  {
   "name": "unban",
   "category": "moderation",
-  "description": "Lift a ban, using the user's ID."
+  "description": "Lift a ban, using the user's ID.",
+  "usage": "<user ID> [reason]",
+  "permissions": "Ban Members",
+  "examples": [
+   "{prefix}unban 123456789012345678 Appeal accepted"
+  ],
+  "aliases": []
  },
  {
   "name": "kick",
   "category": "moderation",
-  "description": "Kick a member out of the server. They can rejoin with an invite."
+  "description": "Kick a member out of the server. They can rejoin with an invite.",
+  "usage": "<@member> [reason]",
+  "permissions": "Kick Members",
+  "examples": [
+   "{prefix}kick @member Rule violation"
+  ],
+  "aliases": []
  },
  {
   "name": "timeout",
   "category": "moderation",
-  "description": "Time out a member for a set time using a Discord timeout."
+  "description": "Time out a member for a set time using a Discord timeout.",
+  "usage": "<@member> <duration> [reason]",
+  "permissions": "Moderate Members",
+  "examples": [
+   "{prefix}timeout @member 10m Spamming"
+  ],
+  "aliases": []
  },
  {
   "name": "untimeout",
   "category": "moderation",
-  "description": "End a member's timeout early so they can talk again."
+  "description": "End a member's timeout early so they can talk again.",
+  "usage": "<@member> [reason]",
+  "permissions": "Moderate Members",
+  "examples": [
+   "{prefix}untimeout @member",
+   "{prefix}untimeout @member Appeal accepted"
+  ],
+  "aliases": []
  },
  {
   "name": "mute",
   "category": "moderation",
-  "description": "Give a member the Muted role, for a set time or until unmuted."
+  "description": "Give a member the Muted role, for a set time or until unmuted.",
+  "usage": "<@member> [duration] [reason]",
+  "permissions": "Moderate Members",
+  "examples": [
+   "{prefix}mute @member 10m Spamming"
+  ],
+  "aliases": []
  },
  {
   "name": "unmute",
   "category": "moderation",
-  "description": "Take the Muted role off a member."
+  "description": "Take the Muted role off a member.",
+  "usage": "<@member> [reason]",
+  "permissions": "Moderate Members",
+  "examples": [
+   "{prefix}unmute @member"
+  ],
+  "aliases": []
  },
  {
   "name": "role",
   "category": "moderation",
-  "description": "Give a role to a member, or take one away."
+  "description": "Give a role to a member, or take one away.",
+  "usage": "add|remove <@member> <role>",
+  "permissions": "Manage Roles",
+  "examples": [
+   "{prefix}role add @member Veteran",
+   "{prefix}role r @member Veteran"
+  ],
+  "aliases": []
  },
  {
   "name": "role add",
   "category": "moderation",
-  "description": "Give a role to a member."
+  "description": "Give a role to a member.",
+  "usage": "<@member> <role>",
+  "permissions": "Manage Roles",
+  "examples": [
+   "{prefix}role a @member Veteran"
+  ],
+  "aliases": []
  },
  {
   "name": "role remove",
   "category": "moderation",
-  "description": "Take a role from a member."
+  "description": "Take a role from a member.",
+  "usage": "<@member> <role>",
+  "permissions": "Manage Roles",
+  "examples": [
+   "{prefix}role r @member Veteran"
+  ],
+  "aliases": []
  },
  {
   "name": "restore",
   "category": "moderation",
-  "description": "Give back the roles a member had before leaving, a kick or a ban."
+  "description": "Give back the roles a member had before leaving, a kick or a ban.",
+  "usage": "<@member>",
+  "permissions": "Manage Roles",
+  "examples": [
+   "{prefix}restore @member"
+  ],
+  "aliases": []
  },
  {
   "name": "modlog",
   "category": "moderation",
-  "description": "Choose where moderation logs go and what gets logged."
+  "description": "Choose where moderation logs go and what gets logged.",
+  "usage": "[status|add|remove|reset|enable|disable]",
+  "permissions": "Administrator",
+  "examples": [
+   "{prefix}modlog add #logs",
+   "{prefix}modlog disable clear"
+  ],
+  "aliases": []
  },
  {
   "name": "status",
   "category": "moderation",
-  "description": "See which server features are on, and change them."
+  "description": "See which server features are on, and change them.",
+  "usage": "",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}status"
+  ],
+  "aliases": []
  },
  {
   "name": "modlog status",
   "category": "moderation",
-  "description": "Show the log channel and enabled log types."
+  "description": "Show the log channel and enabled log types.",
+  "usage": "",
+  "permissions": "Administrator",
+  "examples": [
+   "{prefix}modlog status"
+  ],
+  "aliases": []
  },
  {
   "name": "modlog reset",
   "category": "moderation",
-  "description": "Remove the log channel and enable every log type again."
+  "description": "Remove the log channel and enable every log type again.",
+  "usage": "",
+  "permissions": "Administrator",
+  "examples": [
+   "{prefix}modlog reset"
+  ],
+  "aliases": []
  },
  {
   "name": "modlog enable",
   "category": "moderation",
-  "description": "Turn on one log type, or all of them."
+  "description": "Turn on one log type, or all of them.",
+  "usage": "<type|all>",
+  "permissions": "Administrator",
+  "examples": [
+   "{prefix}modlog enable ban"
+  ],
+  "aliases": []
  },
  {
   "name": "modlog disable",
   "category": "moderation",
-  "description": "Turn off one log type, or all of them."
+  "description": "Turn off one log type, or all of them.",
+  "usage": "<type|all>",
+  "permissions": "Administrator",
+  "examples": [
+   "{prefix}modlog disable role"
+  ],
+  "aliases": []
  },
  {
   "name": "clear",
   "category": "moderation",
-  "description": "Delete 1 to 100 recent messages here. Pinned messages are kept."
+  "description": "Delete 1 to 100 recent messages here. Pinned messages are kept.",
+  "usage": "<amount>",
+  "permissions": "Manage Messages",
+  "examples": [
+   "{prefix}clear 20",
+   "{prefix}purge 50"
+  ],
+  "aliases": [
+   "purge"
+  ]
  },
  {
   "name": "lock",
   "category": "moderation",
-  "description": "Stop @everyone from sending messages in a channel."
+  "description": "Stop @everyone from sending messages in a channel.",
+  "usage": "[#channel] [duration]",
+  "permissions": "Manage Channels",
+  "examples": [
+   "{prefix}lock #general",
+   "{prefix}lock #general 5m"
+  ],
+  "aliases": []
  },
  {
   "name": "unlock",
   "category": "moderation",
-  "description": "Let @everyone send messages in a locked channel again."
+  "description": "Let @everyone send messages in a locked channel again.",
+  "usage": "[#channel] [duration]",
+  "permissions": "Manage Channels",
+  "examples": [
+   "{prefix}unlock #general",
+   "{prefix}unlock #general 5m"
+  ],
+  "aliases": []
  },
  {
   "name": "cooldown",
   "category": "moderation",
-  "description": "Check, set or reset a channel's slowmode."
+  "description": "Check, set or reset a channel's slowmode.",
+  "usage": "[#channel] | set [#channel] <duration> | reset [#channel]",
+  "permissions": "Manage Channels",
+  "examples": [
+   "{prefix}cooldown",
+   "{prefix}cooldown set #general 30s",
+   "{prefix}slowmode reset #general"
+  ],
+  "aliases": [
+   "slowmode"
+  ]
  },
  {
   "name": "calc",
   "category": "utility",
-  "description": "Calculate something. Understands 8k, 3e4, brackets and powers."
+  "description": "Calculate something. Understands 8k, 3e4, brackets and powers.",
+  "usage": "<expression>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}calc 12*14+(1512/4)",
+   "{prefix}calc 4.5k*3"
+  ],
+  "aliases": []
  },
  {
   "name": "prefix",
   "category": "utility",
-  "description": "Show or change the prefix used for text commands."
+  "description": "Show or change the prefix used for text commands.",
+  "usage": "[set <new_prefix>]",
+  "permissions": "Everyone to view; Administrator to change",
+  "examples": [
+   "{prefix}prefix",
+   "{prefix}prefix set ?"
+  ],
+  "aliases": []
  },
  {
   "name": "poll",
   "category": "utility",
-  "description": "Create a poll. Answers are separated with |, or leave them out for Yes and No."
+  "description": "Create a poll. Answers are separated with |, or leave them out for Yes and No.",
+  "usage": "[duration] [single|multi] <question | answers>",
+  "permissions": "Send Polls",
+  "examples": [
+   "{prefix}poll Pizza tonight?",
+   "{prefix}poll 2d multi Which days? | Friday | Saturday"
+  ],
+  "aliases": []
  },
  {
   "name": "endpoll",
   "category": "utility",
-  "description": "End one of the bot's polls early."
+  "description": "End one of the bot's polls early.",
+  "usage": "[message link] (or reply to the poll)",
+  "permissions": "Manage Messages",
+  "examples": [
+   "{prefix}endpoll"
+  ],
+  "aliases": []
  },
  {
   "name": "translate",
   "category": "utility",
-  "description": "Translate text or a replied message. The source language is detected."
+  "description": "Translate text or a replied message. The source language is detected.",
+  "usage": "[language | from>to] [text]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}tr fr Good morning",
+   "{prefix}tr Bonjour tout le monde",
+   "{prefix}tr en>ar Hello",
+   "Reply to a message with: {prefix}tr ar"
+  ],
+  "aliases": []
  },
  {
   "name": "snipe",
   "category": "utility",
-  "description": "Show the last message deleted in this channel (kept for 10 minutes)."
+  "description": "Show the last message deleted in this channel (kept for 10 minutes).",
+  "usage": "[list|clear]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}snipe",
+   "{prefix}snipe list",
+   "{prefix}snipe clear"
+  ],
+  "aliases": []
  },
  {
   "name": "snipe list",
   "category": "utility",
-  "description": "Browse recently deleted messages in this channel."
+  "description": "Browse recently deleted messages in this channel.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}snipe list"
+  ],
+  "aliases": []
  },
  {
   "name": "snipe clear",
   "category": "utility",
-  "description": "Forget this channel's deleted messages."
+  "description": "Forget this channel's deleted messages.",
+  "usage": "",
+  "permissions": "Manage Messages",
+  "examples": [
+   "{prefix}snipe clear"
+  ],
+  "aliases": []
  },
  {
   "name": "tz",
   "category": "utility",
-  "description": "Show a member's location, time zone and local time."
+  "description": "Show a member's location, time zone and local time.",
+  "usage": "[@member] | set <city> | remove | list",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}tz @member",
+   "{prefix}tz set Tunis",
+   "{prefix}tz list"
+  ],
+  "aliases": [
+   "timezone"
+  ]
  },
  {
   "name": "tz set",
   "category": "utility",
-  "description": "Set your location and time zone."
+  "description": "Set your location and time zone.",
+  "usage": "<city or zone>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}tz set Paris, France"
+  ],
+  "aliases": []
  },
  {
   "name": "tz remove",
   "category": "utility",
-  "description": "Delete your saved location and time zone."
+  "description": "Delete your saved location and time zone.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}tz remove"
+  ],
+  "aliases": []
  },
  {
   "name": "tz list",
   "category": "utility",
-  "description": "List members who have set a time zone."
+  "description": "List members who have set a time zone.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}tz list"
+  ],
+  "aliases": []
  },
  {
   "name": "tag",
   "category": "utility",
-  "description": "Send a saved message."
+  "description": "Send a saved message.",
+  "usage": "<name>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}tag rules"
+  ],
+  "aliases": []
  },
  {
   "name": "tag create",
   "category": "utility",
-  "description": "Save a new plain text tag."
+  "description": "Save a new plain text tag.",
+  "usage": "<name> <text>",
+  "permissions": "Manage Messages",
+  "examples": [
+   "{prefix}tag create rules Be kind."
+  ],
+  "aliases": []
  },
  {
   "name": "tag embed",
   "category": "utility",
-  "description": "Save a new embed tag."
+  "description": "Save a new embed tag.",
+  "usage": "<name> <title | text>",
+  "permissions": "Manage Messages",
+  "examples": [
+   "{prefix}tag embed rules Rules | Be kind."
+  ],
+  "aliases": []
  },
  {
   "name": "tag edit",
   "category": "utility",
-  "description": "Change a tag's text."
+  "description": "Change a tag's text.",
+  "usage": "<name> <text>",
+  "permissions": "Manage Messages",
+  "examples": [
+   "{prefix}tag edit rules Be very kind."
+  ],
+  "aliases": []
  },
  {
   "name": "tag set",
   "category": "utility",
-  "description": "Customize a tag's embed: title, color, footer, images and more."
+  "description": "Customize a tag's embed: title, color, footer, images and more.",
+  "usage": "<name> <option> [value]",
+  "permissions": "Manage Messages",
+  "examples": [
+   "{prefix}tag set rules footer Last updated today",
+   "{prefix}tag set rules color #5865F2"
+  ],
+  "aliases": []
  },
  {
   "name": "tag delete",
   "category": "utility",
-  "description": "Delete a tag and the triggers that use it."
+  "description": "Delete a tag and the triggers that use it.",
+  "usage": "<name>",
+  "permissions": "Manage Messages",
+  "examples": [
+   "{prefix}tag delete rules"
+  ],
+  "aliases": []
  },
  {
   "name": "tag list",
   "category": "utility",
-  "description": "List this server's tags."
+  "description": "List this server's tags.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}tag list"
+  ],
+  "aliases": []
  },
  {
   "name": "trigger",
   "category": "utility",
-  "description": "Open the trigger menu to list or add react/reply triggers."
+  "description": "Open the trigger menu to list or add react/reply triggers.",
+  "usage": "[reply|tag|react|delete]",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}trigger",
+   "{prefix}trigger reply \"hello\" Hi there"
+  ],
+  "aliases": []
  },
  {
   "name": "trigger reply",
   "category": "utility",
-  "description": "Reply with a message when a phrase is said."
+  "description": "Reply with a message when a phrase is said.",
+  "usage": "<\"phrase\"> <text>",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}trigger reply \"good morning\" Morning!"
+  ],
+  "aliases": []
  },
  {
   "name": "trigger tag",
   "category": "utility",
-  "description": "Send a tag when a phrase is said."
+  "description": "Send a tag when a phrase is said.",
+  "usage": "<\"phrase\"> <tag>",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}trigger tag \"the rules\" rules"
+  ],
+  "aliases": []
  },
  {
   "name": "trigger react",
   "category": "utility",
-  "description": "React with an emoji when a phrase is said."
+  "description": "React with an emoji when a phrase is said.",
+  "usage": "<\"phrase\"> <emoji>",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}trigger react \"good job\" 🎉"
+  ],
+  "aliases": []
  },
  {
   "name": "trigger delete",
   "category": "utility",
-  "description": "Remove a phrase's reaction and reply."
+  "description": "Remove a phrase's reaction and reply.",
+  "usage": "<phrase>",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}trigger delete good job"
+  ],
+  "aliases": []
  },
  {
   "name": "servers",
   "category": "utility",
-  "description": "Bot owner only: browse, search, leave or blacklist the bot's servers."
+  "description": "Bot owner only: browse, search, leave or blacklist the bot's servers.",
+  "usage": "[search]",
+  "permissions": "Bot owner",
+  "examples": [
+   "{prefix}servers",
+   "{prefix}servers gaming"
+  ],
+  "aliases": []
  },
  {
   "name": "blacklist",
   "category": "utility",
-  "description": "Bot owner only: show blacklisted users and servers."
+  "description": "Bot owner only: show blacklisted users and servers.",
+  "usage": "[search]",
+  "permissions": "Bot owner",
+  "examples": [
+   "{prefix}blacklist"
+  ],
+  "aliases": []
  },
  {
   "name": "blacklist list",
   "category": "utility",
-  "description": "Bot owner only: show blacklisted users and servers."
+  "description": "Bot owner only: show blacklisted users and servers.",
+  "usage": "[search]",
+  "permissions": "Bot owner",
+  "examples": [
+   "{prefix}blacklist list"
+  ],
+  "aliases": []
  },
  {
   "name": "blacklist user",
   "category": "utility",
-  "description": "Bot owner only: block a user from using the bot."
+  "description": "Bot owner only: block a user from using the bot.",
+  "usage": "<@user|ID> [reason]",
+  "permissions": "Bot owner",
+  "examples": [
+   "{prefix}blacklist user 123456789012345678"
+  ],
+  "aliases": []
  },
  {
   "name": "blacklist server",
   "category": "utility",
-  "description": "Bot owner only: block a server and leave it."
+  "description": "Bot owner only: block a server and leave it.",
+  "usage": "<server ID> [reason]",
+  "permissions": "Bot owner",
+  "examples": [
+   "{prefix}blacklist server 123456789012345678"
+  ],
+  "aliases": []
  },
  {
   "name": "blacklist remove",
   "category": "utility",
-  "description": "Bot owner only: unblock a user or server."
+  "description": "Bot owner only: unblock a user or server.",
+  "usage": "<ID>",
+  "permissions": "Bot owner",
+  "examples": [
+   "{prefix}blacklist remove 123456789012345678"
+  ],
+  "aliases": []
  },
  {
   "name": "giveaway",
   "category": "utility",
-  "description": "Show the giveaways that are running."
+  "description": "Show the giveaways that are running.",
+  "usage": "[start|end|reroll|cancel]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}giveaway"
+  ],
+  "aliases": []
  },
  {
   "name": "giveaway start",
   "category": "utility",
-  "description": "Start a giveaway that members enter with a button."
+  "description": "Start a giveaway that members enter with a button.",
+  "usage": "<duration> <winners> <prize> [donor:] [message:] [channel:] [role:] [image:]",
+  "permissions": "Staff",
+  "examples": [
+   "{prefix}giveaway start 1d 1 Discord Nitro donor: @member message: Good luck!"
+  ],
+  "aliases": []
  },
  {
   "name": "giveaway end",
   "category": "utility",
-  "description": "End a giveaway now and draw the winners."
+  "description": "End a giveaway now and draw the winners.",
+  "usage": "<message ID|link>",
+  "permissions": "Staff",
+  "examples": [
+   "{prefix}giveaway end 123456789012345678"
+  ],
+  "aliases": []
  },
  {
   "name": "giveaway reroll",
   "category": "utility",
-  "description": "Draw new winners for an ended giveaway."
+  "description": "Draw new winners for an ended giveaway.",
+  "usage": "<message ID|link> [winners]",
+  "permissions": "Staff",
+  "examples": [
+   "{prefix}giveaway reroll 123456789012345678"
+  ],
+  "aliases": []
  },
  {
   "name": "giveaway cancel",
   "category": "utility",
-  "description": "Delete a running giveaway without drawing winners."
+  "description": "Delete a running giveaway without drawing winners.",
+  "usage": "<message ID|link>",
+  "permissions": "Staff",
+  "examples": [
+   "{prefix}giveaway cancel 123456789012345678"
+  ],
+  "aliases": []
  },
  {
   "name": "daily",
   "category": "economy",
-  "description": "Claim your daily noodles. Claim every day to build a streak."
+  "description": "Claim your daily noodles. Claim every day to build a streak.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}daily"
+  ],
+  "aliases": []
  },
  {
   "name": "pot",
   "category": "economy",
-  "description": "Start a midnight pot and cook for a customer together."
+  "description": "Start a midnight pot and cook for a customer together.",
+  "usage": "",
+  "permissions": "Manage Messages, Manage Server or Timeout Members",
+  "examples": [
+   "{prefix}pot"
+  ],
+  "aliases": [
+   "pt",
+   "midnight"
+  ]
  },
  {
   "name": "pot guide",
   "category": "economy",
-  "description": "How the Midnight Pot works."
+  "description": "How the Midnight Pot works.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}pot guide"
+  ],
+  "aliases": []
  },
  {
   "name": "pot pantry",
   "category": "economy",
-  "description": "See which ingredients fit each craving."
+  "description": "See which ingredients fit each craving.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}pot pantry"
+  ],
+  "aliases": []
  },
  {
   "name": "pot book",
   "category": "economy",
-  "description": "See the customers you have served."
+  "description": "See the customers you have served.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}pot book"
+  ],
+  "aliases": []
  },
  {
   "name": "cook",
   "category": "economy",
-  "description": "Cook a dish for noodles."
+  "description": "Cook a dish for noodles.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}cook"
+  ],
+  "aliases": []
  },
  {
   "name": "balance",
   "category": "economy",
-  "description": "See a member's noodles, rank and daily streak."
+  "description": "See a member's noodles, rank and daily streak.",
+  "usage": "[@member]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}balance"
+  ],
+  "aliases": []
  },
  {
   "name": "inventory",
   "category": "economy",
-  "description": "See what you own: weapons, trophies, tools, cosmetics and dishes."
+  "description": "See what you own: weapons, trophies, tools, cosmetics and dishes.",
+  "usage": "[@member]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}inventory"
+  ],
+  "aliases": []
  },
  {
   "name": "recipes",
   "category": "economy",
-  "description": "Open your recipe book."
+  "description": "Open your recipe book.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}recipes"
+  ],
+  "aliases": []
  },
  {
   "name": "shop",
   "category": "economy",
-  "description": "Browse and buy weapons, kitchen tools, and rank card or leaderboard cosmetics."
+  "description": "Browse and buy weapons, kitchen tools, and rank card or leaderboard cosmetics.",
+  "usage": "[weapons|kitchen|backgrounds|boards|frames]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}shop",
+   "{prefix}shop backgrounds"
+  ],
+  "aliases": []
  },
  {
   "name": "use",
   "category": "economy",
-  "description": "Equip a weapon, background or frame you own."
+  "description": "Equip a weapon, background or frame you own.",
+  "usage": "<id or name>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}use w2",
+   "{prefix}use Sunset Glow"
+  ],
+  "aliases": []
  },
  {
   "name": "item",
   "category": "economy",
-  "description": "See everything about a shop item or an animal."
+  "description": "See everything about a shop item or an animal.",
+  "usage": "<id or name>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}item k1",
+   "{prefix}item Bow",
+   "{prefix}item deer"
+  ],
+  "aliases": []
  },
  {
   "name": "buy",
   "category": "economy",
-  "description": "Buy an item without opening the shop."
+  "description": "Buy an item without opening the shop.",
+  "usage": "<id or name>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}buy w2",
+   "{prefix}buy Bigger pot"
+  ],
+  "aliases": []
  },
  {
   "name": "give",
   "category": "economy",
-  "description": "Give some of your noodles to someone."
+  "description": "Give some of your noodles to someone.",
+  "usage": "<@member> <amount>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}give @member 100"
+  ],
+  "aliases": []
  },
  {
   "name": "economyrules",
   "category": "economy",
-  "description": "Read the economy rules and how-to-play guide."
+  "description": "Read the economy rules and how-to-play guide.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}economyrules"
+  ],
+  "aliases": []
  },
  {
   "name": "cooldowns",
   "category": "economy",
-  "description": "See your cooldowns and daily cooking goal."
+  "description": "See your cooldowns and daily cooking goal.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}cooldowns"
+  ],
+  "aliases": []
  },
  {
   "name": "tasks",
   "category": "economy",
-  "description": "View and claim rewards for daily, weekly, and monthly economy tasks."
+  "description": "View and claim rewards for daily, weekly, and monthly economy tasks.",
+  "usage": "[daily|weekly|monthly]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}tasks",
+   "{prefix}tasks weekly"
+  ],
+  "aliases": [
+   "t",
+   "quests",
+   "missions"
+  ]
  },
  {
   "name": "reminders",
   "category": "economy",
-  "description": "Enable or disable cooldown reminders for economy commands."
+  "description": "Enable or disable cooldown reminders for economy commands.",
+  "usage": "[daily|cook|deliver|hunt|all] [on|off]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}reminders",
+   "{prefix}reminders cook off",
+   "{prefix}reminders all on"
+  ],
+  "aliases": [
+   "reminder",
+   "rem"
+  ]
  },
  {
   "name": "deliver",
   "category": "economy",
-  "description": "Deliver an order for noodles. Further places pay more and take longer."
+  "description": "Deliver an order for noodles. Further places pay more and take longer.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}deliver"
+  ],
+  "aliases": []
  },
  {
   "name": "coinflip",
   "category": "economy",
-  "description": "Bet noodles on a coin flip."
+  "description": "Bet noodles on a coin flip.",
+  "usage": "<bet> [heads|tails]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}coinflip 100 tails"
+  ],
+  "aliases": []
  },
  {
   "name": "gift",
   "category": "economy",
-  "description": "Bot owner only: give noodles to a member."
+  "description": "Bot owner only: give noodles to a member.",
+  "usage": "<@member> <amount>",
+  "permissions": "Bot owner",
+  "examples": [
+   "{prefix}gift @member 1000"
+  ],
+  "aliases": []
  },
  {
   "name": "take",
   "category": "economy",
-  "description": "Bot owner only: remove noodles from a member."
+  "description": "Bot owner only: remove noodles from a member.",
+  "usage": "<@member> <amount>",
+  "permissions": "Bot owner",
+  "examples": [
+   "{prefix}take @member 1000"
+  ],
+  "aliases": []
  },
  {
   "name": "slots",
   "category": "economy",
-  "description": "Spin the noodle slot machine."
+  "description": "Spin the noodle slot machine.",
+  "usage": "<bet>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}slots 100"
+  ],
+  "aliases": []
  },
  {
   "name": "blackjack",
   "category": "economy",
-  "description": "Play blackjack against the dealer."
+  "description": "Play blackjack against the dealer.",
+  "usage": "<bet>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}blackjack 100"
+  ],
+  "aliases": []
  },
  {
   "name": "hunt",
   "category": "economy",
-  "description": "Go hunting: aim with the buttons and shoot."
+  "description": "Go hunting: aim with the buttons and shoot.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}hunt"
+  ],
+  "aliases": []
  },
  {
   "name": "profile",
   "category": "economy",
-  "description": "See a member's levels, noodles, gear, kitchen and trophies."
+  "description": "See a member's levels, noodles, gear, kitchen and trophies.",
+  "usage": "[@member]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}profile",
+   "{prefix}profile @member"
+  ],
+  "aliases": []
  },
  {
   "name": "roulette",
   "category": "economy",
-  "description": "Bet on the roulette wheel."
+  "description": "Bet on the roulette wheel.",
+  "usage": "<bet> <red|black|even|odd|0-36>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}roulette 100 red"
+  ],
+  "aliases": []
  },
  {
   "name": "trade",
   "category": "economy",
-  "description": "Offer a weapon or trophy to a member for noodles."
+  "description": "Offer a weapon or trophy to a member for noodles.",
+  "usage": "<@member> <item> <price> [amount]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}trade @member deer 500 2"
+  ],
+  "aliases": []
  },
  {
   "name": "rich",
   "category": "economy",
-  "description": "See who has the most noodles."
+  "description": "See who has the most noodles.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}rich"
+  ],
+  "aliases": []
  },
  {
   "name": "rank",
   "category": "levels",
-  "description": "Show the level, XP and server rank of you or another member."
+  "description": "Show the level, XP and server rank of you or another member.",
+  "usage": "[@member]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}rank",
+   "{prefix}rank @member"
+  ],
+  "aliases": []
  },
  {
   "name": "leaderboard",
   "category": "levels",
-  "description": "Show the rank or economy leaderboard, 10 per page."
+  "description": "Show the rank or economy leaderboard, 10 per page.",
+  "usage": "[weekly|monthly|overall] [rank|economy]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}leaderboard",
+   "{prefix}lb weekly",
+   "{prefix}lb overall economy"
+  ],
+  "aliases": []
  },
  {
   "name": "levels",
   "category": "levels",
-  "description": "Manage the XP system: turn it on, off or check it."
+  "description": "Manage the XP system: turn it on, off or check it.",
+  "usage": "[enable|disable|status]",
+  "permissions": "Everyone to view; Administrator to change",
+  "examples": [
+   "{prefix}levels status"
+  ],
+  "aliases": []
  },
  {
   "name": "levels enable",
   "category": "levels",
-  "description": "Turn on XP earning and level-up messages."
+  "description": "Turn on XP earning and level-up messages.",
+  "usage": "",
+  "permissions": "Administrator",
+  "examples": [
+   "{prefix}levels enable"
+  ],
+  "aliases": []
  },
  {
   "name": "levels disable",
   "category": "levels",
-  "description": "Pause XP earning. Saved progress is kept."
+  "description": "Pause XP earning. Saved progress is kept.",
+  "usage": "",
+  "permissions": "Administrator",
+  "examples": [
+   "{prefix}levels disable"
+  ],
+  "aliases": []
  },
  {
   "name": "levelreward",
   "category": "levels",
-  "description": "Manage the roles given when members reach a level."
+  "description": "Manage the roles given when members reach a level.",
+  "usage": "[add|remove|list]",
+  "permissions": "Everyone to view; Administrator to change",
+  "examples": [
+   "{prefix}levelreward list"
+  ],
+  "aliases": []
  },
  {
   "name": "levelreward add",
   "category": "levels",
-  "description": "Give a role automatically at a chosen level."
+  "description": "Give a role automatically at a chosen level.",
+  "usage": "<level> <@role>",
+  "permissions": "Administrator",
+  "examples": [
+   "{prefix}levelreward add 10 @Veteran"
+  ],
+  "aliases": []
  },
  {
   "name": "levelreward remove",
   "category": "levels",
-  "description": "Delete one or all role rewards from a level."
+  "description": "Delete one or all role rewards from a level.",
+  "usage": "<level> [@role]",
+  "permissions": "Administrator",
+  "examples": [
+   "{prefix}levelreward remove 10 @Veteran"
+  ],
+  "aliases": []
  },
  {
   "name": "levelreward list",
   "category": "levels",
-  "description": "List every level that has a role reward."
+  "description": "List every level that has a role reward.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}levelreward list"
+  ],
+  "aliases": []
  },
  {
   "name": "play",
   "category": "music",
-  "description": "Play a song in your voice channel, or add it to the queue."
+  "description": "Play a song in your voice channel, or add it to the queue.",
+  "usage": "<song or link>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}play lofi beats",
+   "{prefix}play https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"
+  ],
+  "aliases": []
  },
  {
   "name": "pause",
   "category": "music",
-  "description": "Pause the current song."
+  "description": "Pause the current song.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}pause"
+  ],
+  "aliases": []
  },
  {
   "name": "resume",
   "category": "music",
-  "description": "Continue a paused song."
+  "description": "Continue a paused song.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}resume"
+  ],
+  "aliases": []
  },
  {
   "name": "skip",
   "category": "music",
-  "description": "Skip to the next song in the queue."
+  "description": "Skip to the next song in the queue.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}skip"
+  ],
+  "aliases": []
  },
  {
   "name": "stop",
   "category": "music",
-  "description": "Clear the queue and leave the voice channel."
+  "description": "Clear the queue and leave the voice channel.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}stop",
+   "{prefix}leave"
+  ],
+  "aliases": []
  },
  {
   "name": "queue",
   "category": "music",
-  "description": "Show the song playing now and what comes next."
+  "description": "Show the song playing now and what comes next.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}queue",
+   "{prefix}np"
+  ],
+  "aliases": []
  },
  {
   "name": "tts",
   "category": "voice",
-  "description": "Say something in your voice channel with text to speech."
+  "description": "Say something in your voice channel with text to speech.",
+  "usage": "<text>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}tts Hello everyone"
+  ],
+  "aliases": []
  },
  {
   "name": "tts join",
   "category": "voice",
-  "description": "Bring the bot into your voice channel."
+  "description": "Bring the bot into your voice channel.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}tts join"
+  ],
+  "aliases": []
  },
  {
   "name": "tts leave",
   "category": "voice",
-  "description": "Make the bot leave the voice channel."
+  "description": "Make the bot leave the voice channel.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}tts leave"
+  ],
+  "aliases": []
  },
  {
   "name": "tts skip",
   "category": "voice",
-  "description": "Skip the line being said."
+  "description": "Skip the line being said.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}tts skip"
+  ],
+  "aliases": []
  },
  {
   "name": "tts voice",
   "category": "voice",
-  "description": "Choose the voice that reads your messages."
+  "description": "Choose the voice that reads your messages.",
+  "usage": "<name>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}tts voice ar-TN-HediNeural"
+  ],
+  "aliases": []
  },
  {
   "name": "tts voices",
   "category": "voice",
-  "description": "List the available voices for a language."
+  "description": "List the available voices for a language.",
+  "usage": "[language]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}tts voices fr"
+  ],
+  "aliases": []
  },
  {
   "name": "tts speed",
   "category": "voice",
-  "description": "Change how fast your messages are read."
+  "description": "Change how fast your messages are read.",
+  "usage": "<-50 to 100>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}tts speed 20"
+  ],
+  "aliases": []
  },
  {
   "name": "tts pitch",
   "category": "voice",
-  "description": "Make your reading voice deeper or higher."
+  "description": "Make your reading voice deeper or higher.",
+  "usage": "<-50 to 50>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}tts pitch -10"
+  ],
+  "aliases": []
  },
  {
   "name": "tts reset",
   "category": "voice",
-  "description": "Reset your voice, speed and pitch."
+  "description": "Reset your voice, speed and pitch.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}tts reset"
+  ],
+  "aliases": []
  },
  {
   "name": "tts settings",
   "category": "voice",
-  "description": "Show your speech settings and the server's."
+  "description": "Show your speech settings and the server's.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}tts settings"
+  ],
+  "aliases": []
  },
  {
   "name": "tts channel",
   "category": "voice",
-  "description": "Pick a channel for the bot to join and read aloud, or none."
+  "description": "Pick a channel for the bot to join and read aloud, or none.",
+  "usage": "[#channel]",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}tts channel #voice-chat"
+  ],
+  "aliases": []
  },
  {
   "name": "tts maxlength",
   "category": "voice",
-  "description": "Set the longest message the bot will read."
+  "description": "Set the longest message the bot will read.",
+  "usage": "<20 to 500>",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}tts maxlength 250"
+  ],
+  "aliases": []
  },
  {
   "name": "tts names",
   "category": "voice",
-  "description": "Say or skip the author's name when reading a channel."
+  "description": "Say or skip the author's name when reading a channel.",
+  "usage": "<on|off>",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}tts names off"
+  ],
+  "aliases": []
  },
  {
   "name": "tts toggle",
   "category": "voice",
-  "description": "Turn text to speech on or off for this server."
+  "description": "Turn text to speech on or off for this server.",
+  "usage": "<on|off>",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}tts toggle off"
+  ],
+  "aliases": []
  },
  {
   "name": "tts defaultvoice",
   "category": "voice",
-  "description": "Set the voice used by members without their own."
+  "description": "Set the voice used by members without their own.",
+  "usage": "<name>",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}tts defaultvoice en-US-GuyNeural"
+  ],
+  "aliases": []
  },
  {
   "name": "vc",
   "category": "voice",
-  "description": "Show the control buttons for your voice channel."
+  "description": "Show the control buttons for your voice channel.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}vc"
+  ],
+  "aliases": []
  },
  {
   "name": "vc name",
   "category": "voice",
-  "description": "Rename your voice channel."
+  "description": "Rename your voice channel.",
+  "usage": "<name>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}vc name Study room"
+  ],
+  "aliases": []
  },
  {
   "name": "vc limit",
   "category": "voice",
-  "description": "Limit how many people can join your channel."
+  "description": "Limit how many people can join your channel.",
+  "usage": "<0-99>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}vc limit 4"
+  ],
+  "aliases": []
  },
  {
   "name": "vc lock",
   "category": "voice",
-  "description": "Stop new people from joining your channel."
+  "description": "Stop new people from joining your channel.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}vc lock"
+  ],
+  "aliases": []
  },
  {
   "name": "vc unlock",
   "category": "voice",
-  "description": "Let people join your channel again."
+  "description": "Let people join your channel again.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}vc unlock"
+  ],
+  "aliases": []
  },
  {
   "name": "vc hide",
   "category": "voice",
-  "description": "Hide your channel from the channel list."
+  "description": "Hide your channel from the channel list.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}vc hide"
+  ],
+  "aliases": []
  },
  {
   "name": "vc show",
   "category": "voice",
-  "description": "Make your hidden channel visible again."
+  "description": "Make your hidden channel visible again.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}vc show"
+  ],
+  "aliases": []
  },
  {
   "name": "vc permit",
   "category": "voice",
-  "description": "Let someone into your locked or hidden channel."
+  "description": "Let someone into your locked or hidden channel.",
+  "usage": "<@member>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}vc permit @member"
+  ],
+  "aliases": []
  },
  {
   "name": "vc remove",
   "category": "voice",
-  "description": "Disconnect someone from your channel and block them."
+  "description": "Disconnect someone from your channel and block them.",
+  "usage": "<@member>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}vc remove @member"
+  ],
+  "aliases": []
  },
  {
   "name": "vc transfer",
   "category": "voice",
-  "description": "Give your channel to someone in it."
+  "description": "Give your channel to someone in it.",
+  "usage": "<@member>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}vc transfer @member"
+  ],
+  "aliases": []
  },
  {
   "name": "vc claim",
   "category": "voice",
-  "description": "Take over a channel whose owner has left."
+  "description": "Take over a channel whose owner has left.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}vc claim"
+  ],
+  "aliases": []
  },
  {
   "name": "vc reset",
   "category": "voice",
-  "description": "Forget your saved channel name and limit."
+  "description": "Forget your saved channel name and limit.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}vc reset"
+  ],
+  "aliases": []
  },
  {
   "name": "vc setup",
   "category": "voice",
-  "description": "Set up the channel people join to get their own."
+  "description": "Set up the channel people join to get their own.",
+  "usage": "[voice channel]",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}vc setup"
+  ],
+  "aliases": []
  },
  {
   "name": "vc disable",
   "category": "voice",
-  "description": "Stop creating personal voice channels."
+  "description": "Stop creating personal voice channels.",
+  "usage": "",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}vc disable"
+  ],
+  "aliases": []
  },
  {
   "name": "modlog add",
   "category": "moderation",
-  "description": "Add a log channel, or change whether it shows public or private logs."
+  "description": "Add a log channel, or change whether it shows public or private logs.",
+  "usage": "[#channel] [all|public|private]",
+  "permissions": "Administrator",
+  "examples": [
+   "{prefix}modlog add #punishments public",
+   "{prefix}modlog add #staff-logs private"
+  ],
+  "aliases": []
  },
  {
   "name": "modlog remove",
   "category": "moderation",
-  "description": "Stop sending moderation logs to a channel."
+  "description": "Stop sending moderation logs to a channel.",
+  "usage": "[#channel]",
+  "permissions": "Administrator",
+  "examples": [
+   "{prefix}modlog remove #mod-logs"
+  ],
+  "aliases": []
  },
  {
   "name": "command",
   "category": "moderation",
-  "description": "Show every command and whether it is enabled."
+  "description": "Show every command and whether it is enabled.",
+  "usage": "[list|disable|enable|reset]",
+  "permissions": "Staff",
+  "examples": [
+   "{prefix}command"
+  ],
+  "aliases": []
  },
  {
   "name": "command list",
   "category": "moderation",
-  "description": "Show every command and whether it is enabled."
+  "description": "Show every command and whether it is enabled.",
+  "usage": "[#channel]",
+  "permissions": "Staff",
+  "examples": [
+   "{prefix}command list",
+   "{prefix}command list #general"
+  ],
+  "aliases": []
  },
  {
   "name": "command disable",
   "category": "moderation",
-  "description": "Turn off a command or category, everywhere or in one channel."
+  "description": "Turn off a command or category, everywhere or in one channel.",
+  "usage": "<name> [#channel]",
+  "permissions": "Staff",
+  "examples": [
+   "{prefix}command disable music",
+   "{prefix}command disable rank #general"
+  ],
+  "aliases": []
  },
  {
   "name": "command enable",
   "category": "moderation",
-  "description": "Turn a command or category back on. Channel rules beat server rules."
+  "description": "Turn a command or category back on. Channel rules beat server rules.",
+  "usage": "<name> [#channel]",
+  "permissions": "Staff",
+  "examples": [
+   "{prefix}command enable music #music"
+  ],
+  "aliases": []
  },
  {
   "name": "command reset",
   "category": "moderation",
-  "description": "Turn every command back on everywhere."
+  "description": "Turn every command back on everywhere.",
+  "usage": "",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}command reset"
+  ],
+  "aliases": []
  },
  {
   "name": "antiraid",
   "category": "moderation",
-  "description": "Show whether very new accounts are kicked when they join."
+  "description": "Show whether very new accounts are kicked when they join.",
+  "usage": "[on|off]",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}antiraid"
+  ],
+  "aliases": []
  },
  {
   "name": "antiraid on",
   "category": "moderation",
-  "description": "Kick accounts younger than a set age when they join."
+  "description": "Kick accounts younger than a set age when they join.",
+  "usage": "[age]",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}antiraid on",
+   "{prefix}antiraid on 30d"
+  ],
+  "aliases": []
  },
  {
   "name": "antiraid off",
   "category": "moderation",
-  "description": "Stop kicking new accounts."
+  "description": "Stop kicking new accounts.",
+  "usage": "",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}antiraid off"
+  ],
+  "aliases": []
  },
  {
   "name": "antispam",
   "category": "moderation",
-  "description": "Show the anti-spam settings."
+  "description": "Show the anti-spam settings.",
+  "usage": "[on|off|limit|timeout|ignore]",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}antispam"
+  ],
+  "aliases": []
  },
  {
   "name": "antispam on",
   "category": "moderation",
-  "description": "Delete spam and time out whoever sends it."
+  "description": "Delete spam and time out whoever sends it.",
+  "usage": "",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}antispam on"
+  ],
+  "aliases": []
  },
  {
   "name": "antispam off",
   "category": "moderation",
-  "description": "Stop checking messages for spam."
+  "description": "Stop checking messages for spam.",
+  "usage": "",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}antispam off"
+  ],
+  "aliases": []
  },
  {
   "name": "antispam limit",
   "category": "moderation",
-  "description": "Set how many messages in how many seconds counts as spam."
+  "description": "Set how many messages in how many seconds counts as spam.",
+  "usage": "<messages> <seconds>",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}antispam limit 6 5"
+  ],
+  "aliases": []
  },
  {
   "name": "antispam timeout",
   "category": "moderation",
-  "description": "Set how long spammers are timed out."
+  "description": "Set how long spammers are timed out.",
+  "usage": "<duration>",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}antispam timeout 10m"
+  ],
+  "aliases": []
  },
  {
   "name": "antispam ignore",
   "category": "moderation",
-  "description": "Ignore a channel or role, or watch it again."
+  "description": "Ignore a channel or role, or watch it again.",
+  "usage": "[#channel] [@role]",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}antispam ignore #spam",
+   "{prefix}antispam ignore @VIP"
+  ],
+  "aliases": []
  },
  {
   "name": "lockdown",
   "category": "moderation",
-  "description": "Stop members from talking in every public channel."
+  "description": "Stop members from talking in every public channel.",
+  "usage": "[reason]",
+  "permissions": "Administrator",
+  "examples": [
+   "{prefix}lockdown Raid in progress"
+  ],
+  "aliases": []
  },
  {
   "name": "lockdown end",
   "category": "moderation",
-  "description": "End the lockdown and restore the old permissions."
+  "description": "End the lockdown and restore the old permissions.",
+  "usage": "",
+  "permissions": "Administrator",
+  "examples": [
+   "{prefix}lockdown end"
+  ],
+  "aliases": []
  },
  {
   "name": "lockdown ignore",
   "category": "moderation",
-  "description": "Keep channels or categories unlocked in lockdowns, or undo that."
+  "description": "Keep channels or categories unlocked in lockdowns, or undo that.",
+  "usage": "[#channel ...]",
+  "permissions": "Administrator",
+  "examples": [
+   "{prefix}lockdown ignore #support #tickets",
+   "{prefix}lockdown ignore"
+  ],
+  "aliases": []
  },
  {
   "name": "ticket",
   "category": "tickets",
-  "description": "Show open tickets and how to get help."
+  "description": "Show open tickets and how to get help.",
+  "usage": "[setup|open|close|...]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}ticket"
+  ],
+  "aliases": []
  },
  {
   "name": "ticket setup",
   "category": "tickets",
-  "description": "Set the staff role and post the Open a ticket button."
+  "description": "Set the staff role and post the Open a ticket button.",
+  "usage": "<@role> [#channel]",
+  "permissions": "Administrator",
+  "examples": [
+   "{prefix}ticket setup @Staff #support"
+  ],
+  "aliases": []
  },
  {
   "name": "ticket panel",
   "category": "tickets",
-  "description": "Edit the ticket panel, its categories and the new-ticket message."
+  "description": "Edit the ticket panel, its categories and the new-ticket message.",
+  "usage": "",
+  "permissions": "Ticket staff",
+  "examples": [
+   "{prefix}ticket panel"
+  ],
+  "aliases": []
  },
  {
   "name": "ticket transcripts",
   "category": "tickets",
-  "description": "Choose a private channel for transcripts of deleted tickets."
+  "description": "Choose a private channel for transcripts of deleted tickets.",
+  "usage": "[#channel]",
+  "permissions": "Administrator",
+  "examples": [
+   "{prefix}ticket transcripts #transcripts"
+  ],
+  "aliases": []
  },
  {
   "name": "ticket disable",
   "category": "tickets",
-  "description": "Stop members from opening new tickets."
+  "description": "Stop members from opening new tickets.",
+  "usage": "",
+  "permissions": "Administrator",
+  "examples": [
+   "{prefix}ticket disable"
+  ],
+  "aliases": []
  },
  {
   "name": "ticket claim",
   "category": "tickets",
-  "description": "Take charge of this ticket."
+  "description": "Take charge of this ticket.",
+  "usage": "",
+  "permissions": "Ticket staff",
+  "examples": [
+   "{prefix}ticket claim"
+  ],
+  "aliases": []
  },
  {
   "name": "ticket unclaim",
   "category": "tickets",
-  "description": "Release a claimed ticket for other staff."
+  "description": "Release a claimed ticket for other staff.",
+  "usage": "",
+  "permissions": "Ticket staff",
+  "examples": [
+   "{prefix}ticket unclaim"
+  ],
+  "aliases": []
  },
  {
   "name": "ticket close",
   "category": "tickets",
-  "description": "Close this ticket and hide it from the person who opened it."
+  "description": "Close this ticket and hide it from the person who opened it.",
+  "usage": "[reason]",
+  "permissions": "Opener or ticket staff",
+  "examples": [
+   "{prefix}ticket close Solved"
+  ],
+  "aliases": []
  },
  {
   "name": "ticket reopen",
   "category": "tickets",
-  "description": "Reopen a closed ticket."
+  "description": "Reopen a closed ticket.",
+  "usage": "",
+  "permissions": "Ticket staff",
+  "examples": [
+   "{prefix}ticket reopen"
+  ],
+  "aliases": []
  },
  {
   "name": "ticket delete",
   "category": "tickets",
-  "description": "Save the transcript, then delete a closed ticket."
+  "description": "Save the transcript, then delete a closed ticket.",
+  "usage": "",
+  "permissions": "Ticket staff",
+  "examples": [
+   "{prefix}ticket delete"
+  ],
+  "aliases": []
  },
  {
   "name": "ticket add",
   "category": "tickets",
-  "description": "Let another member into this ticket."
+  "description": "Let another member into this ticket.",
+  "usage": "<@member>",
+  "permissions": "Ticket staff",
+  "examples": [
+   "{prefix}ticket add @member"
+  ],
+  "aliases": []
  },
  {
   "name": "ticket remove",
   "category": "tickets",
-  "description": "Take an added member out of this ticket."
+  "description": "Take an added member out of this ticket.",
+  "usage": "<@member>",
+  "permissions": "Ticket staff",
+  "examples": [
+   "{prefix}ticket remove @member"
+  ],
+  "aliases": []
  },
  {
   "name": "help",
   "category": "general",
-  "description": "Browse commands by category or look up a single command."
+  "description": "Browse commands by category or look up a single command.",
+  "usage": "[category|command]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}help",
+   "{prefix}help moderation",
+   "{prefix}help mute"
+  ],
+  "aliases": []
  },
  {
   "name": "ping",
   "category": "general",
-  "description": "Check how fast the bot is responding."
+  "description": "Check how fast the bot is responding.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}ping"
+  ],
+  "aliases": []
  },
  {
   "name": "server",
   "category": "general",
-  "description": "Show information about this server."
+  "description": "Show information about this server.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}server",
+   "{prefix}serverinfo"
+  ],
+  "aliases": []
  },
  {
   "name": "user",
   "category": "general",
-  "description": "Show information about you or another user."
+  "description": "Show information about you or another user.",
+  "usage": "[@user]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}user",
+   "{prefix}whois @member"
+  ],
+  "aliases": []
  },
  {
   "name": "info",
   "category": "general",
-  "description": "Show details about the bot, this server and uptime."
+  "description": "Show details about the bot, this server and uptime.",
+  "usage": "",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}info"
+  ],
+  "aliases": []
  },
  {
   "name": "hug",
   "category": "fun",
-  "description": "Give another member a warm hug."
+  "description": "Give another member a warm hug.",
+  "usage": "<@member>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}hug @member"
+  ],
+  "aliases": []
  },
  {
   "name": "slap",
   "category": "fun",
-  "description": "Playfully slap another member."
+  "description": "Playfully slap another member.",
+  "usage": "<@member>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}slap @member"
+  ],
+  "aliases": []
  },
  {
   "name": "poke",
   "category": "fun",
-  "description": "Poke another member to get their attention."
+  "description": "Poke another member to get their attention.",
+  "usage": "<@member>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}poke @member"
+  ],
+  "aliases": []
  },
  {
   "name": "pat",
   "category": "fun",
-  "description": "Give another member a gentle headpat."
+  "description": "Give another member a gentle headpat.",
+  "usage": "<@member>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}pat @member"
+  ],
+  "aliases": []
  },
  {
   "name": "bonk",
   "category": "fun",
-  "description": "Bonk another member for being silly."
+  "description": "Bonk another member for being silly.",
+  "usage": "<@member>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}bonk @member"
+  ],
+  "aliases": []
  },
  {
   "name": "highfive",
   "category": "fun",
-  "description": "Give another member a crisp high-five."
+  "description": "Give another member a crisp high-five.",
+  "usage": "<@member>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}highfive @member",
+   "{prefix}hi5 @member"
+  ],
+  "aliases": [
+   "hi5"
+  ]
  },
  {
   "name": "cuddle",
   "category": "fun",
-  "description": "Cuddle up with another member."
+  "description": "Cuddle up with another member.",
+  "usage": "<@member>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}cuddle @member"
+  ],
+  "aliases": []
  },
  {
   "name": "roast",
   "category": "fun",
-  "description": "Hit another member with a lighthearted roast."
+  "description": "Hit another member with a lighthearted roast.",
+  "usage": "<@member>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}roast @member"
+  ],
+  "aliases": []
  },
  {
   "name": "compliment",
   "category": "fun",
-  "description": "Send another member a wholesome compliment."
+  "description": "Send another member a wholesome compliment.",
+  "usage": "<@member>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}compliment @member"
+  ],
+  "aliases": []
  },
  {
   "name": "ship",
   "category": "fun",
-  "description": "Check the compatibility score between two members."
+  "description": "Check the compatibility score between two members.",
+  "usage": "<@member> [@member2]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}ship @member",
+   "{prefix}ship @a @b"
+  ],
+  "aliases": []
  },
  {
   "name": "vibecheck",
   "category": "fun",
-  "description": "Check a member's current vibe."
+  "description": "Check a member's current vibe.",
+  "usage": "[@member]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}vibecheck @member",
+   "{prefix}vibe"
+  ],
+  "aliases": [
+   "vibe"
+  ]
  },
  {
   "name": "rps",
   "category": "fun",
-  "description": "Challenge another member to Rock Paper Scissors."
+  "description": "Challenge another member to Rock Paper Scissors.",
+  "usage": "<@member>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}rps @member"
+  ],
+  "aliases": []
  },
  {
   "name": "duel",
   "category": "fun",
-  "description": "Challenge another member to a playful noodle duel."
+  "description": "Challenge another member to a playful noodle duel.",
+  "usage": "<@member>",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}duel @member"
+  ],
+  "aliases": []
  }
 ]

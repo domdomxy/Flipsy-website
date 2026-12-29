@@ -37,7 +37,7 @@ export default function CategoryCards({ guild, counts, off }) {
                   <input type="checkbox" role="switch" aria-label={`${name} commands`} checked={!!off && on} disabled={!off} onChange={(e) => set(key, e.target.checked)} />
                 </label>
               </div>
-              <h3><Link href="/commands">{name}</Link></h3>
+              <h3><Link href={`/dashboard/${guild}/commands#${key}`}>{name}</Link></h3>
               <p>{counts[key] ?? 0} commands</p>
             </article>
           );

@@ -467,3 +467,18 @@ body, .shell { min-height:calc(100vh / .9); }
 .collection em { font-style:normal; font-size:.875rem; color:var(--muted); }
 .collection a:hover span { color:var(--accent); }
 @media (max-width:45rem) { .navscroll { overflow:visible; } }
+
+/* commands page */
+.jump { display:flex; flex-wrap:wrap; gap:var(--s2); position:sticky; top:0; z-index:1; margin:0; padding:var(--s2) 0; max-width:none; background:var(--bg); }
+.jump a { padding:var(--s1) var(--s3); border:1px solid var(--line); border-radius:999px; font-size:.875rem; text-decoration:none; }
+.commandgroup { scroll-margin-top:4rem; }
+.commandgroup > div { display:grid; grid-template-columns:repeat(auto-fill,minmax(20rem,1fr)); gap:var(--s3); }
+.shell .commandgroup .card { margin:0; max-width:none; min-width:0; padding:var(--s4); }
+.commandgroup header { display:flex; justify-content:space-between; align-items:center; gap:var(--s3); }
+.commandgroup h3 { margin:0; font-size:1.125rem; }
+.commandgroup p { margin:var(--s2) 0 var(--s3); color:var(--muted); }
+.commandgroup dl { display:grid; grid-template-columns:auto minmax(0,1fr); gap:var(--s2) var(--s3); margin:0; font-size:.875rem; }
+.commandgroup dt { color:var(--muted); }
+.commandgroup dd { display:flex; flex-wrap:wrap; gap:var(--s1); margin:0; overflow-wrap:anywhere; }
+.commandgroup code { padding:0 var(--s1); border-radius:var(--s1); background:var(--line); }
+@media (max-width:45rem) { .commandgroup > div { grid-template-columns:1fr; } }

@@ -31,7 +31,7 @@ export default function Sidebar({ user, servers }) {
   const personal = [{ heading: 'Personal' },
     { sub: 'Backgrounds' }, [`/dashboard/member/${id}/backgrounds/rank`, 'Rank', Image], [`/dashboard/member/${id}/backgrounds/leaderboard`, 'Leaderboard', Trophy]];
   const links = current?.admin
-    ? [[`/dashboard/${id}`, 'Overview', LayoutGrid],
+    ? [[`/dashboard/${id}`, 'Overview', LayoutGrid], [`/dashboard/${id}/commands`, 'Commands', Terminal],
       { heading: 'Personal' }, [`/dashboard/member/${id}`, 'My profile', CircleUser], ...personal.slice(1),
       { heading: 'Management' }, { sub: 'General' }, [`/dashboard/${id}/tags`, 'Tags', Tag], [`/dashboard/${id}/triggers`, 'Triggers', Zap],
       { sub: 'Moderation' }, [`/dashboard/${id}/moderation/logs`, 'Mod logs', ScrollText], [`/dashboard/${id}/moderation/antispam`, 'Anti-spam', ShieldAlert], [`/dashboard/${id}/moderation/antiraid`, 'Anti-raid', UserX], ['Tickets', null, Ticket], [`/dashboard/${id}/tickets/panels`, 'Panels', null, true], [`/dashboard/${id}/tickets/categories`, 'Categories', null, true]]
