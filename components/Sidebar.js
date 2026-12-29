@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutGrid, SquareSlash, Terminal, Server, ChevronsUpDown, Tag, Zap, Ticket, House, LogOut } from 'lucide-react';
+import { LayoutGrid, SquareSlash, Terminal, Server, ChevronsUpDown, Tag, Zap, Ticket, LogOut } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 function Icon({ src, name }) {
@@ -45,7 +45,6 @@ export default function Sidebar({ user, servers }) {
       <details className="menu up" key={`u${path}`}>
         <summary><Icon src={avatar} name={name} /><span><b>{name}</b></span><ChevronsUpDown size={16} /></summary>
         <div>
-          <Link href="/"><House size={18} />Home page</Link>
           <Link href="/commands"><Terminal size={18} />Commands</Link>
           <p className="row">Theme <ThemeToggle /></p>
           <hr />
