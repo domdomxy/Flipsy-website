@@ -1,0 +1,6 @@
+.reminder { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+.reminder span { min-width:0; overflow-wrap:anywhere; }
+.reminder b, .reminder small { display:block; font-weight:500; }
+.reminder small { color:var(--muted); font-weight:400; }
+.shell .reminder.card { padding:.75rem 1.5rem; }
+.editor label { display:grid; gap:.25rem; }
