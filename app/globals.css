@@ -482,3 +482,8 @@ body, .shell { min-height:calc(100vh / .9); }
 .commandgroup dd { display:flex; flex-wrap:wrap; gap:var(--s1); margin:0; overflow-wrap:anywhere; }
 .commandgroup code { padding:0 var(--s1); border-radius:var(--s1); background:var(--line); }
 @media (max-width:45rem) { .commandgroup > div { grid-template-columns:1fr; } }
+.scope { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3); max-width:none; }
+.scope select { min-height:2.75rem; padding:0 var(--s3); font:inherit; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:var(--r-button); }
+.offrow { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2); padding:var(--s2) 0; border-top:1px solid var(--line); }
+.offrow b { min-width:10rem; font-weight:600; }
+.offrow button { padding:var(--s1) var(--s3); font:inherit; font-size:.875rem; background:var(--line); color:inherit; border:0; border-radius:999px; cursor:pointer; }

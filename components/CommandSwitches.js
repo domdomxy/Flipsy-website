@@ -8,30 +8,70 @@ const PROTECTED = ['command', 'help', 'prefix', 'blacklist', 'servers'];
 const title = (s) => s[0].toUpperCase() + s.slice(1);
 
 // Same order as the bot: the command, then its parent groups, then its category
-function enabled(rules, { name, category }) {
+// Channel rules beat server rules
+function enabled(scopes, { name, category }) {
   const words = name.split(' ');
   const keys = [...words.map((_, i) => `cmd:${words.slice(0, words.length - i).join(' ')}`), `cat:${category}`];
-  return rules[keys.find((k) => k in rules)] ?? true;
+  for (const rules of scopes) {
+    const key = keys.find((k) => k in rules);
+    if (key) return rules[key];
+  }
+  return true;
 }
 
-export default function CommandSwitches({ guild, prefix, commands, rules, readOnly }) {
-  const [changed, setChanged] = useState({});
+export default function CommandSwitches({ guild, prefix, commands, rules, readOnly, channels, channelRules }) {
+  // Scope '' is the whole server, otherwise a channel ID
+  const [all, setAll] = useState(() => ({ ...channelRules, '': rules ?? {} }));
+  const [channel, setChannel] = useState('');
   const [error, setError] = useState('');
+  const scopes = channel ? [all[channel] ?? {}, all['']] : [all['']];
+  const channelName = (id) => channels?.find((c) => c.id === id)?.name ?? 'deleted channel';
+  const offByChannel = Object.entries(all)
+    .filter(([id]) => id)
+    .map(([id, r]) => [id, Object.keys(r).filter((k) => r[k] === false)])
+    .filter(([, keys]) => keys.length);
 
-  async function set(name, on) {
+  async function set(target, on, scope = channel) {
+    const key = CATEGORIES.includes(target) ? `cat:${target}` : `cmd:${target}`;
+    const before = all[scope] ?? {};
     setError('');
-    setChanged((c) => ({ ...c, [name]: on }));
-    try { await toggleCommand(guild, name, on); }
+    setAll((a) => ({ ...a, [scope]: { ...a[scope], [key]: on } }));
+    try { await toggleCommand(guild, target, on, scope); }
     catch {
-      setChanged((c) => ({ ...c, [name]: !on }));
-      setError(`Could not save ${name}. Try again.`);
+      setAll((a) => ({ ...a, [scope]: before }));
+      setError(`Could not save ${target}. Try again.`);
     }
   }
 
   return (
     <>
       <h1>Commands</h1>
-      <p role="status">{readOnly ? 'Everything Flipsy can do in this server.' : error || (rules ? 'Changes reach Flipsy in about 10 seconds. These switches apply to the whole server.' : 'Update and restart Flipsy to use the switches.')}</p>
+      <p role="status">{readOnly ? 'Everything Flipsy can do in this server.' : error || (rules ? 'Changes reach Flipsy in about 10 seconds. Choose where the switches apply.' : 'Update and restart Flipsy to use the switches.')}</p>
+      {!readOnly && channels && (
+        <>
+          <p className="scope">
+            <label htmlFor="scope">Switches apply to</label>
+            <select id="scope" value={channel} onChange={(e) => setChannel(e.target.value)}>
+              <option value="">The whole server</option>
+              {channels.map((c) => <option key={c.id} value={c.id}>#{c.name}</option>)}
+            </select>
+          </p>
+          <section className="card">
+            <h3>Turned off in channels</h3>
+            {offByChannel.length === 0 && <p>Nothing is turned off in a specific channel.</p>}
+            {offByChannel.map(([id, keys]) => (
+              <div key={id} className="offrow">
+                <b>#{channelName(id)}</b>
+                {keys.map((k) => {
+                  const target = k.slice(4);
+                  const label = k.startsWith('cat:') ? `${title(target)} category` : prefix + target;
+                  return <button key={k} type="button" title={`Turn ${label} back on`} onClick={() => set(target, true, id)}>{label} <span aria-hidden="true">×</span></button>;
+                })}
+              </div>
+            ))}
+          </section>
+        </>
+      )}
       <nav className="jump" aria-label="Categories">
         {CATEGORIES.map((c) => <a key={c} href={`#${c}`}>{title(c)}</a>)}
       </nav>
@@ -41,8 +81,8 @@ export default function CommandSwitches({ guild, prefix, commands, rules, readOn
           <div>
             {commands.filter((c) => c.category === category).map((c) => {
               const locked = PROTECTED.includes(c.name.split(' ')[0]);
-              const on = locked || (changed[c.name] ?? (rules ? enabled(rules, c) : false));
-              const off = !locked && rules && !enabled(rules, c);
+              const on = locked || (!!rules && enabled(scopes, c));
+              const off = !locked && rules && !enabled([all['']], c);
               return (
                 <article key={c.name} className="card">
                   <header>
