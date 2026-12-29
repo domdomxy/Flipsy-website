@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutGrid, Terminal, Server, ChevronsUpDown, Tag, Zap, Ticket, PanelTop, FolderTree, LogOut, Menu, X } from 'lucide-react';
+import { LayoutGrid, Terminal, Server, ChevronsUpDown, Tag, Zap, Ticket, LogOut, Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 function Icon({ src, name }) {
@@ -19,7 +19,7 @@ export default function Sidebar({ user, servers }) {
   const name = user.global_name || user.username;
   const avatar = user.avatar && `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`;
   const links = current
-    ? [[`/dashboard/${id}`, 'Overview', LayoutGrid], [`/dashboard/${id}/tags`, 'Tags', Tag], [`/dashboard/${id}/triggers`, 'Triggers', Zap], ['Tickets', null, Ticket], [`/dashboard/${id}/tickets/panels`, 'Panels', PanelTop, true], [`/dashboard/${id}/tickets/categories`, 'Categories', FolderTree, true]]
+    ? [[`/dashboard/${id}`, 'Overview', LayoutGrid], [`/dashboard/${id}/tags`, 'Tags', Tag], [`/dashboard/${id}/triggers`, 'Triggers', Zap], ['Tickets', null, Ticket], [`/dashboard/${id}/tickets/panels`, 'Panels', null, true], [`/dashboard/${id}/tickets/categories`, 'Categories', null, true]]
     : [['/dashboard', 'Servers', Server]];
 
   // close open menus on an outside click, a link click or Escape
@@ -57,7 +57,7 @@ export default function Sidebar({ user, servers }) {
         {links.map(([href, label, I, child]) => label === null ? (
           <p key={href} className="navgroup"><I size={18} />{href}</p>
         ) : (
-          <Link key={href} href={href} className={child ? 'child' : undefined} aria-current={path === href || path === `${href}/edit` ? 'page' : undefined}><I size={20} />{label}</Link>
+          <Link key={href} href={href} className={child ? 'child' : undefined} aria-current={path === href || path === `${href}/edit` ? 'page' : undefined}>{I && <I size={20} />}{label}</Link>
         ))}
       </nav>
 
