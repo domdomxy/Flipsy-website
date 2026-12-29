@@ -8,7 +8,7 @@ const SIZE = 10;
 
 // same look as DataTable. rows: { key, cells, find, actions: [{ run, label, fields, confirm, danger }], href, tags }
 // filters: [{ key, label, options: [[value, text]] }] matched against row.tags
-export default function OwnerTable({ noun, columns, rows, filters = [] }) {
+export default function OwnerTable({ noun, columns, rows, filters = [], newHref, newLabel, empty }) {
   const [chosen, setChosen] = useState({});
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(0);
@@ -16,6 +16,11 @@ export default function OwnerTable({ noun, columns, rows, filters = [] }) {
   const found = rows.filter((r) => r.find.toLowerCase().includes(q) && filters.every((f) => !chosen[f.key] || r.tags[f.key] === chosen[f.key]));
   const pages = Math.max(1, Math.ceil(found.length / SIZE));
   const current = Math.min(page, pages - 1);
+  const create = newHref && <Link href={newHref} className="button">{newLabel}</Link>;
+  const filtered = q || Object.values(chosen).some(Boolean);
+
+  // nothing to search yet, so no empty table and controls: say what goes here
+  if (!rows.length) return <div className="blank"><h2>No {noun}s yet</h2><p>{empty ?? `${noun[0].toUpperCase()}${noun.slice(1)}s will be listed here.`}</p>{create}</div>;
 
   return (
     <>
@@ -27,6 +32,8 @@ export default function OwnerTable({ noun, columns, rows, filters = [] }) {
             {f.options.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
           </select>
         ))}
+        {filtered && <button type="button" className="button ghost" onClick={() => { setSearch(''); setChosen({}); setPage(0); }}>Clear filters</button>}
+        {create}
       </div>
       <div className="card table">
         <table>
