@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutGrid, CircleHelp, Image, Trophy, Terminal, Server, ChevronsUpDown, Tag, Zap, Ticket, LogOut, Menu, X } from 'lucide-react';
+import { LayoutGrid, CircleUser, Image, Trophy, Terminal, Server, ChevronsUpDown, Tag, Zap, Ticket, LogOut, Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 function Icon({ src, name }) {
@@ -32,7 +32,7 @@ export default function Sidebar({ user, servers }) {
     { sub: 'Backgrounds' }, [`/dashboard/member/${id}/backgrounds/rank`, 'Rank', Image], [`/dashboard/member/${id}/backgrounds/leaderboard`, 'Leaderboard', Trophy]];
   const links = current?.admin
     ? [[`/dashboard/${id}`, 'Overview', LayoutGrid],
-      { heading: 'Personal' }, [`/dashboard/member/${id}`, 'Server help', CircleHelp], ...personal.slice(1),
+      { heading: 'Personal' }, [`/dashboard/member/${id}`, 'My profile', CircleUser], ...personal.slice(1),
       { heading: 'Management' }, { sub: 'General' }, [`/dashboard/${id}/tags`, 'Tags', Tag], [`/dashboard/${id}/triggers`, 'Triggers', Zap],
       { sub: 'Moderation' }, ['Tickets', null, Ticket], [`/dashboard/${id}/tickets/panels`, 'Panels', null, true], [`/dashboard/${id}/tickets/categories`, 'Categories', null, true]]
     : member ? [[`/dashboard/member/${id}`, 'Overview', LayoutGrid], ...personal]

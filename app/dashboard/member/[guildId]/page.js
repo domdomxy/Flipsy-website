@@ -1,11 +1,15 @@
 import Link from 'next/link';
-import { Chat, Message, TagBody } from '../../../../components/Preview';
 import { coins } from '../../../../components/Coins';
 import { discord } from '../../../../lib/discord';
 import { redis } from '../../../../lib/redis';
 import { servers } from '../../../../lib/servers';
 
-// Read-only page for any member. Only public data is rendered: no staff tags, triggers or channel list.
+// A member's own page: only their own numbers are shown
+const wait = (ready) => {
+  const minutes = Math.ceil((ready * 1000 - Date.now()) / 60000);
+  return minutes <= 0 ? 'Ready now.' : `Ready in ${Math.floor(minutes / 60)}h ${minutes % 60}m.`;
+};
+
 export default async function Page({ params }) {
   const { guildId } = await params;
   const user = await discord('/users/@me');
@@ -20,8 +24,11 @@ export default async function Page({ params }) {
     );
   }
 
-  const [raw, saved, wallets] = await Promise.all([redis('GET', `state:${guildId}`), redis('HGET', 'prefixes', guildId), redis('GET', `wallets:${guildId}`)]);
+  const [saved, wallets, catalog] = await Promise.all([redis('HGET', 'prefixes', guildId), redis('GET', `wallets:${guildId}`), redis('GET', 'cosmetics')]);
+  const prefix = saved ?? '!';
+  const name = user.global_name || user.username;
   const mine = JSON.parse(wallets ?? '{}')[user.id];
+  const items = JSON.parse(catalog ?? 'null');
   const number = (n) => n.toLocaleString('en-US');
   const stats = mine && [
     ['Level', mine.rank?.level ?? 0],
@@ -29,23 +36,6 @@ export default async function Page({ params }) {
     ['XP to next level', mine.rank ? number(mine.rank.needed - mine.rank.xp) : '—'],
     ['Balance', coins(mine.balance)],
   ];
-  const state = JSON.parse(raw ?? 'null');
-  const prefix = saved ?? '!';
-  const name = user.global_name || user.username;
-  const words = { server: server.name, user: `@${name}`, 'user.mention': `@${name}`, username: name, 'user.name': name };
-  const fill = (value) => typeof value === 'string' ? value.replace(/\{([a-z.]+)\}/g, (all, key) => Object.hasOwn(words, key) ? words[key] : all)
-    : Array.isArray(value) ? value.map(fill)
-    : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fill(v)])) : value;
-
-  const tags = (state?.tags ?? []).filter((t) => !t.options?.staff);
-  const topics = state?.topics ?? [];
-
-  const answer = (tag, embed) => (
-    <Chat channel="flipsy">
-      <Message><TagBody {...(embed ? { embed } : {})} only={[]} tag={fill(tag)} /></Message>
-    </Chat>
-  );
-
   return (
     <>
       <section className="banner">
@@ -53,36 +43,43 @@ export default async function Page({ params }) {
         <div><h1>{server.name}</h1><p>Your overview, {name}.</p></div>
         {stats && <dl>{stats.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
       </section>
-      <p>Type <code>{prefix}help</code> in the server to use Flipsy. <Link href="/commands">See all commands</Link>.</p>
-      {!state ? <p>Flipsy hasn’t shared this server’s information yet. Try again shortly.</p> : (
-        <>
-          <h2>Help and answers</h2>
-          {!topics.length && <p>No help topics yet.</p>}
-          <div className="topics">
-            {topics.map((t) => {
-              const look = JSON.parse(t.look || '{}');
-              return (
-                <details key={t.id} className="card">
-                  <summary>{t.name}</summary>
-                  {t.summary && <p>{t.summary}</p>}
-                  {answer({ title: look.title || t.name, content: t.answer || 'No information has been added yet.', options: look }, true)}
-                  {!!t.tickets && <p>Still stuck? Open a ticket from the ticket panel in the server.</p>}
-                </details>
-              );
-            })}
-          </div>
-          <h2>Tags</h2>
-          {!tags.length && <p>No tags yet.</p>}
-          <div className="topics">
-            {tags.map((t) => (
-              <details key={t.name} className="card">
-                <summary><code>{prefix}tag {t.name}</code></summary>
-                {answer(t)}
-              </details>
-            ))}
-          </div>
-        </>
+      {!mine ? <p>Flipsy hasn’t shared your information yet. Try again shortly.</p> : (
+        <div className="facts">
+          <section className="card">
+            <h2>Level progress</h2>
+            {mine.rank ? (
+              <>
+                <progress value={mine.rank.xp} max={mine.rank.needed} aria-label="XP towards the next level" />
+                <p>{number(mine.rank.xp)} of {number(mine.rank.needed)} XP towards level {mine.rank.level + 1}</p>
+              </>
+            ) : <p>Send a message in the server to earn your first XP.</p>}
+          </section>
+          <section className="card">
+            <h2>This week</h2>
+            {mine.rank?.weeklyXp ? <p><b>{number(mine.rank.weeklyXp)} XP</b>, ranked #{mine.rank.weeklyPosition} in this server.</p> : <p>No XP yet this week.</p>}
+          </section>
+          {mine.daily && (
+            <section className="card">
+              <h2>Daily bowl</h2>
+              <p><b>{wait(mine.daily.ready)}</b> Current streak: {mine.daily.streak}.</p>
+              <p>Claim it with <code>{prefix}daily</code></p>
+            </section>
+          )}
+          {items && (
+            <section className="card">
+              <h2>Your collection</h2>
+              <ul>
+                {[['backgrounds', 'Rank background', 'rank'], ['frames', 'Frame', 'rank'], ['boards', 'Leaderboard', 'leaderboard']].map(([kind, label, page]) => (
+                  <li key={kind}>
+                    <Link href={`/dashboard/member/${guildId}/backgrounds/${page}`}>{label}</Link>: {items[kind].find((i) => i.key === mine[kind].active)?.name} ({mine[kind].owned.length} of {items[kind].length} owned)
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
       )}
+      <p><Link href="/commands">See all commands</Link></p>
     </>
   );
 }
