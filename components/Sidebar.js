@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutGrid, Bell, CircleUser, ScrollText, ShieldAlert, UserX, Image, Trophy, Terminal, Server, ChevronsUpDown, Tag, Zap, Ticket, LogOut, Menu, X } from 'lucide-react';
+import { LayoutGrid, Bell, CircleUser, Globe, ScrollText, ShieldAlert, UserX, Image, Trophy, Terminal, Server, ChevronsUpDown, Tag, Zap, Ticket, LogOut, Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 function Icon({ src, name }) {
@@ -10,7 +10,7 @@ function Icon({ src, name }) {
 }
 const guildIcon = (g) => g.icon && `https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=64`;
 
-export default function Sidebar({ user, servers }) {
+export default function Sidebar({ user, servers, owner }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
@@ -79,7 +79,7 @@ export default function Sidebar({ user, servers }) {
 
       <div className="navscroll">
       <nav className="sidenav">
-        {links.map((item) => {
+        {[...links, ...(owner ? [{ heading: 'Bot owner' }, ['/dashboard/owner', 'All servers', Globe]] : [])].map((item) => {
           if (!Array.isArray(item)) return <p key={item.heading ?? item.sub} className={item.heading ? 'navhead' : 'navsub'}>{item.heading ?? item.sub}</p>;
           const [href, label, I, child] = item;
           return label === null ? (

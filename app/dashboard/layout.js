@@ -1,5 +1,6 @@
 import Sidebar from '../../components/Sidebar';
 import { discord } from '../../lib/discord';
+import { botOwner } from '../../lib/owner';
 import { servers } from '../../lib/servers';
 
 export default async function DashboardLayout({ children }) {
@@ -9,7 +10,7 @@ export default async function DashboardLayout({ children }) {
 
   return (
     <div className="shell">
-      <Sidebar user={user} servers={list.filter((s) => s.hasBot)} />
+      <Sidebar owner={!!(await botOwner())} user={user} servers={list.filter((s) => s.hasBot)} />
       <main>{children}</main>
     </div>
   );

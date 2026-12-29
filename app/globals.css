@@ -504,3 +504,12 @@ button.button.busy:not(.ghost)::after { border-color:var(--on) transparent var(-
 input[role="switch"][aria-busy="true"] { animation:pulse .8s ease-in-out infinite; cursor:progress; }
 @keyframes spin { to { transform:rotate(360deg); } }
 @media (prefers-reduced-motion:reduce) { .bone, input[role="switch"][aria-busy="true"] { animation:none; } }
+
+/* bot owner area */
+.ownerbar { display:flex; flex-wrap:wrap; gap:var(--s2); margin-bottom:var(--s3); }
+.shell .ownerrow { max-width:none; margin:0 0 var(--s2); padding:var(--s3); }
+.ownerrow summary { display:flex; align-items:center; gap:var(--s3); cursor:pointer; }
+.ownerrow summary :is(img, span) { width:2.75rem; height:2.75rem; border-radius:.625rem; display:grid; place-items:center; background:var(--line); }
+.ownerrow summary div { display:grid; }
+.ownerrow small { color:var(--muted); }
+.shell .ownernote { user-select:all; overflow-wrap:anywhere; padding:var(--s3); }
