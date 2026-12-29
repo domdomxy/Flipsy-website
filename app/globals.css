@@ -513,3 +513,18 @@ input[role="switch"][aria-busy="true"] { animation:pulse .8s ease-in-out infinit
 .ownerrow summary div { display:grid; }
 .ownerrow small { color:var(--muted); }
 .shell .ownernote { user-select:all; overflow-wrap:anywhere; padding:var(--s3); }
+
+/* blacklist pages */
+.blacklist { max-width:48rem; }
+.blacklist header { display:flex; justify-content:space-between; align-items:center; gap:var(--s3); }
+.blacklist .count { padding:.375rem .875rem; border:1px solid var(--line); border-radius:999px; background:var(--panel); font-weight:700; }
+.shell .blacklist .card { max-width:none; margin:0; padding:var(--s3); }
+.addbar, .searchbar { display:flex; flex-wrap:wrap; gap:var(--s2); }
+.blacklist .searchbar { margin:var(--s4) 0 var(--s3); }
+.addbar input, .searchbar input { flex:1; min-width:11rem; }
+.blacklist ul { display:grid; gap:var(--s2); margin:0; padding:0; list-style:none; }
+.shell .blacklist li.card { display:flex; align-items:center; gap:var(--s3); }
+.blacklist li > div { flex:1; min-width:0; display:grid; overflow-wrap:anywhere; }
+.blacklist li :is(code, small) { color:var(--muted); font-size:.8125rem; }
+.blacklist .initial { flex:none; display:grid; place-items:center; width:2.75rem; height:2.75rem; border-radius:50%; background:var(--line); font-weight:700; }
+.blacklist .empty { padding:var(--s4); border:1px dashed var(--line); border-radius:.875rem; text-align:center; color:var(--muted); }
