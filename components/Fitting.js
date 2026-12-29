@@ -1,8 +1,8 @@
 'use client';
 import { useRef, useState } from 'react';
 import { choose } from '../lib/actions';
+import { coins } from './Coins';
 
-export const coins = (amount) => <span className="coins"><img src="/logo.png" alt="noodle coins" />{amount.toLocaleString('en-US')}</span>;
 const paint = (item) => {
   if (!item) return undefined;
   const gradient = item.colors && `linear-gradient(135deg,${item.colors.map((c) => `rgb(${c.join(',')})`).join(',')})`;

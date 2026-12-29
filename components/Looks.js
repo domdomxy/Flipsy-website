@@ -1,5 +1,6 @@
 import { Waiting } from './Editor';
-import Fitting, { coins } from './Fitting';
+import Fitting from './Fitting';
+import { coins } from './Coins';
 import { discord } from '../lib/discord';
 import { redis } from '../lib/redis';
 import { servers } from '../lib/servers';
