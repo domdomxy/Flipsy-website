@@ -176,3 +176,24 @@ h2 { letter-spacing:-.01em; }
 .screen strong { color:#fff; }
 .screen em { color:#fff; }
 .tabs button[aria-pressed="true"] { background:var(--accent); color:var(--on); }
+
+/* side navigation spacing */
+.sidenav { gap:var(--s1); }
+.sidenav a { gap:.75rem; padding:.5rem .75rem; font-size:.9375rem; line-height:1.5rem; }
+.sidenav a svg { width:1.125rem; height:1.125rem; }
+
+/* dashboard: white page, soft grey cards */
+@media (prefers-color-scheme:light) { :root:not([data-theme]) body:has(.shell) { --bg:#fff; } }
+:root[data-theme="light"] body:has(.shell) { --bg:#fff; }
+body:has(.shell)::before { display:none; }
+.shell { --card:color-mix(in srgb,var(--ink) 3%,var(--bg)); }
+.shell > aside, .shell :is(.tiles a, .card, .banner, .servers article, .categories article) { background:var(--card); box-shadow:none; }
+.categories { display:grid; grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:var(--s4); }
+.categories article { padding:var(--s4); border:1px solid var(--line); border-radius:var(--r-card); }
+.categories article > div, .categories label { display:flex; align-items:center; justify-content:space-between; gap:var(--s2); }
+.categories label { font-size:.875rem; color:var(--muted); }
+.categories .pic { width:2.75rem; height:2.75rem; background:var(--bg); border:1px solid var(--line); }
+.categories h3 { margin:var(--s4) 0 var(--s1); }
+.categories h3 a { text-decoration:none; }
+.categories p { margin:0; color:var(--muted); }
+input[role="switch"]:disabled { opacity:.5; cursor:not-allowed; }
