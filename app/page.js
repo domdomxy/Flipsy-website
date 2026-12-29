@@ -1,7 +1,16 @@
 import Demo from '../components/Demo';
-import Modules from '../components/Modules';
+import LiveStats from '../components/LiveStats';
 import { invite } from '../lib/invite';
 import commands from '../data/commands.json';
+import './home.css';
+
+const DASHBOARD = [
+  ['Command switches', 'Turn commands or whole categories on and off, per server or per channel.'],
+  ['Tags and triggers', 'Write your own replies and reactions.'],
+  ['Ticket panels', 'Edit panels and categories, then post them in a channel.'],
+  ['Moderation settings', 'Set up mod logs, anti-spam and anti-raid.'],
+  ['Profiles and backgrounds', 'Members see their level and rank, and pick how their cards look.'],
+];
 
 
 const CARDS = [
@@ -25,6 +34,7 @@ export default function Home() {
           <a className="button" href={invite()}>Add to Discord</a>
           <a className="button ghost" href="/dashboard">Open dashboard</a>
         </div>
+        <LiveStats />
         </div>
         <Demo />
       </header>
@@ -38,10 +48,13 @@ export default function Home() {
           </article>
         ))}
       </div>
-      <h2>Try the switches</h2>
-      <Modules />
+      <h2>Manage it from the web</h2>
+      <ul className="manage">
+        {DASHBOARD.map(([title, text]) => <li key={title}><b>{title}</b><span>{text}</span></li>)}
+      </ul>
       <h2>Questions</h2>
       <details><summary>What prefix does Flipsy use?</summary><p>The examples use !, and administrators can change it.</p></details>
+      <details><summary>Who can use the dashboard?</summary><p>Administrators manage a server’s settings. Members can see their own profile, backgrounds and the command list.</p></details>
       <details><summary>Where are all the commands?</summary><p>See the <a href="/commands">list of {commands.length} commands</a>.</p></details>
       <section className="cta">
         <h2>Bring Flipsy to your server</h2>
