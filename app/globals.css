@@ -285,3 +285,27 @@ input[role="switch"]:disabled { opacity:.5; cursor:not-allowed; }
 .tickets h2 { margin-top:0; }
 .shell .tickets .card { max-width:none; }
 @media (max-width:70rem) { .tickets { grid-template-columns:minmax(0,1fr); } }
+
+/* channel mockup */
+.preview { display:block; padding:0; overflow:hidden; border:1px solid #1f2023; border-radius:var(--r-card); background:#313338; color:#dbdee1; box-shadow:0 1rem 2.5rem -1.5rem #0008; text-align:left; }
+.channelbar { display:flex; gap:var(--s2); padding:.625rem var(--s3); border-bottom:1px solid #1f2023; color:#f2f3f5; font-weight:600; font-size:.9375rem; }
+.channelbar span { color:#80848e; }
+.messages { display:grid; align-content:start; gap:var(--s3); padding:var(--s3); min-height:9rem; font-size:.9375rem; line-height:1.375; }
+.message b { color:#f2f3f5; font-weight:600; }
+.message time { color:#949ba4; font-size:.75rem; margin-left:var(--s1); }
+.preview .mention { padding:0 .125rem; border-radius:3px; background:#5865f24d; color:#c9cdfb; font-weight:500; }
+.preview .embed { max-width:27rem; border-radius:4px; font-size:.875rem; }
+.window .preview { border:0; border-radius:0; box-shadow:none; }
+.window .messages { min-height:12rem; }
+.fakebutton { display:table; padding:.5rem var(--s3); border-radius:8px; }
+.variables { display:grid; gap:var(--s2); }
+.variables > div { display:flex; flex-wrap:wrap; gap:var(--s1); }
+.variables button { padding:.125rem .5rem; border:1px solid var(--line); border-radius:var(--r-button); background:var(--bg); color:var(--ink); font:500 .8125rem ui-monospace,monospace; cursor:pointer; }
+.variables button:hover { border-color:var(--accent); }
+.editorform, .previewpane { display:grid; gap:var(--s3); align-content:start; min-width:0; }
+.editor > .actions { grid-column:1 / -1; }
+.shell .editor.card { max-width:72rem; }
+.topics { display:grid; gap:var(--s3); }
+@media (min-width:75rem) { .editor:has(> .previewpane) { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--s4); align-items:start; } .previewpane { position:sticky; top:var(--s4); } }
+.navgroup { display:flex; align-items:center; gap:.75rem; margin:0; padding:.5rem .75rem; font-size:.9375rem; font-weight:600; color:var(--muted); }
+.sidenav a.child { margin-left:1.3rem; border-left:1px solid var(--line); border-radius:0 var(--r-button) var(--r-button) 0; }

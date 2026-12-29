@@ -1,7 +1,8 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { Message, TagBody } from './Preview';
+import { Chat, Message, TagBody } from './Preview';
+import Variables from './Variables';
 import EmbedFields, { embedState } from './EmbedFields';
 import { send } from '../lib/actions';
 
@@ -16,6 +17,8 @@ export default function TagEditor({ guild, tag = BLANK }) {
     <form action={send} className="card editor">
       <input type="hidden" name="guild" value={guild} />
       <input type="hidden" name="type" value="tag_save" />
+      <div className="editorform">
+      <Variables />
       <label>Name<input {...field('name', 32)} placeholder="rules" pattern="[A-Za-z0-9_\-]+" readOnly={!!tag.name} required /></label>
       <label>Content<textarea {...field('content', 2000)} placeholder="Read the rules before posting." required /></label>
       <small>{(value.content ?? '').length} / 2000</small>
@@ -27,9 +30,12 @@ export default function TagEditor({ guild, tag = BLANK }) {
       <label className="toggle">Send as embed<input type="checkbox" role="switch" name="embed" checked={embed} onChange={(e) => setEmbed(e.target.checked)} /></label>
       {embed && <EmbedFields value={look} onChange={setLook} />}
 
+      </div>
+      <div className="previewpane">
       <span>Response preview</span>
-      <div className="preview">
+      <Chat>
         <Message><TagBody embed={embed} tag={{ title: look.title, content: value.content, options: look }} /></Message>
+      </Chat>
       </div>
 
       <p className="actions end">

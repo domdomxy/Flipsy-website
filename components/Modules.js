@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { Chat, Message } from './Preview';
 
 // Replace with Flipsy's real features
 export const MODULES = [
@@ -26,9 +27,11 @@ export default function Modules() {
           </li>
         ))}
       </ul>
-      <div className="chat" aria-live="polite">
-        {active.length === 0 && <p>Turn on a switch to see Flipsy work.</p>}
-        {active.map((m) => <p key={m.id}><strong>Flipsy</strong><br />{m.reply}</p>)}
+      <div aria-live="polite">
+        <Chat channel="general">
+          {active.length === 0 && <p>Turn on a switch to see Flipsy work.</p>}
+          {active.map((m) => <Message key={m.id}><p>{m.reply}</p></Message>)}
+        </Chat>
       </div>
     </div>
   );

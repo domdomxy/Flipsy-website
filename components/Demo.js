@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { Chat, Message } from './Preview';
 
 const SCENES = {
   Levels: ['lina', '!rank', 'Level 5 with 800 XP. Level 6 is next.'],
@@ -19,10 +20,10 @@ export default function Demo() {
           <button key={name} aria-pressed={tab === name} onClick={() => setTab(name)}>{name}</button>
         ))}
       </div>
-      <div className="screen" key={tab}>
-        <div className="msg"><span className="avatar">{user[0].toUpperCase()}</span><p><strong>{user}</strong><br />{command}</p></div>
-        <div className="msg"><img src="/logo.png" alt="" className="avatar" /><p><strong>Flipsy</strong> <em>APP</em><br />{reply}</p></div>
-      </div>
+      <Chat channel={tab.toLowerCase()} key={tab}>
+        <Message name={user} bot={false}><p>{command}</p></Message>
+        <Message><p>{reply}</p></Message>
+      </Chat>
     </div>
   );
 }

@@ -2,7 +2,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { send } from '../lib/actions';
-import { Message, TagBody } from './Preview';
+import { Chat, Message, TagBody } from './Preview';
+import { Filled } from '../lib/variables';
+import Variables from './Variables';
 import EmbedFields, { embedState } from './EmbedFields';
 
 function Emoji({ value }) {
@@ -22,6 +24,8 @@ export default function TriggerEditor({ guild, trigger, tags }) {
     <form action={send} className="card editor">
       <input type="hidden" name="guild" value={guild} />
       <input type="hidden" name="type" value="trigger_save" />
+      <div className="editorform">
+      <Variables />
       <label>Phrase<input name="phrase" value={t.phrase} onChange={(e) => change({ phrase: e.target.value })} placeholder="good morning" readOnly={!!trigger} required minLength={2} maxLength={100} /></label>
       {trigger && <input type="hidden" name="action" value={t.action} />}
       <label>Type
@@ -49,13 +53,16 @@ export default function TriggerEditor({ guild, trigger, tags }) {
 
       {t.kind === 'embed' && <EmbedFields value={look} onChange={setLook} />}
 
+      </div>
+      <div className="previewpane">
       <span>Response preview</span>
-      <div className="preview column">
-        <Message name="member" bot={false}>
+      <Chat>
+        <Message name="domdom" bot={false}>
           <p>{t.phrase || <i>Type a phrase</i>}</p>
           {react && t.value && <span className="reaction"><Emoji value={t.value.trim()} /> 1</span>}
         </Message>
-        {!react && <Message>{t.kind === 'tag' && tag ? <TagBody tag={tag} /> : t.kind === 'embed' ? <TagBody embed tag={{ title: look.title, content: t.value, options: look }} /> : <p>{(t.kind === 'text' && t.value) || <i>Nothing to preview yet.</i>}</p>}</Message>}
+        {!react && <Message>{t.kind === 'tag' && tag ? <TagBody tag={tag} /> : t.kind === 'embed' ? <TagBody embed tag={{ title: look.title, content: t.value, options: look }} /> : <p>{(t.kind === 'text' && t.value) ? <Filled text={t.value} /> : <i>Nothing to preview yet.</i>}</p>}</Message>}
+      </Chat>
       </div>
 
       <p className="actions end">
