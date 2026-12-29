@@ -1,29 +1,30 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { Monitor, Sun, Moon, Candy, Trees } from 'lucide-react';
 
-const THEMES = ['system', 'light', 'dark', 'candy', 'forest'];
+const THEMES = [['system', Monitor], ['light', Sun], ['dark', Moon], ['candy', Candy], ['forest', Trees]];
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState('system');
+  const [index, setIndex] = useState(0);
+  const [name, Icon] = THEMES[index];
 
   useEffect(() => {
-    try { setTheme(localStorage.getItem('theme') || 'system'); } catch {}
+    try {
+      const saved = THEMES.findIndex(([t]) => t === localStorage.getItem('theme'));
+      if (saved > 0) setIndex(saved);
+    } catch {}
   }, []);
 
-  function change(value) {
-    setTheme(value);
+  function next() {
+    const i = (index + 1) % THEMES.length;
+    const value = THEMES[i][0];
+    setIndex(i);
     const root = document.documentElement;
     if (value === 'system') delete root.dataset.theme;
     else root.dataset.theme = value;
-    try {
-      if (value === 'system') localStorage.removeItem('theme');
-      else localStorage.setItem('theme', value);
-    } catch {}
+    try { localStorage.setItem('theme', value); } catch {}
   }
 
-  return (
-    <select aria-label="Theme" value={theme} onChange={(e) => change(e.target.value)}>
-      {THEMES.map((t) => <option key={t} value={t}>{t[0].toUpperCase() + t.slice(1)} theme</option>)}
-    </select>
-  );
+  const label = `Theme: ${name}. Click to change.`;
+  return <button type="button" className="theme" onClick={next} title={label} aria-label={label}><Icon size={20} /></button>;
 }

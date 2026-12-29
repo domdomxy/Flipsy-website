@@ -18,13 +18,17 @@ export default async function RootLayout({ children }) {
         <div className="bar">
           <nav>
             <a href="/" className="brand"><img src="/logo.png" alt="" className="avatar" /> Flipsy</a>
-            <a href="/#features">Features</a>
-            <a href="/commands">Commands</a>
-            <a href="/dashboard">Dashboard</a>
-            {signedIn
-              ? <a href="/api/logout">Sign out</a>
-              : <a href="/api/login">Sign in</a>}
+            <div className="links">
+              <a href="/#features">Features</a>
+              <a href="/commands">Commands</a>
+            </div>
             <ThemeToggle />
+            {signedIn
+              ? <a className="button" href="/dashboard">Open dashboard</a>
+              : <>
+                  <a href="/api/login">Sign in</a>
+                  <a className="button" href={`https://discord.com/oauth2/authorize?client_id=${process.env.NEXT_PUBLIC_CLIENT_ID}&scope=bot+applications.commands`}>Add to Discord</a>
+                </>}
           </nav>
         </div>
         {children}

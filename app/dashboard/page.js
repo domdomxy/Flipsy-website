@@ -28,6 +28,7 @@ export default async function Dashboard({ searchParams }) {
   return (
     <main>
       <h1>Hi, {user.global_name || user.username}</h1>
+      <p><a href="/api/logout">Sign out</a></p>
       <div className="servers">
         {managed.map((g) => (
           <article key={g.id}>

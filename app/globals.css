@@ -106,3 +106,24 @@ body:has(.shell)::before, body:has(.shell)::after { opacity:.4; }
 .tiles a:hover { outline:2px solid var(--accent); }
 .tiles h3 { margin:1rem 0 0; } .tiles p { margin:0; opacity:.75; }
 @media (max-width:45rem) { .shell { grid-template-columns:1fr; } .shell > aside { position:static; height:auto; } }
+
+/* corners */
+:root { --r-button:.5rem; --r-card:.875rem; }
+.button, .theme, .search, .tabs button, .sidenav a { border-radius:var(--r-button); }
+.window, .bento article, .chat, .card, .banner, .banner dl div, .tiles a, .servers article, .cta, .account { border-radius:var(--r-card); }
+
+/* navbar */
+.bar { border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent); }
+.bar nav a { text-decoration:none; }
+.bar .links { display:flex; gap:2rem; margin-right:auto; }
+.bar .brand { margin-right:auto; }
+.bar .button { padding:.55rem 1.1rem; }
+.theme { display:inline-grid; place-items:center; width:2.5rem; height:2.5rem; background:transparent; color:inherit; border:1px solid color-mix(in srgb,var(--ink) 18%,transparent); cursor:pointer; }
+
+/* welcome hero */
+.home-hero { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3rem; align-items:center; min-height:calc(100vh - 5rem); padding:2rem 0; }
+.home-hero h1 { max-width:none; margin:0 0 1.25rem; font-size:clamp(2.5rem,5vw,4.5rem); letter-spacing:-.03em; }
+.home-hero p { font-size:1.2rem; }
+.home-hero .actions { justify-content:flex-start; }
+.home-hero .window { width:100%; margin:0; }
+@media (max-width:60rem) { .home-hero { grid-template-columns:1fr; min-height:0; } .bar .links { display:none; } }

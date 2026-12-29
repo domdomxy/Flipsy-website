@@ -17,15 +17,17 @@ const CARDS = [
 export default function Home() {
   return (
     <main>
-      <header className="hero">
+      <header className="home-hero">
+        <div>
         <h1>One bot.<br />Every corner of your server.</h1>
         <p>Moderation, levels, music, games and support tickets, all from Flipsy.</p>
         <div className="actions">
           <a className="button" href={invite}>Add to Discord</a>
           <a className="button ghost" href="/dashboard">Open dashboard</a>
         </div>
+        </div>
+        <Demo />
       </header>
-      <Demo />
       <h2 id="features">What Flipsy does</h2>
       <div className="bento">
         {CARDS.map(([title, text, sample, size]) => (
