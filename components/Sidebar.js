@@ -30,7 +30,7 @@ export default function Sidebar({ user, servers }) {
   const avatar = user.avatar && `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`;
   const personal = [{ heading: 'Personal' }, [`/dashboard/member/${id}`, 'Server help', CircleHelp],
     { sub: 'Backgrounds' }, [`/dashboard/member/${id}/backgrounds/rank`, 'Rank', Image], [`/dashboard/member/${id}/backgrounds/leaderboard`, 'Leaderboard', Trophy]];
-  const links = current
+  const links = current?.admin
     ? [[`/dashboard/${id}`, 'Overview', LayoutGrid],
       ...personal,
       { heading: 'Management' }, { sub: 'General' }, [`/dashboard/${id}/tags`, 'Tags', Tag], [`/dashboard/${id}/triggers`, 'Triggers', Zap],
@@ -65,7 +65,12 @@ export default function Sidebar({ user, servers }) {
           <ChevronsUpDown size={16} />
         </summary>
         <div>
-          {servers.map((s) => <Link key={s.id} href={`/dashboard/${s.id}`}><Icon src={guildIcon(s)} name={s.name} />{s.name}</Link>)}
+          {[['Managed', servers.filter((s) => s.manage)], ['Member', servers.filter((s) => !s.manage)]].filter(([, list]) => list.length).map(([title, list]) => (
+            <div key={title} className="servergroup">
+              <p>{title}</p>
+              {list.map((s) => <Link key={s.id} href={s.admin ? `/dashboard/${s.id}` : `/dashboard/member/${s.id}`}><Icon src={guildIcon(s)} name={s.name} />{s.name}</Link>)}
+            </div>
+          ))}
           {servers.length > 0 && <hr />}
           <Link href="/dashboard"><Server size={18} />All servers</Link>
         </div>

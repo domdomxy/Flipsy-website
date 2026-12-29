@@ -9,7 +9,7 @@ export default async function DashboardLayout({ children }) {
 
   return (
     <div className="shell">
-      <Sidebar user={user} servers={list.filter((s) => s.hasBot && s.admin)} />
+      <Sidebar user={user} servers={list.filter((s) => s.hasBot)} />
       <main>{children}</main>
     </div>
   );

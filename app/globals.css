@@ -414,3 +414,7 @@ button.swatch { display:block; width:100%; padding:0; border:0; cursor:pointer; 
 
 /* sub-groups inside a server section */
 .shell h3.subgroup { margin:var(--s4) 0 var(--s3); font-size:1rem; color:var(--muted); }
+
+/* groups in the server picker */
+.menu > div .servergroup { position:static; display:grid; margin:0; padding:0; border:0; background:none; box-shadow:none; width:auto; }
+.menu > div .servergroup p { margin:var(--s2) 0 var(--s1); padding:0 var(--s2); font-size:.75rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
