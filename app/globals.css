@@ -361,3 +361,11 @@ input[role="switch"]:disabled { opacity:.5; cursor:not-allowed; }
 .badge.accent { --tone:var(--accent) !important; }
 .badge.good { --tone:#30a46c !important; }
 .badge.warn { --tone:#e5930c !important; }
+
+/* buttons lift on hover and dip on press */
+:is(.button, .theme, .servers p a, .variables button, .tabs button, .edge button):not(:disabled) { transition:transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s, filter .18s, opacity .18s; }
+@media (prefers-reduced-motion:no-preference) {
+  :is(.button, .theme, .servers p a, .variables button, .tabs button):not(:disabled):hover { transform:translateY(-3px) scale(1.04); }
+  :is(.button, .theme, .servers p a, .variables button, .tabs button):not(:disabled):active { transform:translateY(0) scale(.96); }
+}
+:is(.button, .theme, .servers p a, .variables button, .tabs button):not(:disabled):hover { box-shadow:0 .5rem 1rem -.375rem color-mix(in srgb,var(--accent) 55%,transparent); }

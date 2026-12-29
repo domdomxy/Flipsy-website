@@ -1,3 +1,4 @@
+import { invite } from '../lib/invite';
 import { cookies } from 'next/headers';
 import './globals.css';
 import ThemeToggle from '../components/ThemeToggle';
@@ -27,7 +28,7 @@ export default async function RootLayout({ children }) {
               ? <a className="button" href="/dashboard">Open dashboard</a>
               : <>
                   <a href="/api/login">Sign in</a>
-                  <a className="button" href={`https://discord.com/oauth2/authorize?client_id=${process.env.NEXT_PUBLIC_CLIENT_ID}&scope=bot+applications.commands`}>Add to Discord</a>
+                  <a className="button" href={invite()}>Add to Discord</a>
                 </>}
           </nav>
         </div>

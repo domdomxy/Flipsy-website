@@ -1,8 +1,8 @@
 import Demo from '../components/Demo';
 import Modules from '../components/Modules';
+import { invite } from '../lib/invite';
 import commands from '../data/commands.json';
 
-const invite = `https://discord.com/oauth2/authorize?client_id=${process.env.NEXT_PUBLIC_CLIENT_ID}&scope=bot+applications.commands`;
 
 const CARDS = [
   ['Moderation that keeps records', 'Warnings, timeouts, bans, channel locks and a mod log.', '!warn @sam Spamming', 'wide'],
@@ -22,7 +22,7 @@ export default function Home() {
         <h1>One bot.<br />Every corner of your server.</h1>
         <p>Moderation, levels, music, games and support tickets, all from Flipsy.</p>
         <div className="actions">
-          <a className="button" href={invite}>Add to Discord</a>
+          <a className="button" href={invite()}>Add to Discord</a>
           <a className="button ghost" href="/dashboard">Open dashboard</a>
         </div>
         </div>
@@ -45,7 +45,7 @@ export default function Home() {
       <details><summary>Where are all the commands?</summary><p>See the <a href="/commands">list of {commands.length} commands</a>.</p></details>
       <section className="cta">
         <h2>Bring Flipsy to your server</h2>
-        <a className="button" href={invite}>Add to Discord</a>
+        <a className="button" href={invite()}>Add to Discord</a>
       </section>
     </main>
   );

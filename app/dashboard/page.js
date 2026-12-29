@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ChevronRight, Plus } from 'lucide-react';
 import { discord } from '../../lib/discord';
+import { invite } from '../../lib/invite';
 import { servers } from '../../lib/servers';
 
 function Cards({ title, list, empty }) {
@@ -19,7 +20,7 @@ function Cards({ title, list, empty }) {
               <p>
                 {s.role}
                 {!s.hasBot
-                  ? <a className="outline" href={`https://discord.com/oauth2/authorize?client_id=${process.env.NEXT_PUBLIC_CLIENT_ID}&scope=bot+applications.commands&guild_id=${s.id}`}><Plus size={16} />Add Flipsy</a>
+                  ? <a className="outline" href={invite(s.id)}><Plus size={16} />Add Flipsy</a>
                   : s.admin
                     ? <Link href={`/dashboard/${s.id}`}>Open<ChevronRight size={16} /></Link>
                     : <span>Admins only</span>}
