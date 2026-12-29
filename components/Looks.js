@@ -11,7 +11,7 @@ export default async function Looks({ guildId, sent, title, kinds }) {
   const mine = JSON.parse(wallets ?? '{}')[user.id];
   if (!catalog || !mine) return <><h1>{title}</h1><p>Waiting for Flipsy. Make sure the bot is running, then refresh.</p></>;
   const items = JSON.parse(catalog);
-  const coins = (n) => `${n.toLocaleString('en-US')} noodle coins`;
+  const coins = (amount) => <span className="coins"><img src="/logo.png" alt="noodle coins" />{amount.toLocaleString('en-US')}</span>;
 
   return (
     <>
@@ -37,7 +37,7 @@ export default async function Looks({ guildId, sent, title, kinds }) {
                   <b>{item.name}</b>
                   <small>{item.about}</small>
                   <button className={owned ? 'button ghost' : 'button'} disabled={active || (!owned && mine.balance < item.price)}>
-                    {active ? 'Equipped' : owned ? 'Equip' : `Buy for ${item.price.toLocaleString('en-US')}`}
+                    {active ? 'Equipped' : owned ? 'Equip' : <>Buy for {coins(item.price)}</>}
                   </button>
                 </form>
               );
