@@ -1,16 +1,19 @@
 'use client';
+import Link from 'next/link';
 import { useState } from 'react';
 import { blacklistDo, ownerDo, reportDo } from '../lib/actions';
 
 const RUN = { server: ownerDo, blacklist: blacklistDo, report: reportDo };
 const SIZE = 10;
 
-// same look as DataTable. rows: { key, cells, find, actions: [{ run, label, fields, confirm, danger }] }
-export default function OwnerTable({ noun, columns, rows }) {
+// same look as DataTable. rows: { key, cells, find, actions: [{ run, label, fields, confirm, danger }], href, tags }
+// filters: [{ key, label, options: [[value, text]] }] matched against row.tags
+export default function OwnerTable({ noun, columns, rows, filters = [] }) {
+  const [chosen, setChosen] = useState({});
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(0);
   const q = search.trim().toLowerCase();
-  const found = rows.filter((r) => r.find.toLowerCase().includes(q));
+  const found = rows.filter((r) => r.find.toLowerCase().includes(q) && filters.every((f) => !chosen[f.key] || r.tags[f.key] === chosen[f.key]));
   const pages = Math.max(1, Math.ceil(found.length / SIZE));
   const current = Math.min(page, pages - 1);
 
@@ -18,6 +21,12 @@ export default function OwnerTable({ noun, columns, rows }) {
     <>
       <div className="toolbar">
         <input type="search" className="search" placeholder={`Search ${noun}s by name or ID…`} aria-label={`Search ${noun}s`} value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} />
+        {filters.map((f) => (
+          <select key={f.key} aria-label={f.label} value={chosen[f.key] ?? ''} onChange={(e) => { setChosen({ ...chosen, [f.key]: e.target.value }); setPage(0); }}>
+            <option value="">{f.label}: all</option>
+            {f.options.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
+          </select>
+        ))}
       </div>
       <div className="card table">
         <table>
@@ -33,6 +42,7 @@ export default function OwnerTable({ noun, columns, rows }) {
                 ))}
                 <td>
                   <div className="rowactions">
+                    {r.href && <Link href={r.href} className="button ghost edit">Open</Link>}
                     {r.actions.map((a) => (
                       <form key={a.label} action={RUN[a.run]} onSubmit={(e) => { if (a.confirm && !window.confirm(a.confirm)) e.preventDefault(); }}>
                         {Object.entries(a.fields).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
