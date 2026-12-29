@@ -13,7 +13,7 @@ function Cards({ title, list, empty }) {
           const src = s.icon && `https://cdn.discordapp.com/icons/${s.id}/${s.icon}.png?size=128`;
           return (
             <article key={s.id}>
-              <div className="cover" style={src ? { backgroundImage: `url(${src})` } : undefined} />
+              <div className="cover"><div style={src ? { backgroundImage: `url(${src})` } : undefined} /></div>
               {src ? <img src={src} alt="" /> : <span className="noicon">{s.name[0]}</span>}
               <h3>{s.name}</h3>
               <p>
@@ -54,7 +54,7 @@ export default async function Dashboard({ searchParams }) {
           <h1>Hi, {user.global_name || user.username}</h1>
           <p>Open a server Flipsy is in, or add Flipsy to a new one.</p>
         </div>
-        <img src="/logo.png" alt="" />
+        <img src="/banner.jpg" alt="" />
       </section>
       <Cards title="Servers with Flipsy" list={list.filter((s) => s.hasBot)} empty="Flipsy isn’t in any of your servers yet. Add it below." />
       <Cards title="Add Flipsy to another server" list={list.filter((s) => !s.hasBot)} empty="Flipsy is already in every server you manage." />
