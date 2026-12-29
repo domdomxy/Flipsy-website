@@ -217,7 +217,6 @@ input[role="switch"]:disabled { opacity:.5; cursor:not-allowed; }
 .editor input[role="switch"]:not(:checked) { background:color-mix(in srgb,var(--ink) 25%,transparent); }
 .editor input[role="switch"]:checked { background:var(--accent); }
 .editor input[type="color"] { padding:var(--s1); cursor:pointer; }
-.embedfields { display:grid; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); gap:var(--s3); }
 .preview { display:grid; gap:var(--s3); padding:var(--s3); border-radius:var(--r-button); background:#313338; color:#dbdee1; overflow-wrap:anywhere; }
 .message { display:flex; gap:var(--s3); }
 .message > div { min-width:0; flex:1; }
@@ -266,3 +265,23 @@ input[role="switch"]:disabled { opacity:.5; cursor:not-allowed; }
 .empty p { margin-inline:auto; color:var(--muted); }
 .empty .actions { justify-content:center; margin-top:var(--s4); }
 @media (max-width:34rem) { .empty { margin-inline:var(--s3); } }
+
+/* embed builder */
+.embedfields { display:grid; gap:var(--s2); }
+.embedfields details.group { padding:0 var(--s3); border:1px solid var(--line); border-radius:var(--r-button); }
+.embedfields details.group > summary { padding:var(--s2) 0; }
+.embedfields details.group > div { display:grid; gap:var(--s3); padding:var(--s2) 0 var(--s3); }
+.embedfields fieldset { display:grid; gap:var(--s2); margin:0; min-width:0; padding:var(--s3); border:1px solid var(--line); border-radius:var(--r-button); }
+.fieldrow { display:flex; justify-content:space-between; align-items:center; }
+.fieldrow label.toggle { gap:var(--s2); }
+.fieldrow .button.danger { margin:0; }
+.embed .fields { display:flex; flex-wrap:wrap; gap:var(--s2) var(--s3); margin:var(--s2) 0; }
+.embed .fields > div { flex:0 0 100%; min-width:0; }
+.embed .fields > div.inline { flex:1 1 8rem; }
+.fakebutton { display:inline-block; margin-top:var(--s2); padding:var(--s1) var(--s3); border-radius:var(--s1); background:#5865f2; color:#fff; font-size:.875rem; font-weight:500; }
+
+/* tickets: panel beside categories */
+.tickets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s4); align-items:start; }
+.tickets h2 { margin-top:0; }
+.shell .tickets .card { max-width:none; }
+@media (max-width:70rem) { .tickets { grid-template-columns:minmax(0,1fr); } }

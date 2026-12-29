@@ -10,7 +10,7 @@ export default async function Page({ params, searchParams }) {
   const base = `/dashboard/${g}/triggers`;
   const rows = (state?.triggers ?? []).map((t) => ({
     key: `${t.action} ${t.phrase}`,
-    cells: [t.phrase, t.action === 'react' ? 'React' : 'Reply', t.kind === 'tag' ? `Tag: ${t.value}` : t.value],
+    cells: [t.phrase, t.action === 'react' ? 'React' : 'Reply', t.kind === 'tag' ? `Tag: ${t.value}` : t.kind === 'embed' ? `Embed: ${JSON.parse(t.value).title || JSON.parse(t.value).content}` : t.value],
     edit: `${base}/edit?phrase=${encodeURIComponent(t.phrase)}&action=${t.action}`,
     remove: { phrase: t.phrase, action: t.action },
   }));

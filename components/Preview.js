@@ -8,8 +8,9 @@ export function Message({ name = 'Flipsy', bot = true, children }) {
   );
 }
 
-export function TagBody({ tag, embed = !!tag.title || Object.keys(tag.options ?? {}).length > 0 }) {
-  const o = tag.options ?? {};
+export function TagBody({ tag, embed = !!tag.title || Object.keys(tag.options ?? {}).some((k) => k !== 'staff') }) {
+  const o = { ...tag.options };
+  o.footericon ??= o.footer_icon;
   const link = (key) => (o[key]?.startsWith('https://') ? o[key] : null);
   if (!embed) return <p>{tag.content || <i>Nothing to preview yet. Type a message.</i>}</p>;
   return (
@@ -18,6 +19,11 @@ export function TagBody({ tag, embed = !!tag.title || Object.keys(tag.options ??
       {(o.author || link('authoricon')) && <small>{link('authoricon') && <img className="icon" src={link('authoricon')} alt="" />}{o.author}</small>}
       {tag.title && <b>{link('url') ? <a href={link('url')} target="_blank" rel="noreferrer">{tag.title}</a> : tag.title}</b>}
       <p>{tag.content}</p>
+      {o.fields?.length > 0 && (
+        <div className="fields">
+          {o.fields.map((f, i) => <div key={i} className={f.inline ? 'inline' : ''}><b>{f.name}</b><p>{f.value}</p></div>)}
+        </div>
+      )}
       {link('image') && <img className="picture" src={link('image')} alt="" />}
       {(o.footer || link('footericon')) && <small>{link('footericon') && <img className="icon" src={link('footericon')} alt="" />}{o.footer}</small>}
     </div>

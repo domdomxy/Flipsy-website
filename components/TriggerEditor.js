@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { send } from '../lib/actions';
 import { Message, TagBody } from './Preview';
+import EmbedFields, { embedState } from './EmbedFields';
 
 function Emoji({ value }) {
   const custom = value.match(/^<(a?):\w+:(\d+)>$/);
@@ -10,7 +11,9 @@ function Emoji({ value }) {
 }
 
 export default function TriggerEditor({ guild, trigger, tags }) {
-  const [t, setT] = useState(trigger ?? { phrase: '', action: 'respond', kind: 'text', value: '' });
+  const saved = trigger?.kind === 'embed' ? JSON.parse(trigger.value) : null;
+  const [t, setT] = useState(saved ? { ...trigger, value: saved.content } : trigger ?? { phrase: '', action: 'respond', kind: 'text', value: '' });
+  const [look, setLook] = useState(embedState(saved?.options, saved?.title));
   const react = t.action === 'react';
   const change = (next) => setT({ ...t, ...next });
   const tag = tags.find((x) => x.name === t.value);
@@ -29,7 +32,7 @@ export default function TriggerEditor({ guild, trigger, tags }) {
       {react ? <input type="hidden" name="kind" value="emoji" /> : (
         <label>Reply with
           <select name="kind" value={t.kind} onChange={(e) => change({ kind: e.target.value, value: '' })}>
-            <option value="text">Text</option><option value="tag">A tag</option>
+            <option value="text">Text</option><option value="tag">A tag</option><option value="embed">An embed</option>
           </select>
         </label>
       )}
@@ -41,8 +44,10 @@ export default function TriggerEditor({ guild, trigger, tags }) {
           </select>
         </label>
       ) : (
-        <label>{react ? 'Emoji' : 'Reply text'}<textarea name="value" value={t.value} onChange={(e) => change({ value: e.target.value })} placeholder={react ? '👋' : 'Good morning!'} required maxLength={2000} /></label>
+        <label>{react ? 'Emoji' : t.kind === 'embed' ? 'Embed description' : 'Reply text'}<textarea name="value" value={t.value} onChange={(e) => change({ value: e.target.value })} placeholder={react ? '👋' : 'Good morning!'} required maxLength={2000} /></label>
       )}
+
+      {t.kind === 'embed' && <EmbedFields value={look} onChange={setLook} />}
 
       <span>Response preview</span>
       <div className="preview column">
@@ -50,7 +55,7 @@ export default function TriggerEditor({ guild, trigger, tags }) {
           <p>{t.phrase || <i>Type a phrase</i>}</p>
           {react && t.value && <span className="reaction"><Emoji value={t.value.trim()} /> 1</span>}
         </Message>
-        {!react && <Message>{t.kind === 'tag' && tag ? <TagBody tag={tag} /> : <p>{(t.kind === 'text' && t.value) || <i>Nothing to preview yet.</i>}</p>}</Message>}
+        {!react && <Message>{t.kind === 'tag' && tag ? <TagBody tag={tag} /> : t.kind === 'embed' ? <TagBody embed tag={{ title: look.title, content: t.value, options: look }} /> : <p>{(t.kind === 'text' && t.value) || <i>Nothing to preview yet.</i>}</p>}</Message>}
       </div>
 
       <p className="actions end">
