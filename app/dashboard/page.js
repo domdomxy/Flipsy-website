@@ -4,11 +4,8 @@ import { discord } from '../../lib/discord';
 import { invite } from '../../lib/invite';
 import { servers } from '../../lib/servers';
 
-function Cards({ title, list, empty }) {
+function Cards({ list }) {
   return (
-    <>
-      <h2>{title} <small>{list.length}</small></h2>
-      {list.length === 0 && <p>{empty}</p>}
       <div className="servers">
         {list.map((s) => {
           const src = s.icon && `https://cdn.discordapp.com/icons/${s.id}/${s.icon}.png?size=128`;
@@ -29,6 +26,22 @@ function Cards({ title, list, empty }) {
           );
         })}
       </div>
+  );
+}
+
+// a section, optionally split into named sub-groups; empty sub-groups are hidden
+function Section({ title, groups, empty }) {
+  const total = groups.reduce((sum, [, list]) => sum + list.length, 0);
+  return (
+    <>
+      <h2>{title} <small>{total}</small></h2>
+      {total === 0 && <p>{empty}</p>}
+      {groups.filter(([, list]) => list.length).map(([name, list]) => (
+        <div key={name ?? title}>
+          {name && <h3 className="subgroup">{name} <small>{list.length}</small></h3>}
+          <Cards list={list} />
+        </div>
+      ))}
     </>
   );
 }
@@ -57,9 +70,10 @@ export default async function Dashboard({ searchParams }) {
         </div>
         <img src="/banner.jpg" alt="" />
       </section>
-      <Cards title="Servers you manage" list={list.filter((s) => s.hasBot && s.manage)} empty="Flipsy isn’t in any server you manage yet." />
-      <Cards title="Servers you’re a member of" list={list.filter((s) => s.hasBot && !s.manage)} empty="No other servers share Flipsy with you." />
-      <Cards title="Add Flipsy to another server" list={list.filter((s) => !s.hasBot)} empty="There’s no other server you can add Flipsy to." />
+      <Section title="Servers you manage" empty="You don’t manage any servers yet."
+        groups={[['With Flipsy', list.filter((s) => s.manage && s.hasBot)], ['Without Flipsy', list.filter((s) => s.manage && !s.hasBot)]]} />
+      <Section title="Servers you’re a member of" empty="No other servers share Flipsy with you."
+        groups={[[null, list.filter((s) => s.hasBot && !s.manage)]]} />
     </>
   );
 }
