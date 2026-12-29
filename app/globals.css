@@ -154,3 +154,9 @@ h2 small { opacity:.55; font-size:1rem; margin-left:.4rem; }
 .servers p a { display:flex; align-items:center; gap:.35rem; text-decoration:none; font-weight:600; }
 .servers a.outline { border:1px solid color-mix(in srgb,var(--ink) 20%,transparent); border-radius:var(--r-button); padding:.4rem .8rem; }
 @media (max-width:45rem) { .shell > aside { border-right:0; } .banner.welcome img { display:none; } }
+.card { margin-bottom:.75rem; }
+.card summary { cursor:pointer; font-weight:600; }
+.editor { display:grid; gap:.6rem; margin-top:.75rem; }
+.editor input:not([type=checkbox]), .editor textarea, .editor select { font:inherit; width:100%; padding:.55rem .75rem; background:var(--bg); color:var(--ink); border:1px solid color-mix(in srgb,var(--ink) 22%,transparent); border-radius:var(--r-button); }
+.editor textarea { min-height:6rem; resize:vertical; }
+.editor .actions { justify-content:flex-start; margin:0; }

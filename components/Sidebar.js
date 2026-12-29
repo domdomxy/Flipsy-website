@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutGrid, SquareSlash, Terminal, Server, ChevronsUpDown, House, LogOut } from 'lucide-react';
+import { LayoutGrid, SquareSlash, Terminal, Server, ChevronsUpDown, Tag, Zap, Ticket, House, LogOut } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 function Icon({ src, name }) {
@@ -16,7 +16,7 @@ export default function Sidebar({ user, servers }) {
   const name = user.global_name || user.username;
   const avatar = user.avatar && `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`;
   const links = current
-    ? [[`/dashboard/${id}`, 'Overview', LayoutGrid], [`/dashboard/${id}/prefix`, 'Prefix', SquareSlash]]
+    ? [[`/dashboard/${id}`, 'Overview', LayoutGrid], [`/dashboard/${id}/prefix`, 'Prefix', SquareSlash], [`/dashboard/${id}/tags`, 'Tags', Tag], [`/dashboard/${id}/triggers`, 'Triggers', Zap], [`/dashboard/${id}/tickets`, 'Tickets', Ticket]]
     : [['/dashboard', 'Servers', Server]];
 
   return (
