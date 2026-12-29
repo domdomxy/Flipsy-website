@@ -1,4 +1,5 @@
 'use client';
+import Submit from './Submit';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Chat, Message, TagBody } from './Preview';
@@ -39,9 +40,9 @@ export default function TagEditor({ guild, tag = BLANK }) {
       </div>
 
       <p className="actions end">
-        {tag.name && <button className="button ghost danger" name="type" value="tag_delete" formNoValidate>Delete</button>}
+        {tag.name && <Submit className="button ghost danger" name="type" value="tag_delete" formNoValidate>Delete</Submit>}
         <Link href={`/dashboard/${guild}/tags`} className="button ghost">Cancel</Link>
-        <button className="button">{tag.name ? 'Save tag' : 'Create tag'}</button>
+        <Submit className="button">{tag.name ? 'Save tag' : 'Create tag'}</Submit>
       </p>
     </form>
   );

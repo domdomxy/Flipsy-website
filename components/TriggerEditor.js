@@ -1,4 +1,5 @@
 'use client';
+import Submit from './Submit';
 import { useState } from 'react';
 import Link from 'next/link';
 import { send } from '../lib/actions';
@@ -66,9 +67,9 @@ export default function TriggerEditor({ guild, trigger, tags }) {
       </div>
 
       <p className="actions end">
-        {trigger && <button className="button ghost danger" name="type" value="trigger_delete" formNoValidate>Delete</button>}
+        {trigger && <Submit className="button ghost danger" name="type" value="trigger_delete" formNoValidate>Delete</Submit>}
         <Link href={`/dashboard/${guild}/triggers`} className="button ghost">Cancel</Link>
-        <button className="button">{trigger ? 'Save trigger' : 'Create trigger'}</button>
+        <Submit className="button">{trigger ? 'Save trigger' : 'Create trigger'}</Submit>
       </p>
     </form>
   );

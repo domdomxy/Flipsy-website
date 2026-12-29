@@ -487,3 +487,20 @@ body, .shell { min-height:calc(100vh / .9); }
 .offrow { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2); padding:var(--s2) 0; border-top:1px solid var(--line); }
 .offrow b { min-width:10rem; font-weight:600; }
 .offrow button { padding:var(--s1) var(--s3); font:inherit; font-size:.875rem; background:var(--line); color:inherit; border:0; border-radius:999px; cursor:pointer; }
+
+/* loading states */
+.bone { border-radius:var(--r-card); background:color-mix(in srgb,var(--ink) 8%,transparent); animation:pulse 1.4s ease-in-out infinite; }
+.skeleton { display:grid; gap:var(--s4); }
+.hero-bone { height:11rem; }
+.bone.line { height:1.5rem; max-width:18rem; }
+.shell > aside .bone.line { flex:none; height:2.25rem; }
+.bonegrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(16rem,1fr)); gap:var(--s4); }
+.bone.tile { height:10rem; }
+@keyframes pulse { 50% { opacity:.45; } }
+button.busy { position:relative; color:transparent !important; pointer-events:none; }
+button.busy > * { visibility:hidden; }
+button.busy::after { content:''; position:absolute; inset:0; margin:auto; width:1rem; height:1rem; border:2px solid var(--ink); border-right-color:transparent; border-radius:50%; animation:spin .7s linear infinite; }
+button.button.busy:not(.ghost)::after { border-color:var(--on) transparent var(--on) var(--on); }
+input[role="switch"][aria-busy="true"] { animation:pulse .8s ease-in-out infinite; cursor:progress; }
+@keyframes spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .bone, input[role="switch"][aria-busy="true"] { animation:none; } }

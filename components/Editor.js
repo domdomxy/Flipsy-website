@@ -1,4 +1,5 @@
 'use client';
+import Submit from './Submit';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { send } from '../lib/actions';
@@ -32,8 +33,8 @@ export function Form({ guild, type, label, remove, children }) {
       <input type="hidden" name="type" value={type} />
       {children}
       <p className="actions">
-        <button className="button">{label}</button>
-        {remove && <button className="button ghost" name="type" value={remove} formNoValidate>Delete</button>}
+        <Submit className="button">{label}</Submit>
+        {remove && <Submit className="button ghost" name="type" value={remove} formNoValidate>Delete</Submit>}
       </p>
     </form>
   );

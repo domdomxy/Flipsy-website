@@ -1,4 +1,5 @@
 'use client';
+import Submit from './Submit';
 import { useState } from 'react';
 import Link from 'next/link';
 import { send } from '../lib/actions';
@@ -43,7 +44,7 @@ export function PanelEditor({ guild, panel = {}, channels }) {
       </div>
       <p className="actions end">
         <Link href={`/dashboard/${guild}/tickets/panels`} className="button ghost">Cancel</Link>
-        <button className="button">{panel.slot ? 'Save panel' : 'Create panel'}</button>
+        <Submit className="button">{panel.slot ? 'Save panel' : 'Create panel'}</Submit>
       </p>
     </form>
   );
@@ -80,9 +81,9 @@ export function TopicEditor({ guild, topic }) {
       </Chat>
       </div>
       <p className="actions end">
-        {topic && <button className="button ghost danger" name="type" value="topic_delete" formNoValidate>Delete</button>}
+        {topic && <Submit className="button ghost danger" name="type" value="topic_delete" formNoValidate>Delete</Submit>}
         <Link href={`/dashboard/${guild}/tickets/categories`} className="button ghost">Cancel</Link>
-        <button className="button">{topic ? 'Save category' : 'Create category'}</button>
+        <Submit className="button">{topic ? 'Save category' : 'Create category'}</Submit>
       </p>
     </form>
   );

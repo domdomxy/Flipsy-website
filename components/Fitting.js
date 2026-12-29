@@ -1,4 +1,5 @@
 'use client';
+import Submit from './Submit';
 import { useEffect, useRef, useState } from 'react';
 import { askPreview, choose, getPreview } from '../lib/actions';
 import { coins } from './Coins';
@@ -83,7 +84,7 @@ export default function Fitting({ guildId, items, mine, kinds }) {
                   <b>{item.name}</b>
                   <small>{item.about}</small>
                   <button type="button" className="button ghost" onClick={() => tryOn(kind, item.key)}>Try it</button>
-                  {owned ? <button className="button ghost" disabled={active}>{active ? 'Equipped' : 'Equip'}</button>
+                  {owned ? <Submit className="button ghost" disabled={active}>{active ? 'Equipped' : 'Equip'}</Submit>
                     : <button type="button" className="button" disabled={mine.balance < item.price} onClick={() => ask(kind, item)}>Buy for {coins(item.price)}</button>}
                 </form>
               );
@@ -100,7 +101,7 @@ export default function Fitting({ guildId, items, mine, kinds }) {
             <p>Price: {coins(buying.item.price)}</p>
             <p>Balance after: {coins(mine.balance - buying.item.price)}</p>
             <div className="actions">
-              <button className="button">Confirm purchase</button>
+              <Submit className="button">Confirm purchase</Submit>
               <button type="button" className="button ghost" onClick={() => dialog.current.close()}>Cancel</button>
             </div>
           </form>

@@ -1,3 +1,4 @@
+import Submit from '../../../../../components/Submit';
 import { notFound } from 'next/navigation';
 import { Waiting } from '../../../../../components/Editor';
 import { send } from '../../../../../lib/actions';
@@ -64,7 +65,7 @@ export default async function Page({ params, searchParams }) {
             </>
           )}
           {section === 'antiraid' && field('days', 'Minimum account age in days (0 turns it off)', saved.days, 0, 365)}
-          <p className="actions"><button className="button">Save</button></p>
+          <p className="actions"><Submit className="button">Save</Submit></p>
         </form>
       )}
     </>

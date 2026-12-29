@@ -1,3 +1,4 @@
+import Submit from '../../../../components/Submit';
 import { redirect } from 'next/navigation';
 import { adminGuild } from '../../../../lib/discord';
 import { redis } from '../../../../lib/redis';
@@ -34,8 +35,8 @@ export default async function Prefix({ params, searchParams }) {
           <label htmlFor="prefix">Prefix</label>
           <input id="prefix" name="prefix" className="search" defaultValue={current} key={current} maxLength={5} />
           <p className="actions">
-            <button className="button">Save prefix</button>
-            <button className="button ghost" name="reset" value="1">Reset to !</button>
+            <Submit className="button">Save prefix</Submit>
+            <Submit className="button ghost" name="reset" value="1">Reset to !</Submit>
           </p>
           {MESSAGES[status] && <p role="status">{MESSAGES[status]}</p>}
         </form>

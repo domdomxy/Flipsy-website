@@ -1,3 +1,4 @@
+import Submit from '../../../components/Submit';
 import { redirect } from 'next/navigation';
 import CategoryCards from '../../../components/CategoryCards';
 import { adminGuild } from '../../../lib/discord';
@@ -44,8 +45,8 @@ export default async function Overview({ params, searchParams }) {
         <label htmlFor="prefix">The characters that start Flipsy’s text commands.</label>
         <input id="prefix" name="prefix" defaultValue={prefix} key={prefix} maxLength={5} />
         <p className="actions">
-          <button className="button">Save prefix</button>
-          <button className="button ghost" name="reset" value="1">Reset to !</button>
+          <Submit className="button">Save prefix</Submit>
+          <Submit className="button ghost" name="reset" value="1">Reset to !</Submit>
         </p>
         {MESSAGES[status] && <p role="status">{MESSAGES[status]}</p>}
       </form>

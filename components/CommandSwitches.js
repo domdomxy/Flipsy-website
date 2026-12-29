@@ -24,6 +24,7 @@ export default function CommandSwitches({ guild, prefix, commands, rules, readOn
   const [all, setAll] = useState(() => ({ ...channelRules, '': rules ?? {} }));
   const [channel, setChannel] = useState('');
   const [error, setError] = useState('');
+  const [saving, setSaving] = useState({});
   const scopes = channel ? [all[channel] ?? {}, all['']] : [all['']];
   const channelName = (id) => channels?.find((c) => c.id === id)?.name ?? 'deleted channel';
   const offByChannel = Object.entries(all)
@@ -36,11 +37,13 @@ export default function CommandSwitches({ guild, prefix, commands, rules, readOn
     const before = all[scope] ?? {};
     setError('');
     setAll((a) => ({ ...a, [scope]: { ...a[scope], [key]: on } }));
+    setSaving((s) => ({ ...s, [target]: true }));
     try { await toggleCommand(guild, target, on, scope); }
     catch {
       setAll((a) => ({ ...a, [scope]: before }));
       setError(`Could not save ${target}. Try again.`);
     }
+    setSaving((s) => ({ ...s, [target]: false }));
   }
 
   return (
@@ -88,7 +91,7 @@ export default function CommandSwitches({ guild, prefix, commands, rules, readOn
                   <header>
                     <h3>{prefix}{c.name}</h3>
                     {readOnly ? off && <small>Turned off here</small> : locked ? <small>Always on</small> : (
-                      <input type="checkbox" role="switch" aria-label={`${c.name} command`} checked={on} disabled={!rules} onChange={(e) => set(c.name, e.target.checked)} />
+                      <input type="checkbox" role="switch" aria-label={`${c.name} command`} checked={on} disabled={!rules || saving[c.name]} aria-busy={!!saving[c.name]} onChange={(e) => set(c.name, e.target.checked)} />
                     )}
                   </header>
                   <p>{c.description}</p>

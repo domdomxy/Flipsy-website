@@ -1,4 +1,5 @@
 'use client';
+import Submit from './Submit';
 import { useState } from 'react';
 import Link from 'next/link';
 import { send } from '../lib/actions';
@@ -40,7 +41,7 @@ export default function DataTable({ guild, noun, columns, rows, newHref, removeT
                     <input type="hidden" name="type" value={removeType} />
                     {Object.entries(r.remove).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
                     <Link href={r.edit} className="button ghost edit">Edit</Link>
-                    <button className="button ghost danger">Delete</button>
+                    <Submit className="button ghost danger">Delete</Submit>
                   </form>
                 </td>
               </tr>
