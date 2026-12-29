@@ -1,0 +1,52 @@
+'use client';
+import { useState } from 'react';
+import Link from 'next/link';
+import { send } from '../lib/actions';
+
+const SIZE = 10;
+
+// rows: { key, cells: [text], edit: href, remove: { hidden fields } }
+export default function DataTable({ guild, noun, columns, rows, newHref, removeType }) {
+  const [search, setSearch] = useState('');
+  const [page, setPage] = useState(0);
+  const q = search.trim().toLowerCase();
+  const found = rows.filter((r) => r.cells.join(' ').toLowerCase().includes(q));
+  const pages = Math.max(1, Math.ceil(found.length / SIZE));
+  const current = Math.min(page, pages - 1);
+
+  return (
+    <>
+      <div className="toolbar">
+        <input type="search" className="search" placeholder={`Search ${noun}s…`} aria-label={`Search ${noun}s`} value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} />
+        <Link href={newHref} className="button">New {noun}</Link>
+      </div>
+      <div className="card table">
+        <table>
+          <thead><tr>{columns.map((c) => <th key={c}>{c}</th>)}<th>Actions</th></tr></thead>
+          <tbody>
+            {found.slice(current * SIZE, (current + 1) * SIZE).map((r) => (
+              <tr key={r.key}>
+                {r.cells.map((c, i) => <td key={i}><span>{c}</span></td>)}
+                <td>
+                  <form action={send} onSubmit={(e) => { if (!window.confirm(`Delete this ${noun}?`)) e.preventDefault(); }}>
+                    <input type="hidden" name="guild" value={guild} />
+                    <input type="hidden" name="type" value={removeType} />
+                    {Object.entries(r.remove).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
+                    <Link href={r.edit} className="button ghost">Edit</Link>
+                    <button className="button ghost danger">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            ))}
+            {!found.length && <tr><td colSpan={columns.length + 1}>{rows.length ? `No ${noun}s match.` : `No ${noun}s yet.`}</td></tr>}
+          </tbody>
+        </table>
+      </div>
+      <div className="pager">
+        <span>Page {current + 1} of {pages}, {found.length} {noun}{found.length === 1 ? '' : 's'}</span>
+        <button type="button" className="button ghost" disabled={current === 0} onClick={() => setPage(current - 1)}>Previous</button>
+        <button type="button" className="button ghost" disabled={current >= pages - 1} onClick={() => setPage(current + 1)}>Next</button>
+      </div>
+    </>
+  );
+}

@@ -55,7 +55,7 @@ export default function Sidebar({ user, servers }) {
 
       <nav className="sidenav">
         {links.map(([href, label, I]) => (
-          <Link key={href} href={href} aria-current={path === href ? 'page' : undefined}><I size={20} />{label}</Link>
+          <Link key={href} href={href} aria-current={path === href || path === `${href}/edit` ? 'page' : undefined}><I size={20} />{label}</Link>
         ))}
       </nav>
 

@@ -1,0 +1,63 @@
+'use client';
+import { useState } from 'react';
+import Link from 'next/link';
+import { send } from '../lib/actions';
+import { Message, TagBody } from './Preview';
+
+function Emoji({ value }) {
+  const custom = value.match(/^<(a?):\w+:(\d+)>$/);
+  return custom ? <img src={`https://cdn.discordapp.com/emojis/${custom[2]}.${custom[1] ? 'gif' : 'png'}`} alt="" /> : value;
+}
+
+export default function TriggerEditor({ guild, trigger, tags }) {
+  const [t, setT] = useState(trigger ?? { phrase: '', action: 'respond', kind: 'text', value: '' });
+  const react = t.action === 'react';
+  const change = (next) => setT({ ...t, ...next });
+  const tag = tags.find((x) => x.name === t.value);
+
+  return (
+    <form action={send} className="card editor">
+      <input type="hidden" name="guild" value={guild} />
+      <input type="hidden" name="type" value="trigger_save" />
+      <label>Phrase<input name="phrase" value={t.phrase} onChange={(e) => change({ phrase: e.target.value })} placeholder="good morning" readOnly={!!trigger} required minLength={2} maxLength={100} /></label>
+      {trigger && <input type="hidden" name="action" value={t.action} />}
+      <label>Type
+        <select name="action" value={t.action} disabled={!!trigger} onChange={(e) => change({ action: e.target.value, kind: e.target.value === 'react' ? 'emoji' : 'text', value: '' })}>
+          <option value="respond">Reply</option><option value="react">React</option>
+        </select>
+      </label>
+      {react ? <input type="hidden" name="kind" value="emoji" /> : (
+        <label>Reply with
+          <select name="kind" value={t.kind} onChange={(e) => change({ kind: e.target.value, value: '' })}>
+            <option value="text">Text</option><option value="tag">A tag</option>
+          </select>
+        </label>
+      )}
+      {!react && t.kind === 'tag' ? (
+        <label>Tag
+          <select name="value" value={t.value} onChange={(e) => change({ value: e.target.value })} required>
+            <option value="">{tags.length ? 'Choose a tag' : 'Create a tag first'}</option>
+            {tags.map((x) => <option key={x.name}>{x.name}</option>)}
+          </select>
+        </label>
+      ) : (
+        <label>{react ? 'Emoji' : 'Reply text'}<textarea name="value" value={t.value} onChange={(e) => change({ value: e.target.value })} placeholder={react ? '👋' : 'Good morning!'} required maxLength={2000} /></label>
+      )}
+
+      <span>Response preview</span>
+      <div className="preview column">
+        <Message name="member" bot={false}>
+          <p>{t.phrase || <i>Type a phrase</i>}</p>
+          {react && t.value && <span className="reaction"><Emoji value={t.value.trim()} /> 1</span>}
+        </Message>
+        {!react && <Message>{t.kind === 'tag' && tag ? <TagBody tag={tag} /> : <p>{(t.kind === 'text' && t.value) || <i>Nothing to preview yet.</i>}</p>}</Message>}
+      </div>
+
+      <p className="actions end">
+        {trigger && <button className="button ghost danger" name="type" value="trigger_delete" formNoValidate>Delete</button>}
+        <Link href={`/dashboard/${guild}/triggers`} className="button ghost">Cancel</Link>
+        <button className="button">{trigger ? 'Save trigger' : 'Create trigger'}</button>
+      </p>
+    </form>
+  );
+}
