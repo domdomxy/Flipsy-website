@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutGrid, CircleHelp, Terminal, Server, ChevronsUpDown, Tag, Zap, Ticket, LogOut, Menu, X } from 'lucide-react';
+import { LayoutGrid, CircleHelp, Image, Trophy, Terminal, Server, ChevronsUpDown, Tag, Zap, Ticket, LogOut, Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 function Icon({ src, name }) {
@@ -22,16 +22,20 @@ export default function Sidebar({ user, servers }) {
     setMini(next);
     try { localStorage.setItem('sidebar', next ? 'mini' : 'full'); } catch {}
   };
-  const id = path.split('/')[2];
+  const parts = path.split('/');
+  const member = parts[2] === 'member';
+  const id = member ? parts[3] : parts[2];
   const current = servers.find((s) => s.id === id);
   const name = user.global_name || user.username;
   const avatar = user.avatar && `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`;
+  const personal = [{ heading: 'Personal' }, [`/dashboard/member/${id}`, 'Server help', CircleHelp],
+    { sub: 'Backgrounds' }, [`/dashboard/member/${id}/backgrounds/rank`, 'Rank', Image], [`/dashboard/member/${id}/backgrounds/leaderboard`, 'Leaderboard', Trophy]];
   const links = current
     ? [[`/dashboard/${id}`, 'Overview', LayoutGrid],
-      { heading: 'Personal' }, [`/dashboard/member/${id}`, 'Server help', CircleHelp],
+      ...personal,
       { heading: 'Management' }, { sub: 'General' }, [`/dashboard/${id}/tags`, 'Tags', Tag], [`/dashboard/${id}/triggers`, 'Triggers', Zap],
       { sub: 'Moderation' }, ['Tickets', null, Ticket], [`/dashboard/${id}/tickets/panels`, 'Panels', null, true], [`/dashboard/${id}/tickets/categories`, 'Categories', null, true]]
-    : [['/dashboard', 'Servers', Server]];
+    : [['/dashboard', 'Servers', Server], ...(member ? personal : [])];
 
   // close open menus on an outside click, a link click or Escape
   useEffect(() => {
