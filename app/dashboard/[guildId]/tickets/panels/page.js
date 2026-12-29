@@ -11,7 +11,7 @@ export default async function Page({ params, searchParams }) {
   const channel = (id) => state.channels.find((c) => c.id === id)?.name;
   const rows = (state?.panels ?? []).map((p) => ({
     key: p.slot,
-    cells: [p.title || 'Need help?', p.posted ? `#${channel(p.posted) ?? 'unknown'}` : 'Not posted', p.button || 'Open a ticket'],
+    cells: [{ text: p.title || 'Need help?', sub: p.description }, p.posted ? `#${channel(p.posted) ?? 'unknown'}` : '—', p.button || 'Open a ticket', p.posted ? { text: 'Posted', tone: 'good' } : { text: 'Draft', tone: 'warn' }],
     edit: `${base}/edit?slot=${p.slot}`,
     remove: { slot: p.slot },
   }));
@@ -21,7 +21,7 @@ export default async function Page({ params, searchParams }) {
       <h1>Panels</h1>
       <p>The messages members use to open a ticket. You can have up to three.</p>
       <Waiting sent={sent} notice={notice} />
-      {state?.panels ? <DataTable guild={g} noun="panel" columns={['Title', 'Channel', 'Button']} rows={rows} newHref={`${base}/edit`} removeType="panel_delete" full={rows.length >= 3 && '3 of 3 panels used'} /> : <p>Waiting for Flipsy. Make sure the updated bot is running, then refresh.</p>}
+      {state?.panels ? <DataTable guild={g} noun="panel" columns={['Panel', 'Channel', 'Button text', 'Status']} rows={rows} newHref={`${base}/edit`} removeType="panel_delete" full={rows.length >= 3 && '3 of 3 panels used'} /> : <p>Waiting for Flipsy. Make sure the updated bot is running, then refresh.</p>}
     </>
   );
 }

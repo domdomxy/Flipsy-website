@@ -10,7 +10,7 @@ export default async function Page({ params, searchParams }) {
   const base = `/dashboard/${g}/tickets/categories`;
   const rows = (state?.topics ?? []).map((t) => ({
     key: t.id,
-    cells: [t.name, t.summary, t.tickets ? 'Yes' : 'No', t.answer],
+    cells: [{ text: t.name, sub: t.summary || t.answer }, t.tickets ? { text: 'Can open a ticket', tone: 'good' } : { text: 'Information only', tone: 'plain' }, t.answer ? { text: 'Written', tone: 'accent' } : { text: 'None', tone: 'plain' }],
     edit: `${base}/edit?id=${t.id}`,
     remove: { id: t.id },
   }));
@@ -20,7 +20,7 @@ export default async function Page({ params, searchParams }) {
       <h1>Categories</h1>
       <p>Answers and ticket types members can pick from a panel.</p>
       <Waiting sent={sent} notice={notice} />
-      {state ? <DataTable guild={g} noun="category" plural="categories" columns={['Name', 'Description', 'Tickets', 'Information']} rows={rows} newHref={`${base}/edit`} removeType="topic_delete" full={rows.length >= 25 && '25 of 25 categories used'} /> : <p>Waiting for Flipsy. Make sure the updated bot is running, then refresh.</p>}
+      {state ? <DataTable guild={g} noun="category" plural="categories" columns={['Category', 'Tickets', 'Answer shown']} rows={rows} newHref={`${base}/edit`} removeType="topic_delete" full={rows.length >= 25 && '25 of 25 categories used'} /> : <p>Waiting for Flipsy. Make sure the updated bot is running, then refresh.</p>}
     </>
   );
 }

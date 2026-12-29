@@ -5,12 +5,13 @@ import { send } from '../lib/actions';
 
 const SIZE = 10;
 
-// rows: { key, cells: [text], edit: href, remove: { hidden fields } }
+// rows: { key, cells, edit: href, remove: { hidden fields } }
+// a cell is text, { text, sub } for a name with details, or { text, tone } for a badge
 export default function DataTable({ guild, noun, columns, rows, newHref, removeType, plural = `${noun}s`, full }) {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(0);
   const q = search.trim().toLowerCase();
-  const found = rows.filter((r) => r.cells.join(' ').toLowerCase().includes(q));
+  const found = rows.filter((r) => r.cells.map((c) => (typeof c === 'object' ? `${c.text} ${c.sub ?? ''}` : c)).join(' ').toLowerCase().includes(q));
   const pages = Math.max(1, Math.ceil(found.length / SIZE));
   const current = Math.min(page, pages - 1);
 
@@ -26,13 +27,19 @@ export default function DataTable({ guild, noun, columns, rows, newHref, removeT
           <tbody>
             {found.slice(current * SIZE, (current + 1) * SIZE).map((r) => (
               <tr key={r.key}>
-                {r.cells.map((c, i) => <td key={i}><span>{c}</span></td>)}
+                {r.cells.map((c, i) => (
+                  <td key={i} data-label={columns[i]}>
+                    {c?.tone ? <span className={`badge ${c.tone}`}>{c.text}</span>
+                      : c?.text !== undefined ? <><span className="primary">{c.text}</span>{c.sub && <span className="secondary">{c.sub}</span>}</>
+                      : <span>{c}</span>}
+                  </td>
+                ))}
                 <td>
                   <form action={send} onSubmit={(e) => { if (!window.confirm(`Delete this ${noun}?`)) e.preventDefault(); }}>
                     <input type="hidden" name="guild" value={guild} />
                     <input type="hidden" name="type" value={removeType} />
                     {Object.entries(r.remove).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
-                    <Link href={r.edit} className="button ghost">Edit</Link>
+                    <Link href={r.edit} className="button ghost edit">Edit</Link>
                     <button className="button ghost danger">Delete</button>
                   </form>
                 </td>
