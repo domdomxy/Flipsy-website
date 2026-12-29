@@ -1,18 +1,43 @@
-import { cookies } from 'next/headers';
+import Link from 'next/link';
+import { ChevronRight, Plus } from 'lucide-react';
+import { discord } from '../../lib/discord';
+import { servers } from '../../lib/servers';
 
-async function discord(path, token) {
-  const res = await fetch(`https://discord.com/api${path}`, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
-  return res.ok ? res.json() : null;
+function Cards({ title, list, empty }) {
+  return (
+    <>
+      <h2>{title} <small>{list.length}</small></h2>
+      {list.length === 0 && <p>{empty}</p>}
+      <div className="servers">
+        {list.map((s) => {
+          const src = s.icon && `https://cdn.discordapp.com/icons/${s.id}/${s.icon}.png?size=128`;
+          return (
+            <article key={s.id}>
+              <div className="cover" style={src ? { backgroundImage: `url(${src})` } : undefined} />
+              {src ? <img src={src} alt="" /> : <span className="noicon">{s.name[0]}</span>}
+              <h3>{s.name}</h3>
+              <p>
+                {s.role}
+                {!s.hasBot
+                  ? <a className="outline" href={`https://discord.com/oauth2/authorize?client_id=${process.env.NEXT_PUBLIC_CLIENT_ID}&scope=bot+applications.commands&guild_id=${s.id}`}><Plus size={16} />Add Flipsy</a>
+                  : s.admin
+                    ? <Link href={`/dashboard/${s.id}`}>Open<ChevronRight size={16} /></Link>
+                    : <span>Admins only</span>}
+              </p>
+            </article>
+          );
+        })}
+      </div>
+    </>
+  );
 }
 
 export default async function Dashboard({ searchParams }) {
   const { error } = await searchParams;
-  const token = (await cookies()).get('token')?.value;
-  const [user, guilds] = token
-    ? await Promise.all([discord('/users/@me', token), discord('/users/@me/guilds', token)])
-    : [];
+  const user = await discord('/users/@me');
+  const list = user ? await servers() : null;
 
-  if (!user || !guilds) {
+  if (!list) {
     return (
       <main className="hero">
         <h1>Sign in to continue</h1>
@@ -22,26 +47,17 @@ export default async function Dashboard({ searchParams }) {
     );
   }
 
-  // 0x20 is the Manage Server permission
-  const managed = guilds.filter((g) => g.owner || (BigInt(g.permissions) & 0x20n) !== 0n);
-
   return (
-    <main>
-      <h1>Hi, {user.global_name || user.username}</h1>
-      <p><a href="/api/logout">Sign out</a></p>
-      <div className="servers">
-        {managed.map((g) => (
-          <article key={g.id}>
-            {g.icon
-              ? <img src={`https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=128`} alt="" />
-              : <span className="avatar">{g.name[0]}</span>}
-            <h3>{g.name}</h3>
-            {(g.owner || (BigInt(g.permissions) & 0x8n) !== 0n) && <p><a href={`/dashboard/${g.id}`}>Manage</a></p>}
-            <a href={`https://discord.com/oauth2/authorize?client_id=${process.env.NEXT_PUBLIC_CLIENT_ID}&scope=bot+applications.commands&guild_id=${g.id}`}>Add Flipsy</a>
-          </article>
-        ))}
-      </div>
-      {managed.length === 0 && <p>You have no server with the Manage Server permission.</p>}
-    </main>
+    <>
+      <section className="banner welcome">
+        <div>
+          <h1>Hi, {user.global_name || user.username}</h1>
+          <p>Open a server Flipsy is in, or add Flipsy to a new one.</p>
+        </div>
+        <img src="/logo.png" alt="" />
+      </section>
+      <Cards title="Servers with Flipsy" list={list.filter((s) => s.hasBot)} empty="Flipsy isn’t in any of your servers yet. Add it below." />
+      <Cards title="Add Flipsy to another server" list={list.filter((s) => !s.hasBot)} empty="Flipsy is already in every server you manage." />
+    </>
   );
 }

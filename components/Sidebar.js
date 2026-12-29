@@ -1,0 +1,57 @@
+'use client';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { LayoutGrid, SquareSlash, Terminal, Server, ChevronsUpDown, House, LogOut } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
+
+function Icon({ src, name }) {
+  return src ? <img src={src} alt="" className="pic" /> : <span className="pic">{name[0]}</span>;
+}
+const guildIcon = (g) => g.icon && `https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=64`;
+
+export default function Sidebar({ user, servers }) {
+  const path = usePathname();
+  const id = path.split('/')[2];
+  const current = servers.find((s) => s.id === id);
+  const name = user.global_name || user.username;
+  const avatar = user.avatar && `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`;
+  const links = current
+    ? [[`/dashboard/${id}`, 'Overview', LayoutGrid], [`/dashboard/${id}/prefix`, 'Prefix', SquareSlash]]
+    : [['/dashboard', 'Servers', Server]];
+
+  return (
+    <aside>
+      <Link href="/" className="brand"><img src="/logo.png" alt="" className="avatar" />Flipsy</Link>
+
+      {/* key closes the menu after navigating */}
+      <details className="menu" key={`s${path}`}>
+        <summary>
+          {current ? <Icon src={guildIcon(current)} name={current.name} /> : <span className="pic"><Server size={18} /></span>}
+          <span><b>{current?.name ?? 'Select a server'}</b><small>{current ? current.role : `${servers.length} available`}</small></span>
+          <ChevronsUpDown size={16} />
+        </summary>
+        <div>
+          {servers.map((s) => <Link key={s.id} href={`/dashboard/${s.id}`}><Icon src={guildIcon(s)} name={s.name} />{s.name}</Link>)}
+          <Link href="/dashboard"><Server size={18} />All servers</Link>
+        </div>
+      </details>
+
+      <nav className="sidenav">
+        {links.map(([href, label, I]) => (
+          <Link key={href} href={href} aria-current={path === href ? 'page' : undefined}><I size={20} />{label}</Link>
+        ))}
+      </nav>
+
+      <details className="menu up" key={`u${path}`}>
+        <summary><Icon src={avatar} name={name} /><span><b>{name}</b></span><ChevronsUpDown size={16} /></summary>
+        <div>
+          <Link href="/"><House size={18} />Home page</Link>
+          <Link href="/commands"><Terminal size={18} />Commands</Link>
+          <p className="row">Theme <ThemeToggle /></p>
+          <hr />
+          <a href="/api/logout"><LogOut size={18} />Sign out</a>
+        </div>
+      </details>
+    </aside>
+  );
+}
