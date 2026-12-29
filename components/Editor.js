@@ -1,5 +1,5 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { send } from '../lib/actions';
 
@@ -11,8 +11,18 @@ export function Waiting({ sent, notice }) {
     const timers = [4000, 8000, 13000, 20000].map((ms) => setTimeout(() => router.refresh(), ms));
     return () => timers.forEach(clearTimeout);
   }, [sent, router]);
-  const text = notice ?? (sent && 'Sent. Waiting for Flipsy…');
-  return text ? <p role="status" className="card">{text}</p> : null;
+  const [message, setMessage] = useState('');
+
+  useEffect(() => {
+    if (!sent) return;
+    setMessage(notice ?? 'Saving…');
+    // success flashes for 2s; refusals stay longer so they can be read
+    const ms = !notice ? 20000 : notice === 'Done.' ? 2000 : 6000;
+    const timer = setTimeout(() => setMessage(''), ms);
+    return () => clearTimeout(timer);
+  }, [sent, notice]);
+
+  return <div role="status">{message && <p className="flash">{message}</p>}</div>;
 }
 
 export function Form({ guild, type, label, remove, children }) {
