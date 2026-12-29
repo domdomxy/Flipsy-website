@@ -2,6 +2,8 @@ import Link from 'next/link';
 import TagEditor from '../../../../../components/TagEditor';
 import { load } from '../../../../../lib/state';
 
+export const metadata = { title: 'Edit tag' };
+
 export default async function Page({ params, searchParams }) {
   const { guildId: g } = await params;
   const { name } = await searchParams;

@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { PanelEditor } from '../../../../../../components/TicketEditors';
 import { load } from '../../../../../../lib/state';
 
+export const metadata = { title: 'Edit panel' };
+
 export default async function Page({ params, searchParams }) {
   const { guildId: g } = await params;
   const { slot } = await searchParams;

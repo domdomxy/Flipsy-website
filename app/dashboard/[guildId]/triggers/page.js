@@ -3,6 +3,8 @@ import DataTable from '../../../../components/DataTable';
 import { lastEdit } from '../../../../lib/history';
 import { load } from '../../../../lib/state';
 
+export const metadata = { title: 'Triggers' };
+
 export default async function Page({ params, searchParams }) {
   const { guildId: g } = await params;
   const { sent } = await searchParams;

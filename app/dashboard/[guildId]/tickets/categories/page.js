@@ -2,6 +2,8 @@ import { Waiting } from '../../../../../components/Editor';
 import DataTable from '../../../../../components/DataTable';
 import { load } from '../../../../../lib/state';
 
+export const metadata = { title: 'Categories' };
+
 export default async function Page({ params, searchParams }) {
   const { guildId: g } = await params;
   const { sent } = await searchParams;

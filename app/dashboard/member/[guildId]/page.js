@@ -10,6 +10,8 @@ const wait = (ready) => {
   return minutes <= 0 ? 'Ready now.' : `Ready in ${Math.floor(minutes / 60)}h ${minutes % 60}m.`;
 };
 
+export const metadata = { title: 'My profile' };
+
 export default async function Page({ params }) {
   const { guildId } = await params;
   const user = await discord('/users/@me');

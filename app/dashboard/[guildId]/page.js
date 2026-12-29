@@ -18,6 +18,8 @@ async function save(formData) {
 
 const MESSAGES = { saved: 'Saved. Flipsy picks it up within 30 seconds.', invalid: 'Use 1 to 5 characters, no spaces or backticks, not starting with / or <.' };
 
+export const metadata = { title: 'Overview' };
+
 export default async function Overview({ params, searchParams }) {
   const { guildId } = await params;
   const { status } = await searchParams;

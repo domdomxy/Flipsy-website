@@ -1,5 +1,7 @@
 import Looks from '../../../../../../components/Looks';
 
+export const metadata = { title: 'Leaderboard backgrounds' };
+
 export default async function Page({ params, searchParams }) {
   const { guildId } = await params;
   const { sent } = await searchParams;

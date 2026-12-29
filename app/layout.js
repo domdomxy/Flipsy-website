@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 import './globals.css';
 import ThemeToggle from '../components/ThemeToggle';
 
-export const metadata = { title: 'Flipsy', description: 'One Discord bot for moderation, levels, music, games and tickets.' };
+export const metadata = { title: { default: 'Flipsy', template: '%s · Flipsy' }, description: 'One Discord bot for moderation, levels, music, games and tickets.' };
 
 const initTheme = `try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}`;
 

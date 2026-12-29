@@ -46,6 +46,8 @@ function Section({ title, groups, empty }) {
   );
 }
 
+export const metadata = { title: 'Servers' };
+
 export default async function Dashboard({ searchParams }) {
   const { error } = await searchParams;
   const user = await discord('/users/@me');

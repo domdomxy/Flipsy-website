@@ -2,6 +2,8 @@ import Link from 'next/link';
 import TriggerEditor from '../../../../../components/TriggerEditor';
 import { load } from '../../../../../lib/state';
 
+export const metadata = { title: 'Edit trigger' };
+
 export default async function Page({ params, searchParams }) {
   const { guildId: g } = await params;
   const { phrase, action } = await searchParams;
