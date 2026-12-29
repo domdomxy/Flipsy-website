@@ -15,11 +15,12 @@ export default async function Looks({ guildId, sent, title, kinds }) {
 
   return (
     <>
-      <h1>{title}</h1>
-      <p>Your balance is {coins(mine.balance)}</p>
+      <div className="lookhead">
+        <h1>{title}</h1>
+        <p className="balance">Your balance {coins(mine.balance)}</p>
+      </div>
       <Waiting sent={sent} notice={notice} />
-      <Fitting guildId={guildId} items={items} mine={mine} kinds={kinds} name={user.global_name || user.username}
-        avatar={user.avatar ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128` : '/logo.png'} />
+      <Fitting guildId={guildId} items={items} mine={mine} kinds={kinds} />
     </>
   );
 }

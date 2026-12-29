@@ -1,6 +1,6 @@
 'use client';
-import { useRef, useState } from 'react';
-import { choose } from '../lib/actions';
+import { useEffect, useRef, useState } from 'react';
+import { askPreview, choose, getPreview } from '../lib/actions';
 import { coins } from './Coins';
 
 const paint = (item) => {
@@ -10,36 +10,61 @@ const paint = (item) => {
   return { background: item.image ? `linear-gradient(#0006,#0006), url("${item.image}") center/cover, ${gradient || '#222327'}` : gradient || '#222327' };
 };
 
-export default function Fitting({ guildId, items, mine, kinds, name, avatar }) {
+export default function Fitting({ guildId, items, mine, kinds }) {
   const [tried, setTried] = useState({});
   const [buying, setBuying] = useState(null);
   const dialog = useRef(null);
+  const mock = useRef(null);
+  const cache = useRef({});
+  const [image, setImage] = useState('');
+  const [status, setStatus] = useState('');
+  const [away, setAway] = useState(false);
+  const [closed, setClosed] = useState(false);
   const find = (kind, key) => items[kind].find((i) => i.key === key);
-  const shown = (kind) => find(kind, tried[kind] ?? mine[kind].active);
-  const frame = shown('frames');
   const board = kinds.some(([kind]) => kind === 'boards');
+  const key = (kind) => tried[kind] ?? mine[kind].active;
+  const look = JSON.stringify(board ? { view: 'boards', board: key('boards') } : { view: 'rank', background: key('backgrounds'), frame: key('frames') });
 
-  const face = (
-    <span className="face">
-      <img src={avatar} alt="" />
-      {frame?.image && <img className="ring" src={frame.image} alt="" style={{ width: `${(frame.span ?? 1.5) * 100}%` }} />}
-    </span>
-  );
-  const bar = <span className="meter"><i /></span>;
+  useEffect(() => {
+    let stale = false;
+    const saved = cache.current[look];
+    if (saved) { setImage(saved); setStatus(''); return; }
+    setStatus('Drawing your preview…');
+    (async () => {
+      const id = await askPreview(guildId, JSON.parse(look));
+      for (let i = 0; id && i < 25 && !stale; i++) {
+        await new Promise((r) => setTimeout(r, 1000));
+        const png = await getPreview(id);
+        if (png && !stale) { cache.current[look] = png; setImage(png); setStatus(''); return; }
+      }
+      if (!stale) setStatus('No preview yet. Make sure Flipsy is running, then try again.');
+    })().catch(() => !stale && setStatus('The preview couldn’t load.'));
+    return () => { stale = true; };
+  }, [guildId, look]);
+
+  // show the small copy only while the big one is scrolled out of sight
+  useEffect(() => {
+    const watch = new IntersectionObserver(([entry]) => setAway(!entry.isIntersecting));
+    watch.observe(mock.current);
+    return () => watch.disconnect();
+  }, []);
+  const tryOn = (kind, item) => { setClosed(false); setTried({ ...tried, [kind]: item }); };
   const hidden = (kind, key) => [['guild', guildId], ['kind', kind], ['key', key]].map(([n, v]) => <input key={n} type="hidden" name={n} value={v} />);
   const ask = (kind, item) => { setBuying({ kind, item }); dialog.current.showModal(); };
 
   return (
     <>
-      <div className="mock" style={board ? paint(shown('boards')) : undefined}>
-        <div className="mockcard" style={paint(shown('backgrounds'))}>
-          {board && <b>#1</b>}
-          {face}
-          <div><b>{name}</b><small>Level 12 · 640 / 1,000 XP</small>{bar}</div>
-        </div>
-        {board && [2, 3].map((n) => <div key={n} className="mockcard other"><b>#{n}</b><span className="face" /><div><b>Member {n}</b>{bar}</div></div>)}
+      <div className="mock" ref={mock}>
+        {image && <img src={image} alt="Preview of your card" style={{ opacity: status ? 0.5 : 1 }} />}
+        {status && <p role="status">{status}</p>}
       </div>
-      <p className="note">Preview only, with sample level and XP. The card in Discord differs slightly.
+      {away && !closed && image && (
+        <div className="floating">
+          <img src={image} alt="Preview of your card" />
+          <button type="button" aria-label="Close preview" onClick={() => setClosed(true)}>×</button>
+        </div>
+      )}
+      <p className="note">{board ? 'The first page of this server’s leaderboard, drawn by Flipsy.' : 'Your card, drawn by Flipsy.'}
         {Object.keys(tried).length > 0 && <button type="button" className="button ghost" onClick={() => setTried({})}>Back to equipped</button>}</p>
 
       {kinds.map(([kind, heading]) => (
@@ -52,12 +77,12 @@ export default function Fitting({ guildId, items, mine, kinds, name, avatar }) {
               return (
                 <form key={item.key} action={choose} className="card look" data-tried={tried[kind] === item.key}>
                   {hidden(kind, item.key)}
-                  <button type="button" className={`swatch ${kind}`} style={kind === 'frames' ? undefined : paint(item)} aria-label={`Try ${item.name}`} onClick={() => setTried({ ...tried, [kind]: item.key })}>
+                  <button type="button" className={`swatch ${kind}`} style={kind === 'frames' ? undefined : paint(item)} aria-label={`Try ${item.name}`} onClick={() => tryOn(kind, item.key)}>
                     {kind === 'frames' && item.image && <img src={item.image} alt="" />}
                   </button>
                   <b>{item.name}</b>
                   <small>{item.about}</small>
-                  <button type="button" className="button ghost" onClick={() => setTried({ ...tried, [kind]: item.key })}>Try it</button>
+                  <button type="button" className="button ghost" onClick={() => tryOn(kind, item.key)}>Try it</button>
                   {owned ? <button className="button ghost" disabled={active}>{active ? 'Equipped' : 'Equip'}</button>
                     : <button type="button" className="button" disabled={mine.balance < item.price} onClick={() => ask(kind, item)}>Buy for {coins(item.price)}</button>}
                 </form>
