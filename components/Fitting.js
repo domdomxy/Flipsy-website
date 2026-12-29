@@ -21,6 +21,7 @@ export default function Fitting({ guildId, items, mine, kinds }) {
   const [status, setStatus] = useState('');
   const [away, setAway] = useState(false);
   const [closed, setClosed] = useState(false);
+  const [show, setShow] = useState('all');
   const find = (kind, key) => items[kind].find((i) => i.key === key);
   const board = kinds.some(([kind]) => kind === 'boards');
   const key = (kind) => tried[kind] ?? mine[kind].active;
@@ -68,15 +69,20 @@ export default function Fitting({ guildId, items, mine, kinds }) {
       <p className="note">{board ? 'The first page of this server’s leaderboard, drawn by Flipsy.' : 'Your card, drawn by Flipsy.'}
         {Object.keys(tried).length > 0 && <button type="button" className="button ghost" onClick={() => setTried({})}>Back to equipped</button>}</p>
 
+      <div className="shopfilter" role="group" aria-label="Show items">
+        {[['all', 'All'], ['owned', 'Owned'], ['shop', 'Not owned']].map(([value, label]) => (
+          <button key={value} type="button" aria-pressed={show === value} onClick={() => setShow(value)}>{label}</button>
+        ))}
+      </div>
       {kinds.map(([kind, heading]) => (
         <section key={kind}>
           <h2>{heading}</h2>
           <div className="looks">
-            {items[kind].map((item) => {
+            {items[kind].filter((item) => show === 'all' || mine[kind].owned.includes(item.key) === (show === 'owned')).map((item) => {
               const owned = mine[kind].owned.includes(item.key);
               const active = mine[kind].active === item.key;
               return (
-                <form key={item.key} action={choose} className="card look" data-tried={tried[kind] === item.key}>
+                <form key={item.key} action={choose} className="card look" data-tried={tried[kind] === item.key} data-active={active}>
                   {hidden(kind, item.key)}
                   <button type="button" className={`swatch ${kind}`} style={kind === 'frames' ? undefined : paint(item)} aria-label={`Try ${item.name}`} onClick={() => tryOn(kind, item.key)}>
                     {kind === 'frames' && item.image && <img src={item.image} alt="" />}

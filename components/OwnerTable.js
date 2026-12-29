@@ -44,7 +44,12 @@ export default function OwnerTable({ noun, columns, rows, filters = [], newHref,
                 {r.cells.map((c, i) => (
                   <td key={i} data-label={columns[i]}>
                     {c.tone ? <span className={`badge ${c.tone}`}>{c.text}</span>
-                      : <><span className="primary">{c.text}</span>{c.sub && <span className="secondary">{c.sub}</span>}</>}
+                      : c.avatar !== undefined ? (
+                        <div className="who">
+                          {c.avatar ? <img src={c.avatar} alt="" /> : <i aria-hidden="true">{c.text[0].toUpperCase()}</i>}
+                          <div><span className="primary">{c.text}</span><span className="secondary">{c.sub}</span></div>
+                        </div>
+                      ) : <><span className="primary">{c.text}</span>{c.sub && <span className="secondary">{c.sub}</span>}</>}
                   </td>
                 ))}
                 <td>

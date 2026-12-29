@@ -14,9 +14,14 @@ export async function generateMetadata({ params }) {
   return { title: PAGES[(await params).section]?.[0] };
 }
 
-const field = (name, label, value, min, max) => (
-  <label>{label}<input type="number" name={name} defaultValue={value} min={min} max={max} required /></label>
+// one setting per row: what it does on the left, the control on the right
+const Row = ({ title, help, children }) => (
+  <label className="setting"><span><b>{title}</b><small>{help}</small></span>{children}</label>
 );
+const number = (name, value, min, max, unit) => (
+  <span className="amount"><input type="number" name={name} defaultValue={value} min={min} max={max} required />{unit}</span>
+);
+const PUNISH = ['warn', 'ban', 'softban', 'unban', 'kick', 'timeout', 'untimeout', 'mute', 'unmute', 'blacklist', 'unblacklist'];
 
 export default async function Page({ params, searchParams }) {
   const { guildId, section } = await params;
@@ -33,39 +38,50 @@ export default async function Page({ params, searchParams }) {
       <p>{about}</p>
       <Waiting sent={sent} notice={notice} />
       {!saved ? <p>Waiting for Flipsy. Make sure the bot is running, then refresh.</p> : (
-        <form action={send} className="card editor" key={JSON.stringify(saved)}>
+        <form action={send} className="settings" key={JSON.stringify(saved)}>
           <input type="hidden" name="guild" value={guildId} />
           <input type="hidden" name="type" value={type} />
           {section === 'logs' && (
             <>
-              <p>Public channels get punishments without staff names. Private channels get everything else.</p>
-              {[0, 1, 2, 3, 4].map((i) => (
-                <div key={i} className="logrow">
-                  <select name={`channel${i}`} aria-label={`Log channel ${i + 1}`} defaultValue={saved.targets[i]?.channel ?? ''}>
-                    <option value="">No channel</option>
-                    {state.channels.map((c) => <option key={c.id} value={c.id}>#{c.name}</option>)}
-                  </select>
-                  <select name={`shows${i}`} aria-label={`What channel ${i + 1} shows`} defaultValue={saved.targets[i]?.shows ?? 'all'}>
-                    <option value="all">All</option><option value="public">Public</option><option value="private">Private</option>
-                  </select>
-                </div>
+              <section>
+                <h2>Channels</h2>
+                <p>Public channels get punishments without staff names. Private channels get everything else.</p>
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <div key={i} className="logrow">
+                    <select name={`channel${i}`} aria-label={`Log channel ${i + 1}`} defaultValue={saved.targets[i]?.channel ?? ''}>
+                      <option value="">Not used</option>
+                      {state.channels.map((c) => <option key={c.id} value={c.id}>#{c.name}</option>)}
+                    </select>
+                    <select name={`shows${i}`} aria-label={`What channel ${i + 1} shows`} defaultValue={saved.targets[i]?.shows ?? 'all'}>
+                      <option value="all">Everything</option><option value="public">Public only</option><option value="private">Private only</option>
+                    </select>
+                  </div>
+                ))}
+              </section>
+              {[['Punishments', saved.kinds.filter((k) => PUNISH.includes(k))], ['Server actions', saved.kinds.filter((k) => !PUNISH.includes(k))]].map(([heading, kinds]) => (
+                <fieldset key={heading}>
+                  <legend>{heading} to record</legend>
+                  <div className="chips">
+                    {kinds.map((k) => <label key={k}><input type="checkbox" name={`kind_${k}`} defaultChecked={!saved.off.includes(k)} />{k}</label>)}
+                  </div>
+                </fieldset>
               ))}
-              <fieldset className="kinds">
-                <legend>Actions to record</legend>
-                {saved.kinds.map((k) => <label key={k}><input type="checkbox" name={`kind_${k}`} defaultChecked={!saved.off.includes(k)} /> {k}</label>)}
-              </fieldset>
             </>
           )}
           {section === 'antispam' && (
-            <>
-              <label className="check"><input type="checkbox" name="enabled" defaultChecked={saved.enabled} /> Anti-spam on</label>
-              {field('messages', 'Messages that count as flooding', saved.messages, 3, 20)}
-              {field('seconds', 'Within this many seconds', saved.seconds, 2, 60)}
-              {field('minutes', 'Timeout in minutes', Math.max(1, Math.round(saved.timeout / 60)), 1, 40320)}
-            </>
+            <section>
+              <Row title="Anti-spam" help="Time out members automatically."><input type="checkbox" role="switch" className="onoff" name="enabled" defaultChecked={saved.enabled} /></Row>
+              <Row title="Message limit" help="This many messages counts as flooding (3 to 20).">{number('messages', saved.messages, 3, 20, 'messages')}</Row>
+              <Row title="Time window" help="Counted within this long (2 to 60).">{number('seconds', saved.seconds, 2, 60, 'seconds')}</Row>
+              <Row title="Timeout length" help="How long the member is muted.">{number('minutes', Math.max(1, Math.round(saved.timeout / 60)), 1, 40320, 'minutes')}</Row>
+            </section>
           )}
-          {section === 'antiraid' && field('days', 'Minimum account age in days (0 turns it off)', saved.days, 0, 365)}
-          <p className="actions"><Submit className="button">Save</Submit></p>
+          {section === 'antiraid' && (
+            <section>
+              <Row title="Minimum account age" help="Younger accounts are kicked on joining. 0 turns this off.">{number('days', saved.days, 0, 365, 'days')}</Row>
+            </section>
+          )}
+          <div className="savebar"><button className="button">Save changes</button></div>
         </form>
       )}
     </>

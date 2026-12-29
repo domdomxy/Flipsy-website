@@ -21,7 +21,7 @@ export default async function Page({ params, searchParams }) {
     return {
       key: e.id,
       find: `${e.name} ${e.id} ${e.reason}`,
-      cells: [{ text: e.name || `Unknown ${kind}`, sub: e.id }, { text: e.reason || 'No reason given' }, { text: String(count) }],
+      cells: [{ text: e.name || `Unknown ${kind}`, sub: e.id, avatar: '' }, { text: e.reason || 'No reason given' }, { text: String(count) }],
       actions: [{ run: 'blacklist', label: 'Remove', fields: { kind, do: 'remove', target: e.id }, confirm: `Remove ${e.name || e.id} from the blacklist?` }],
     };
   });
@@ -32,12 +32,12 @@ export default async function Page({ params, searchParams }) {
       <p>{about}</p>
       <Waiting sent={sent} notice={notice} />
       {notice && <p className="card ownernote" role="status">{notice}</p>}
-      <form action={blacklistDo} className="card addbar">
+      <form action={blacklistDo} className="addbar">
         <input type="hidden" name="kind" value={kind} />
         <input type="hidden" name="do" value="add" />
-        <input name="target" placeholder={`${kind === 'user' ? 'User' : 'Server'} ID`} aria-label="ID" pattern="[0-9]{15,20}" required />
-        <input name="reason" placeholder="Reason (optional)" aria-label="Reason" maxLength={100} />
-        <button className="button">Blacklist</button>
+        <label>{kind === 'user' ? 'User' : 'Server'} ID<input name="target" inputMode="numeric" pattern="[0-9]{15,20}" required /></label>
+        <label className="grow">Reason (optional)<input name="reason" maxLength={100} /></label>
+        <button className="button">Add to blacklist</button>
       </form>
       <OwnerTable noun={kind} columns={[kind === 'user' ? 'User' : 'Server', 'Reason', 'Reports']} rows={rows} />
     </>
