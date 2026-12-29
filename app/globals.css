@@ -430,3 +430,10 @@ button.swatch { display:block; width:100%; padding:0; border:0; cursor:pointer; 
 .logrow { display:grid; grid-template-columns:2fr 1fr; gap:var(--s2); margin-bottom:var(--s2); }
 .kinds { display:grid; grid-template-columns:repeat(auto-fill,minmax(9rem,1fr)); gap:var(--s2); border:0; padding:0; margin:var(--s3) 0; }
 .shell .editor .kinds label, .shell .editor label.check { display:flex; align-items:center; gap:var(--s2); }
+
+/* permanent 90% scale; viewport heights are divided by it so full-height areas still fill the screen */
+html { zoom:.9; }
+body, .shell { min-height:calc(100vh / .9); }
+.shell > aside { height:calc(100vh / .9); }
+.floating img { max-height:calc(60vh / .9); }
+@media (max-width:45rem) { html { zoom:1; } body, .shell { min-height:100vh; } .shell > aside { height:auto; } }
