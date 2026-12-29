@@ -1,4 +1,5 @@
 'use client';
+import { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { LayoutGrid, SquareSlash, Terminal, Server, ChevronsUpDown, Tag, Zap, Ticket, LogOut } from 'lucide-react';
@@ -19,6 +20,16 @@ export default function Sidebar({ user, servers }) {
     ? [[`/dashboard/${id}`, 'Overview', LayoutGrid], [`/dashboard/${id}/prefix`, 'Prefix', SquareSlash], [`/dashboard/${id}/tags`, 'Tags', Tag], [`/dashboard/${id}/triggers`, 'Triggers', Zap], [`/dashboard/${id}/tickets`, 'Tickets', Ticket]]
     : [['/dashboard', 'Servers', Server]];
 
+  // close open menus on an outside click, a link click or Escape
+  useEffect(() => {
+    const close = (keep) => document.querySelectorAll('details.menu[open]').forEach((m) => { if (m !== keep) m.open = false; });
+    const onClick = (e) => close(e.target.closest('a') ? null : e.target.closest('details.menu'));
+    const onKey = (e) => { if (e.key === 'Escape') close(null); };
+    document.addEventListener('click', onClick);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('click', onClick); document.removeEventListener('keydown', onKey); };
+  }, []);
+
   return (
     <aside>
       <Link href="/" className="brand"><img src="/logo.png" alt="" className="avatar" />Flipsy</Link>
@@ -32,6 +43,7 @@ export default function Sidebar({ user, servers }) {
         </summary>
         <div>
           {servers.map((s) => <Link key={s.id} href={`/dashboard/${s.id}`}><Icon src={guildIcon(s)} name={s.name} />{s.name}</Link>)}
+          {servers.length > 0 && <hr />}
           <Link href="/dashboard"><Server size={18} />All servers</Link>
         </div>
       </details>

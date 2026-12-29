@@ -63,11 +63,8 @@ input[role="switch"]:checked::after { left:1.5rem; }
 .chat { padding:var(--s4); min-height:15rem; }
 details:not(.menu):not(.card) { padding:var(--s3) 0; border-bottom:1px solid var(--line); }
 summary { cursor:pointer; font-weight:600; }
-.cta { margin-top:var(--s7); padding:var(--s6) var(--s4); text-align:center; border-radius:var(--r-card); background:#134e5a; color:#f4fafa; }
+.cta { margin-top:var(--s7); padding:var(--s6) var(--s4); text-align:center; border-radius:var(--r-card); background:color-mix(in srgb,var(--accent) 12%,var(--panel)); border:1px solid color-mix(in srgb,var(--accent) 28%,transparent); color:var(--ink); }
 .cta h2 { margin-top:0; } .cta p { margin-inline:auto; }
-.cta .button { background:#f4fafa; color:#134e5a; }
-.cta .button:hover { background:#d5eef0; }
-.cta :focus-visible { outline-color:#f4fafa; }
 footer { display:flex; flex-wrap:wrap; gap:var(--s4); padding-block:var(--s6); margin-top:var(--s6); border-top:1px solid var(--line); }
 footer strong { margin-right:auto; }
 .command { padding:var(--s3) 0; margin:0; border-bottom:1px solid var(--line); }
@@ -165,3 +162,17 @@ h2 { letter-spacing:-.01em; }
 .menu .theme { width:1.75rem; height:1.75rem; }
 .menu .theme svg { width:1rem; height:1rem; }
 .menu hr { margin:var(--s1) 0; }
+
+/* roomier dropdown menus */
+.menu > div { padding:.375rem; }
+.menu > div a { gap:.625rem; padding:.5rem .625rem; }
+.menu > div .pic { width:1.5rem; height:1.5rem; }
+.menu .row { padding:.25rem .625rem; }
+.menu .theme { width:2rem; height:2rem; }
+.menu hr { margin:.375rem .625rem; }
+
+/* demo mockup: readable text, theme-coloured active tab */
+.screen p { margin:0 0 var(--s3); font-size:1rem; color:#dcdeee; }
+.screen strong { color:#fff; }
+.screen em { color:#fff; }
+.tabs button[aria-pressed="true"] { background:var(--accent); color:var(--on); }
