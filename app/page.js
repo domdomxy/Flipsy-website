@@ -1,5 +1,6 @@
 import Demo from '../components/Demo';
 import LiveStats from '../components/LiveStats';
+import NoodleLinks from '../components/NoodleLinks';
 import { invite } from '../lib/invite';
 import commands from '../data/commands.json';
 import './home.css';
@@ -12,15 +13,6 @@ const DASHBOARD = [
   ['Profiles and backgrounds', 'Members see their level and rank, and pick how their cards look.'],
 ];
 
-
-const SHOW = [
-  ['Website', 'https://noodlecore.net/'],
-  ['YouTube', 'https://www.youtube.com/@NoodleCoreTV'],
-  ['Instagram', 'https://www.instagram.com/noodlecorelol/'],
-  ['TikTok', 'https://www.tiktok.com/@noodlecorelol'],
-  ['Facebook', 'https://www.facebook.com/noodlecoretv'],
-  ['Patreon', 'https://www.patreon.com/cw/NoodleCore'],
-];
 
 const CARDS = [
   ['Moderation that keeps records', 'Warnings, timeouts, bans, channel locks and a mod log.', '!warn @sam Spamming', 'wide'],
@@ -66,9 +58,7 @@ export default function Home() {
           <h2 id="show">Flipsy comes from NoodleCore</h2>
           <p>NoodleCore is an animated series about Jade, Illie and Flipsy, a green lovebird with a dry sense of humour. This bot is inspired by him. Watch the original and support its creators.</p>
         </div>
-        <ul>
-          {SHOW.map(([name, url]) => <li key={name}><a href={url} target="_blank" rel="noreferrer"><b>{name}</b><small>{new URL(url).hostname.replace('www.', '')}</small></a></li>)}
-        </ul>
+        <NoodleLinks />
       </section>
       <section className="faq">
       <h2>Questions</h2>

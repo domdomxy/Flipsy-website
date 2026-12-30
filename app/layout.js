@@ -22,6 +22,8 @@ export default async function RootLayout({ children }) {
             <div className="links">
               <a href="/#features">Features</a>
               <a href="/commands">Commands</a>
+              <a href="/about">About</a>
+              <a href="/status">Status</a>
             </div>
             <ThemeToggle />
             {signedIn
@@ -35,7 +37,9 @@ export default async function RootLayout({ children }) {
         {children}
         <footer>
           <strong>Flipsy</strong>
+          <a href="/about">About</a>
           <a href="/commands">Commands</a>
+          <a href="/status">Status</a>
           <a href="/dashboard">Dashboard</a>
           <a href="https://github.com/domdomxy/Flipsy">GitHub</a>
           <a href="/report-issue">Report a website problem</a>

@@ -46,6 +46,19 @@ main.home h2 { font-size:clamp(1.75rem,2.6vw,2.5rem); margin-top:5rem; }
 .live dt { color:var(--muted); }
 
 .faq { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:0 3rem; }
+.faq h2 { margin-block:0 1rem; }
+.faq { margin-top:5rem; align-items:start; }
+.faq > div { display:grid; gap:.75rem; }
+main.home .faq details:not(.menu) { padding:0; border:1px solid var(--line); border-radius:var(--r-card); background:var(--panel); overflow:hidden; }
+main.home .faq details[open] { border-color:color-mix(in srgb,var(--accent) 45%,transparent); }
+.faq summary { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.25rem 1.5rem; font-size:1.125rem; list-style:none; }
+.faq summary::-webkit-details-marker { display:none; }
+.faq summary::after { content:''; flex:none; width:.5rem; height:.5rem; border-right:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(45deg); transition:transform .2s; }
+.faq details[open] summary::after { transform:rotate(225deg); }
+.faq summary:hover { background:color-mix(in srgb,var(--accent) 7%,transparent); }
+.faq summary:focus-visible { outline-offset:-2px; }
+.faq details p { margin:0; padding:0 1.5rem 1.25rem; color:var(--muted); }
+@media (prefers-reduced-motion:reduce) { .faq summary::after { transition:none; } }
 .home .cta { margin-top:5rem; padding-block:5rem; }
 @media (max-width:60rem) { .home .home-hero, .faq { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:40rem) {
