@@ -2,8 +2,8 @@
 import { useState } from 'react';
 import { ImagePlus, X } from 'lucide-react';
 
-const MAX = 3;
-const LIMIT = 250_000; // characters each, so three fit in one form post
+const MAX = 5;
+const LIMIT = 250_000; // characters each, so five fit in one form post (see next.config.mjs)
 
 async function shrink(file) {
   const image = await createImageBitmap(file);
@@ -43,7 +43,7 @@ export default function Screenshots() {
       <label className="dropzone" data-over={over} data-full={full} onDragOver={drag} onDragLeave={drag}
         onDrop={(e) => { drag(e); if (!full) add(e.dataTransfer.files); }}>
         <ImagePlus size={28} aria-hidden="true" />
-        <b>{full ? 'All three added' : over ? 'Drop to add' : 'Drag images here or click to browse'}</b>
+        <b>{full ? 'All five added' : over ? 'Drop to add' : 'Drag images here or click to browse'}</b>
         <small>PNG or JPEG</small>
         <input type="file" accept="image/*" multiple disabled={full} onChange={(e) => { add(e.target.files); e.target.value = ''; }} />
       </label>

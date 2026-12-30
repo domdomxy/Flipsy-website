@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { Waiting } from '../../../../components/Editor';
 import Decide from '../../../../components/Decide';
 import Party from '../../../../components/Party';
+import ShotGallery from '../../../../components/ShotGallery';
 import ReportHistory from '../../../../components/ReportHistory';
 import { discord } from '../../../../lib/discord';
 import { reviewer, visibleTo } from '../../../../lib/owner';
@@ -42,7 +43,7 @@ export default async function Page({ params, searchParams }) {
           <h2>What happened</h2>
           <p className="reason quote">{report.reason}</p>
           <h2>Screenshots</h2>
-          {shots.length ? <div className="shots full">{shots.map((s, i) => <img key={i} src={s} alt={`Screenshot ${i + 1}`} />)}</div> : <p className="quiet">None attached.</p>}
+          {shots.length ? <ShotGallery shots={shots} /> : <p className="quiet">None attached.</p>}
           {report.note && <><h2>Reason for the decision</h2><p className="reason quote owner">{report.note}</p></>}
           {mine && NEXT[report.status] && (
             <div className="next" role="status"><b>What happens next</b><p>{NEXT[report.status]}</p></div>
