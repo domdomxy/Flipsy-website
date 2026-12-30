@@ -1,4 +1,3 @@
-import InfoTip from '../../../../components/InfoTip';
 import Link from 'next/link';
 import Screenshots from '../../../../components/Screenshots';
 import { sendReport } from '../../../../lib/actions';
@@ -15,11 +14,11 @@ export default async function Page({ searchParams }) {
     <div className="reportpage">
       <Link href="/dashboard/report" className="backlink">Back to my reports</Link>
       <h1>New report</h1>
-      <p>The bot owner sees your name and ID. The person you report doesn’t.</p>
+      <p>The bot owner and support moderators see your name and ID. The person you report doesn’t.</p>
       <form action={sendReport} className="reportform">
         <div className="reportfields">
         <fieldset className="segmented">
-          <legend>What are you reporting?<InfoTip text="To copy an ID, turn on Developer Mode in Discord, then right-click and choose Copy ID." /></legend>
+          <legend>What are you reporting?</legend>
           <label><input type="radio" name="kind" value="user" defaultChecked={type !== 'server'} />A user</label>
           <label><input type="radio" name="kind" value="server" defaultChecked={type === 'server'} />A server</label>
         </fieldset>
