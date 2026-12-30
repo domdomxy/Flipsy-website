@@ -22,7 +22,7 @@ export default async function Page({ params, searchParams }) {
       key: e.id,
       find: `${e.name} ${e.id} ${e.reason}`,
       cells: [{ text: e.name || `Unknown ${kind}`, sub: e.id, avatar: '' }, { text: e.reason || 'No reason given' }, { text: String(count) }],
-      actions: [{ run: 'blacklist', label: 'Remove', fields: { kind, do: 'remove', target: e.id }, confirm: `Remove ${e.name || e.id} from the blacklist?` }],
+      actions: [{ run: 'blacklist', label: 'Remove', fields: { kind, do: 'remove', target: e.id }, confirm: `Remove ${e.name || e.id} from the blacklist?`, askFor: 'Reason for removing them', hint: kind === 'user' ? 'They get this in a DM from Flipsy.' : 'Saved in the support server log. Flipsy left this server, so it can’t message it.' }],
     };
   });
 
@@ -36,7 +36,7 @@ export default async function Page({ params, searchParams }) {
         <input type="hidden" name="kind" value={kind} />
         <input type="hidden" name="do" value="add" />
         <label>{kind === 'user' ? 'User' : 'Server'} ID<input name="target" inputMode="numeric" pattern="[0-9]{15,20}" required /></label>
-        <label className="grow">Reason (optional)<input name="reason" maxLength={100} /></label>
+        <label className="grow">Reason they’ll see<input name="reason" required minLength={3} maxLength={300} /></label>
         <button className="button">Add to blacklist</button>
       </form>
       <OwnerTable noun={kind} columns={[kind === 'user' ? 'User' : 'Server', 'Reason', 'Reports']} rows={rows} />

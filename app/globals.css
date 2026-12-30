@@ -713,3 +713,14 @@ details.rowmenu:not(.menu):not(.card) { padding:0; border:0; }
 .viewer div { display:flex; align-items:center; justify-content:center; gap:var(--s3); margin-top:var(--s3); }
 .viewer div button { display:grid; place-items:center; width:2.5rem; height:2.5rem; padding:0; border:1px solid var(--line); border-radius:50%; background:none; color:inherit; cursor:pointer; }
 .viewer div .close { margin-left:var(--s4); }
+
+/* confirmation window */
+.reasonbox { width:min(32rem, calc(100vw - 2rem)); max-height:calc(100dvh - 2rem); padding:var(--s4); border:1px solid var(--line); border-radius:var(--r-card); background:var(--panel); color:var(--ink); }
+.reasonbox::backdrop { background:rgb(0 0 0 / .55); }
+.reasonbox h2 { margin:0 0 var(--s2); font-size:1.25rem; overflow-wrap:anywhere; }
+.reasonbox label { display:grid; gap:var(--s2); font-weight:600; }
+.reasonbox textarea { width:100%; padding:var(--s2) var(--s3); font:inherit; font-weight:400; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:var(--r-button); resize:vertical; }
+.reasonbox small { font-weight:400; color:var(--muted); }
+.reasonbox form > div { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:var(--s2); margin-top:var(--s4); }
+.button.destructive { background:#c62a30; color:#fff; }
+.table td .when { max-width:13rem; white-space:normal; font-variant-numeric:tabular-nums; }

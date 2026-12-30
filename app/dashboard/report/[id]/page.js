@@ -44,7 +44,11 @@ export default async function Page({ params, searchParams }) {
           <p className="reason quote">{report.reason}</p>
           <h2>Screenshots</h2>
           {shots.length ? <ShotGallery shots={shots} /> : <p className="quiet">None attached.</p>}
-          {report.note && <><h2>Reason for the decision</h2><p className="reason quote owner">{report.note}</p></>}
+          {report.note && <><h2>{mod ? 'Reason sent to the reporter' : 'Reason for the decision'}</h2><p className="reason quote owner">{report.note}</p></>}
+          {/* never shown to the reporter */}
+          {mod && (staff.owner || !mine) && report.targetReason && (
+            <><h2>Reason sent to the {report.status === 'blocked' ? 'reporter in the blacklist notice' : `reported ${report.kind}`}</h2><p className="reason quote">{report.targetReason}</p></>
+          )}
           {mine && NEXT[report.status] && (
             <div className="next" role="status"><b>What happens next</b><p>{NEXT[report.status]}</p></div>
           )}

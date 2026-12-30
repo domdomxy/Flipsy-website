@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { day } from '../lib/ownerData';
+import LocalTime from './LocalTime';
 import { LABEL, TONE } from '../lib/reports';
 
 // Every other report about the same user or server, newest first
@@ -18,7 +18,7 @@ export default function ReportHistory({ report, reports }) {
                 <Link href={`/dashboard/report/${r.id}`}>
                   <span className="top"><b>{r.id}</b><span className={`badge ${TONE[r.status]}`}>{LABEL[r.status] ?? r.status}</span></span>
                   <span className="what">{r.note ? `Decision: ${r.note}` : r.reason}</span>
-                  <small>{day(r.created)}, from {r.reporterName || r.reporter}</small>
+                  <small><LocalTime seconds={r.created} />, from {r.reporterName || r.reporter}</small>
                 </Link>
               </li>
             ))}

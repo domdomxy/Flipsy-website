@@ -2,6 +2,8 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import RowMenu from './RowMenu';
+import LocalTime from './LocalTime';
+import ReasonDialog from './ReasonDialog';
 import { Ban, LogOut, UserPlus } from 'lucide-react';
 import { blacklistDo, ownerDo, reportDo } from '../lib/actions';
 
@@ -9,12 +11,14 @@ const RUN = { server: ownerDo, blacklist: blacklistDo, report: reportDo };
 const SIZE = 10;
 const ICONS = { Invite: UserPlus, Leave: LogOut, Blacklist: Ban };
 
-// same look as DataTable. rows: { key, cells, find, actions: [{ run, label, fields, confirm, danger }], href, tags }
+// same look as DataTable. rows: { key, cells, find, actions: [{ run, label, fields, confirm, askFor, hint, danger }], href, tags }
+// a cell can also be { time } for a date, or { text, time } for a date under the text
 // filters: [{ key, label, options: [[value, text]] }] matched against row.tags
 export default function OwnerTable({ noun, columns, rows, filters = [], newHref, newLabel, empty, initial = '' }) {
   const [chosen, setChosen] = useState({});
   const [search, setSearch] = useState(initial);
   const [page, setPage] = useState(0);
+  const [asking, setAsking] = useState(null);
   const q = search.trim().toLowerCase();
   const found = rows.filter((r) => r.find.toLowerCase().includes(q) && filters.every((f) => !chosen[f.key] || r.tags[f.key] === chosen[f.key]));
   const pages = Math.max(1, Math.ceil(found.length / SIZE));
@@ -25,7 +29,7 @@ export default function OwnerTable({ noun, columns, rows, filters = [], newHref,
   const forms = (r) => r.actions.map((a) => {
     const Icon = r.menu && ICONS[a.label];
     return (
-                      <form key={a.label} action={RUN[a.run]} onSubmit={(e) => { if (a.confirm && !window.confirm(a.confirm)) e.preventDefault(); }}>
+                      <form key={a.label} action={RUN[a.run]} onSubmit={(e) => { if (a.confirm) { e.preventDefault(); setAsking(a); } }}>
                         {Object.entries(a.fields).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
                         <button className={a.danger ? 'button ghost danger' : 'button ghost'}>{Icon && <Icon size={16} aria-hidden="true" />}{a.label}</button>
                       </form>
@@ -62,7 +66,8 @@ export default function OwnerTable({ noun, columns, rows, filters = [], newHref,
                           {c.avatar ? <img src={c.avatar} alt="" /> : <i aria-hidden="true">{c.text[0].toUpperCase()}</i>}
                           <div><span className="primary">{c.text}</span><span className="secondary">{c.sub}</span></div>
                         </div>
-                      ) : <><span className="primary">{c.text}</span>{c.sub && <span className="secondary">{c.sub}</span>}</>}
+                      ) : c.time !== undefined && c.text === undefined ? <div className="when">{c.time ? <LocalTime seconds={c.time} /> : 'unknown'}</div>
+                      : <><span className="primary">{c.text}</span>{c.sub && <span className="secondary">{c.sub}</span>}{c.time && <span className="secondary when"><LocalTime seconds={c.time} /></span>}</>}
                   </td>
                 ))}
                 <td>
@@ -82,6 +87,11 @@ export default function OwnerTable({ noun, columns, rows, filters = [], newHref,
         <button type="button" className="button ghost" disabled={current === 0} onClick={() => setPage(current - 1)}>Previous</button>
         <button type="button" className="button ghost" disabled={current >= pages - 1} onClick={() => setPage(current + 1)}>Next</button>
       </div>
+      {asking && (
+        <ReasonDialog title={asking.confirm} confirmLabel={asking.label} danger={asking.danger} action={RUN[asking.run]}
+          fields={asking.fields} askFor={asking.askFor && { name: 'reason', label: asking.askFor }} hint={asking.hint}
+          onClose={() => setAsking(null)} />
+      )}
     </>
   );
 }

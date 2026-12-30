@@ -1,7 +1,7 @@
 import InfoTip from '../../../components/InfoTip';
 import { Waiting } from '../../../components/Editor';
 import OwnerTable from '../../../components/OwnerTable';
-import { day, openReports, ownerData } from '../../../lib/ownerData';
+import { openReports, ownerData } from '../../../lib/ownerData';
 
 export const metadata = { title: 'All servers' };
 
@@ -10,15 +10,15 @@ export default async function Page({ searchParams }) {
   const { notice, data: [servers, reports] } = await ownerData('servers', 'reports');
   const rows = servers.sort((a, b) => b.members - a.members).map((s) => {
     const open = openReports(reports, s.id);
-    const action = (label, act, confirm) => ({ run: 'server', label, fields: { guild: s.id, do: act }, confirm, danger: !!confirm });
+    const action = (label, act, confirm, askFor) => ({ run: 'server', label, fields: { guild: s.id, do: act }, confirm, askFor, danger: !!confirm });
     return {
       key: s.id,
       find: `${s.name} ${s.id} ${s.owner} ${s.ownerId}`,
       tags: { size: s.members < 50 ? 'small' : s.members < 500 ? 'medium' : 'large', reports: open ? 'yes' : 'no' },
       cells: [{ text: s.name, sub: s.id, avatar: s.icon ?? '' }, { text: s.members.toLocaleString('en-US'), sub: `${s.bots} bots` }, { text: s.owner, sub: s.ownerId },
-        { text: day(s.joined) }, { text: open ? `${open} open` : 'None', tone: open ? 'warn' : 'good' }],
+        { time: s.joined }, { text: open ? `${open} open` : 'None', tone: open ? 'warn' : 'good' }],
       menu: [{ href: `/dashboard/owner/reports?q=${s.id}`, label: 'View reports' }],
-      actions: [action('Invite', 'invite'), action('Leave', 'leave', `Leave ${s.name}?`), action('Blacklist', 'blacklist', `Leave ${s.name} and blacklist it?`)],
+      actions: [action('Invite', 'invite'), action('Leave', 'leave', `Leave ${s.name}?`), action('Blacklist', 'blacklist', `Leave ${s.name} and blacklist it?`, 'Reason shown to the server')],
     };
   });
   return (
