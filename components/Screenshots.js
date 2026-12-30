@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { ImagePlus, X } from 'lucide-react';
 
 const MAX = 3;
 const LIMIT = 250_000; // characters each, so three fit in one form post
@@ -19,28 +20,39 @@ async function shrink(file) {
 export default function Screenshots() {
   const [shots, setShots] = useState([]);
   const [error, setError] = useState('');
+  const [over, setOver] = useState(false);
+  const full = shots.length >= MAX;
 
-  async function add(e) {
-    const files = [...e.target.files].slice(0, MAX - shots.length);
-    e.target.value = '';
+  async function add(list) {
+    const files = [...list].filter((f) => f.type.startsWith('image/'));
+    if (!files.length) return setError('Only images can be added. Use a PNG or JPEG.');
     try {
-      const done = await Promise.all(files.map(shrink));
+      const done = await Promise.all(files.slice(0, MAX - shots.length).map(shrink));
       setShots((old) => [...old, ...done].slice(0, MAX));
-      setError('');
+      setError(files.length > MAX - shots.length ? `Only ${MAX} screenshots fit, so the rest were left out.` : '');
     } catch {
       setError('That file couldn’t be read. Use a PNG or JPEG image.');
     }
   }
+  // without preventDefault the browser would open a dropped file and lose the form
+  const drag = (e) => { e.preventDefault(); setOver(e.type === 'dragover' && !full); };
 
   return (
-    <div>
-      <label>Screenshots (up to {MAX}, optional)<input type="file" accept="image/*" multiple onChange={add} disabled={shots.length >= MAX} /></label>
+    <div className="uploader">
+      <span className="uploadtitle">Screenshots <small>{shots.length} of {MAX}, optional</small></span>
+      <label className="dropzone" data-over={over} data-full={full} onDragOver={drag} onDragLeave={drag}
+        onDrop={(e) => { drag(e); if (!full) add(e.dataTransfer.files); }}>
+        <ImagePlus size={28} aria-hidden="true" />
+        <b>{full ? 'All three added' : over ? 'Drop to add' : 'Drag images here or click to browse'}</b>
+        <small>PNG or JPEG</small>
+        <input type="file" accept="image/*" multiple disabled={full} onChange={(e) => { add(e.target.files); e.target.value = ''; }} />
+      </label>
       {error && <p role="alert">{error}</p>}
       <div className="shots">
         {shots.map((s, i) => (
           <figure key={i}>
             <img src={s} alt={`Screenshot ${i + 1}`} />
-            <button type="button" className="button ghost" onClick={() => setShots(shots.filter((_, n) => n !== i))}>Remove</button>
+            <button type="button" aria-label={`Remove screenshot ${i + 1}`} onClick={() => setShots(shots.filter((_, n) => n !== i))}><X size={16} /></button>
             <input type="hidden" name={`shot${i}`} value={s} />
           </figure>
         ))}

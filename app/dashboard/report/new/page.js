@@ -16,6 +16,7 @@ export default async function Page({ searchParams }) {
       <h1>New report</h1>
       <p>The bot owner sees your name and ID. The person you report doesn’t.</p>
       <form action={sendReport} className="reportform">
+        <div className="reportfields">
         <fieldset className="segmented">
           <legend>What are you reporting?</legend>
           <label><input type="radio" name="kind" value="user" defaultChecked={type !== 'server'} />A user</label>
@@ -23,8 +24,11 @@ export default async function Page({ searchParams }) {
         </fieldset>
         <label>Their ID<input name="target" defaultValue={target} inputMode="numeric" pattern="[0-9]{15,20}" required /><small>{HELP}</small></label>
         <label className="whereid">Server ID where it happened (optional)<input name="server" defaultValue={server} inputMode="numeric" pattern="[0-9]{15,20}" /></label>
-        <label>What happened?<textarea name="reason" rows={6} minLength={10} maxLength={1000} required /><small>Say what they did and when. 10 to 1,000 characters.</small></label>
+        </div>
+        <div className="reportfields">
+        <label>What happened?<textarea name="reason" rows={8} minLength={10} maxLength={1000} required /><small>Say what they did and when. 10 to 1,000 characters.</small></label>
         <Screenshots />
+        </div>
         <div className="formend"><button className="button">Send report</button><Link href="/dashboard/report" className="button ghost">Cancel</Link></div>
       </form>
     </div>

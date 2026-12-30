@@ -16,6 +16,7 @@ export default async function Page({ searchParams }) {
       tags: { size: s.members < 50 ? 'small' : s.members < 500 ? 'medium' : 'large', reports: open ? 'yes' : 'no' },
       cells: [{ text: s.name, sub: s.id, avatar: s.icon ?? '' }, { text: s.members.toLocaleString('en-US'), sub: `${s.bots} bots` }, { text: s.owner, sub: s.ownerId },
         { text: day(s.joined) }, { text: open ? `${open} open` : 'None', tone: open ? 'warn' : 'good' }],
+      menu: [{ href: `/dashboard/owner/reports?q=${s.id}`, label: 'View reports' }],
       actions: [action('Invite', 'invite'), action('Leave', 'leave', `Leave ${s.name}?`), action('Blacklist', 'blacklist', `Leave ${s.name} and blacklist it?`)],
     };
   });

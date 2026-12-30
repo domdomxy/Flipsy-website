@@ -40,16 +40,11 @@ export default async function Page({ params, searchParams }) {
           <p className="reason">{report.reason}</p>
           <h2>Screenshots</h2>
           {shots.length ? <div className="shots full">{shots.map((s, i) => <img key={i} src={s} alt={`Screenshot ${i + 1}`} />)}</div> : <p className="quiet">None attached.</p>}
+          {report.note && <><h2>Reason from the bot owner</h2><p className="reason">{report.note}</p></>}
+          {owner && report.status === 'open' && <Decide id={id} kind={report.kind} />}
         </article>
         <aside>
           <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-          {owner && report.status === 'open' && (
-            <div className="decide">
-              <Decide id={id} value="blacklist" label={`Blacklist ${report.kind}`} style="" confirm={`Blacklist this ${report.kind}?`} />
-              <Decide id={id} value="dismiss" label="Dismiss report" style="ghost" />
-              <Decide id={id} value="reporter" label="Block reporter" style="ghost danger" confirm="Blacklist the reporter and dismiss this report?" />
-            </div>
-          )}
         </aside>
       </div>
     </>

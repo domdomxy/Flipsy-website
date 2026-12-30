@@ -54,7 +54,7 @@ export default function Sidebar({ user, servers, owner }) {
         <button type="button" aria-label={mini ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!mini} onClick={() => collapse(!mini)}>{mini ? '›' : '‹'}</button>
       </div>
       <div className="topbar">
-      <Link href="/" className="brand"><img src="/logo.png" alt="" className="avatar" />Flipsy</Link>
+      <Link href="/" className="brand"><img src="/logo.png" alt="" className="avatar" />Flipsy Bot</Link>
         <button type="button" className="theme burger" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
       </div>
 
