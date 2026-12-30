@@ -99,16 +99,27 @@ export default function Fitting({ guildId, items, mine, kinds }) {
         </section>
       ))}
 
-      <dialog ref={dialog} className="confirm">
+      {/* the form fills the dialog, so a click that lands on the dialog itself is outside it */}
+      <dialog ref={dialog} className="confirm" aria-labelledby="buytitle"
+        onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
         {buying && (
           <form action={choose} onSubmit={() => dialog.current.close()}>
             {hidden(buying.kind, buying.item.key)}
-            <h2>Buy {buying.item.name}?</h2>
-            <p>Price: {coins(buying.item.price)}</p>
-            <p>Balance after: {coins(mine.balance - buying.item.price)}</p>
-            <div className="actions">
-              <Submit className="button">Confirm purchase</Submit>
-              <button type="button" className="button ghost" onClick={() => dialog.current.close()}>Cancel</button>
+            <div className={`swatch ${buying.kind}`} style={buying.kind === 'frames' ? undefined : paint(buying.item)}>
+              {buying.kind === 'frames' && buying.item.image && <img src={buying.item.image} alt="" />}
+            </div>
+            <div className="confirmbody">
+              <h2 id="buytitle">Buy {buying.item.name}?</h2>
+              <p>{buying.item.about}</p>
+              <dl>
+                <div><dt>Your balance</dt><dd>{coins(mine.balance)}</dd></div>
+                <div><dt>Price</dt><dd>− {coins(buying.item.price)}</dd></div>
+                <div className="after"><dt>Balance after</dt><dd>{coins(mine.balance - buying.item.price)}</dd></div>
+              </dl>
+              <div className="actions">
+                <button type="button" className="button ghost" onClick={() => dialog.current.close()}>Cancel</button>
+                <Submit className="button">Confirm purchase</Submit>
+              </div>
             </div>
           </form>
         )}

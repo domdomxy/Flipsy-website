@@ -60,7 +60,8 @@ export function TopicEditor({ guild, topic }) {
   return (
     <form action={send} className="card editor">
       <Hidden guild={guild} type="topic_save" />
-      <input type="hidden" name="id" value={topic?.id ?? ''} />
+      {/* renamed to id in send(); an input named id would swallow the Delete button's value */}
+      <input type="hidden" name="topicId" value={topic?.id ?? ''} />
       <div className="editorform">
       <Variables />
       <div className="pair">

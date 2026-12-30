@@ -37,7 +37,8 @@ export default async function Page({ params, searchParams }) {
           <h2>Screenshots</h2>
           {shots.length ? <ShotGallery shots={shots} /> : <p className="quiet">None attached.</p>}
           <form action={issueDo} className="decide">
-            <input type="hidden" name="id" value={id} />
+            {/* not name="id": that hides the form's own id and the clicked button's value gets lost */}
+            <input type="hidden" name="issue" value={id} />
             <label>Your note
               <textarea name="note" rows={3} maxLength={500} defaultValue={issue.note} />
               <small>Only you can see this.</small>
