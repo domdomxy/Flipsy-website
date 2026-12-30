@@ -797,6 +797,17 @@ body:has(.blocked) .bar a.button { display:none; }
 @media (prefers-reduced-motion:reduce) { .shell > aside[data-open] { transition:none; } }
 
 /* Website problem report */
-main.issue { max-width:40rem; min-height:60vh; }
+main.issue { max-width:none; min-height:70vh; padding:var(--s6) clamp(var(--s3),4vw,var(--s7)); }
 .issuecard p { white-space:pre-wrap; overflow-wrap:anywhere; }
 .issuecard small { display:block; margin-bottom:.75rem; color:var(--muted); }
+.issue .reportform { grid-template-columns:minmax(0,3fr) minmax(0,2fr); align-items:stretch; }
+.issue .issuefields { grid-template-rows:auto 1fr; }
+.issue label.grow { grid-template-rows:auto 1fr auto; }
+.issue textarea { min-height:14rem; }
+.issue .uploader { grid-template-rows:auto minmax(12rem,1fr); align-content:start; }
+.issue .dropzone { align-content:center; }
+@media (max-width:60rem) { .issue .reportform { grid-template-columns:minmax(0,1fr); } }
+/* long previews stop after two lines; search still reads the whole text */
+.table td span.secondary:not(.when), .table td span.primary.wrap { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+/* phone drawer: the links scroll between the server picker and the account menu */
+@media (max-width:45rem) { .shell > aside[data-open] .navscroll { flex:1 0 8rem; overflow-y:auto; } }

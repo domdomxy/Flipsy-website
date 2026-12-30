@@ -67,7 +67,7 @@ export default function OwnerTable({ noun, columns, rows, filters = [], newHref,
                           <div><span className="primary">{c.text}</span><span className="secondary">{c.sub}</span></div>
                         </div>
                       ) : c.time !== undefined && c.text === undefined ? <span className="secondary when">{c.time ? <LocalTime seconds={c.time} /> : 'Not recorded'}</span>
-                      : <><span className={c.wrap ? 'primary wrap' : 'primary'}>{c.text}</span>{c.sub && <span className="secondary">{c.sub}</span>}{c.time && <span className="secondary when"><LocalTime seconds={c.time} /></span>}</>}
+                      : <><span className={c.wrap ? 'primary wrap' : 'primary'} title={c.wrap ? c.text : undefined}>{c.text}</span>{c.sub && <span className="secondary">{c.sub}</span>}{c.time && <span className="secondary when"><LocalTime seconds={c.time} /></span>}</>}
                   </td>
                 ))}
                 <td>

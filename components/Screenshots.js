@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ImagePlus, X } from 'lucide-react';
 
 const MAX = 5;
@@ -34,6 +34,12 @@ export default function Screenshots() {
       setError('That file couldn’t be read. Use a PNG or JPEG image.');
     }
   }
+  // a screenshot on the clipboard can be pasted anywhere on the page
+  useEffect(() => {
+    const paste = (e) => { if (!full && e.clipboardData.files.length) { e.preventDefault(); add(e.clipboardData.files); } };
+    document.addEventListener('paste', paste);
+    return () => document.removeEventListener('paste', paste);
+  });
   // without preventDefault the browser would open a dropped file and lose the form
   const drag = (e) => { e.preventDefault(); setOver(e.type === 'dragover' && !full); };
 
@@ -43,7 +49,7 @@ export default function Screenshots() {
       <label className="dropzone" data-over={over} data-full={full} onDragOver={drag} onDragLeave={drag}
         onDrop={(e) => { drag(e); if (!full) add(e.dataTransfer.files); }}>
         <ImagePlus size={28} aria-hidden="true" />
-        <b>{full ? 'All five added' : over ? 'Drop to add' : 'Drag images here or click to browse'}</b>
+        <b>{full ? 'All five added' : over ? 'Drop to add' : 'Drag, paste or click to add images'}</b>
         <small>PNG or JPEG</small>
         <input type="file" accept="image/*" multiple disabled={full} onChange={(e) => { add(e.target.files); e.target.value = ''; }} />
       </label>

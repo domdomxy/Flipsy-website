@@ -6,6 +6,9 @@ import { send } from '../lib/actions';
 
 const SIZE = 10;
 
+// previews show the words, not the Discord markdown around them
+const plain = (s) => String(s).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/^(#{1,3}|>|-#) /gm, '').replace(/\*\*|__|~~|\|\||`/g, '');
+
 // rows: { key, cells, edit: href, remove: { hidden fields } }
 // a cell is text, { text, sub } for a name with details, or { text, tone } for a badge
 export default function DataTable({ guild, noun, columns, rows, newHref, removeType, plural = `${noun}s`, full }) {
@@ -31,7 +34,7 @@ export default function DataTable({ guild, noun, columns, rows, newHref, removeT
                 {r.cells.map((c, i) => (
                   <td key={i} data-label={columns[i]}>
                     {c?.tone ? <span className={`badge ${c.tone}`}>{c.text}</span>
-                      : c?.text !== undefined ? <><span className="primary">{c.text}</span>{c.sub && <span className="secondary">{c.sub}</span>}</>
+                      : c?.text !== undefined ? <><span className="primary">{c.text}</span>{c.sub && <span className="secondary">{plain(c.sub)}</span>}</>
                       : <span>{c}</span>}
                   </td>
                 ))}
