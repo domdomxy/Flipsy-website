@@ -12,7 +12,7 @@ export default async function DashboardLayout({ children }) {
   if (entry) {
     return (
       <main>
-        <Blocked title="You’re blacklisted from Flipsy" text="You can’t use the bot or this dashboard." reason={entry.reason}>
+        <Blocked status="Account blacklisted" title="You can’t use Flipsy" text="Bot commands and this dashboard are turned off for your account." entry={entry} idLabel="Your ID">
           <a className="button ghost" href="/api/logout">Sign out</a>
         </Blocked>
       </main>

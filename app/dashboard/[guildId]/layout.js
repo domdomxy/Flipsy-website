@@ -10,7 +10,7 @@ export default async function ServerLayout({ children, params }) {
   const mine = entry && (await myGuilds())?.some((g) => g.id === guildId);
   if (entry) {
     return (
-      <Blocked title="This server is blacklisted" text="Flipsy can’t be used or added here." reason={mine && entry.reason}>
+      <Blocked status="Server blacklisted" title="Flipsy can’t be used here" text="Flipsy has been turned off for this server and can’t be added again." entry={entry} showReason={!!mine} idLabel="Server ID">
         <a className="button ghost" href="/dashboard">Back to servers</a>
       </Blocked>
     );

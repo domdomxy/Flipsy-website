@@ -66,7 +66,7 @@ export default function OwnerTable({ noun, columns, rows, filters = [], newHref,
                           {c.avatar ? <img src={c.avatar} alt="" /> : <i aria-hidden="true">{c.text[0].toUpperCase()}</i>}
                           <div><span className="primary">{c.text}</span><span className="secondary">{c.sub}</span></div>
                         </div>
-                      ) : c.time !== undefined && c.text === undefined ? <div className="when">{c.time ? <LocalTime seconds={c.time} /> : 'unknown'}</div>
+                      ) : c.time !== undefined && c.text === undefined ? <span className="secondary when">{c.time ? <LocalTime seconds={c.time} /> : 'Not recorded'}</span>
                       : <><span className={c.wrap ? 'primary wrap' : 'primary'}>{c.text}</span>{c.sub && <span className="secondary">{c.sub}</span>}{c.time && <span className="secondary when"><LocalTime seconds={c.time} /></span>}</>}
                   </td>
                 ))}

@@ -32,7 +32,7 @@ export default async function Page({ params, searchParams }) {
       cells: [
         { text: name, sub: e.id, avatar: '' },
         { text: e.reason || 'No reason given', wrap: true },
-        e.at ? { time: e.at } : { text: 'Not recorded' },
+        { time: e.at ?? 0 },
         e.by ? { text: e.byName || 'Unknown', sub: e.by } : { text: 'Not recorded' },
         { text: count ? String(count) : 'None', tone: count ? 'warn' : 'plain' },
       ],
