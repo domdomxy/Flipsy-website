@@ -473,9 +473,11 @@ body, .shell { min-height:calc(100vh / .9); }
 @media (max-width:45rem) { .navscroll { overflow:visible; } }
 
 /* commands page */
-.jump { display:flex; flex-wrap:wrap; gap:var(--s2); position:sticky; top:0; z-index:1; margin:0; padding:var(--s2) 0; max-width:none; background:var(--bg); }
+.jump { display:flex; flex-wrap:wrap; gap:var(--s2); margin:0; padding:0; max-width:none; }
 .jump a { padding:var(--s1) var(--s3); border:1px solid var(--line); border-radius:999px; font-size:.875rem; text-decoration:none; }
-.commandgroup { scroll-margin-top:4rem; }
+.finder { display:grid; gap:var(--s2); position:sticky; top:0; z-index:1; padding:var(--s2) 0; background:var(--bg); }
+.finder .search { max-width:32rem; }
+.commandgroup { scroll-margin-top:8rem; }
 .commandgroup > div { display:grid; grid-template-columns:repeat(auto-fill,minmax(20rem,1fr)); gap:var(--s3); }
 .shell .commandgroup .card { margin:0; max-width:none; min-width:0; padding:var(--s4); }
 .commandgroup header { display:flex; justify-content:space-between; align-items:center; gap:var(--s3); }
@@ -854,3 +856,5 @@ main.issue { max-width:none; min-height:70vh; padding:var(--s6) clamp(var(--s3),
 /* the note saved with the previous status change */
 .lastnote { display:grid; gap:var(--s1); margin:0 0 var(--s3); overflow-wrap:anywhere; white-space:pre-line; }
 .lastnote span { color:var(--muted); font-size:.875rem; }
+/* Phones: the search sits under the top bar and the category chips stay on one line */
+@media (max-width:45rem) { .finder { top:3.75rem; } .finder .jump { flex-wrap:nowrap; overflow-x:auto; } .finder .jump a { white-space:nowrap; } .commandgroup { scroll-margin-top:12rem; } }

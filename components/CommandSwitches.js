@@ -26,6 +26,7 @@ export default function CommandSwitches({ guild, prefix, commands, rules, readOn
   const [all, setAll] = useState(() => ({ ...channelRules, '': rules ?? {} }));
   const [channel, setChannel] = useState('');
   const [error, setError] = useState('');
+  const [query, setQuery] = useState('');
   const [saving, setSaving] = useState({});
   // The loading screen shows first, so the browser and Next miss the #category in the link
   useEffect(() => {
@@ -35,6 +36,12 @@ export default function CommandSwitches({ guild, prefix, commands, rules, readOn
     return () => cancelAnimationFrame(frame);
   }, []);
   const scopes = channel ? [all[channel] ?? {}, all['']] : [all['']];
+  // A leading prefix or slash is ignored, so "!ban" and "/ban" both find ban
+  let needle = query.trim().toLowerCase();
+  const start = [prefix.toLowerCase(), '/'].find((p) => needle.startsWith(p));
+  if (start) needle = needle.slice(start.length);
+  const found = commands.filter((c) => [c.name, ...c.aliases, c.category, c.description].join(' ').toLowerCase().includes(needle));
+  const shown = CATEGORIES.filter((key) => found.some((c) => c.category === key));
   const channelName = (id) => channels?.find((c) => c.id === id)?.name ?? 'deleted channel';
   const offByChannel = Object.entries(all)
     .filter(([id]) => id)
@@ -85,14 +92,18 @@ export default function CommandSwitches({ guild, prefix, commands, rules, readOn
           </section>
         </>
       )}
-      <nav className="jump" aria-label="Categories">
-        {CATEGORIES.map((c) => <a key={c} href={`#${c}`}>{title(c)}</a>)}
-      </nav>
-      {CATEGORIES.map((category) => (
+      <div className="finder">
+        <input type="search" className="search" aria-label="Search commands" placeholder="Search by name, alias or what it does" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <nav className="jump" aria-label="Categories">
+          {shown.map((c) => <a key={c} href={`#${c}`}>{title(c)}</a>)}
+        </nav>
+      </div>
+      <p role="status">{needle && (found.length ? `${found.length} ${found.length === 1 ? 'command' : 'commands'} found` : 'No command matches. Try another word.')}</p>
+      {shown.map((category) => (
         <section key={category} id={category} className="commandgroup">
           <h2>{title(category)}</h2>
           <div>
-            {commands.filter((c) => c.category === category).map((c) => {
+            {found.filter((c) => c.category === category).map((c) => {
               const locked = PROTECTED.includes(c.name.split(' ')[0]);
               const on = locked || (!!rules && enabled(scopes, c));
               const off = !locked && rules && !enabled([all['']], c);
