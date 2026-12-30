@@ -23,11 +23,12 @@ export default async function Page({ params, searchParams }) {
   if (!report || (!owner && report.reporter !== user.id)) notFound();
   const [images, notice] = await Promise.all([redis('GET', `reportimg:${id}`), owner ? redis('GET', `ownernotice:${user.id}`) : null]);
   const shots = JSON.parse(images ?? '[]');
-  const facts = [
-    ['Reported', `${report.targetName || `Unknown ${report.kind}`} (${report.kind} ${report.target})`],
-    ...(report.server ? [['Server', report.server]] : []),
-    ...(owner ? [['Reporter', `${report.reporterName || 'Unknown'} (${report.reporter})`]] : []),
-    ['Sent', day(report.created)],
+  const people = [
+    ...(owner ? [['Reporter', [['Username', report.reporterName || 'Unknown'], ['ID', report.reporter]]]] : []),
+    [report.kind === 'server' ? 'Reported server' : 'Reported user', [
+      [report.kind === 'server' ? 'Name' : 'Username', report.targetName || 'Unknown'], ['ID', report.target],
+      ...(report.server ? [['Server ID', report.server]] : []),
+    ]],
   ];
   return (
     <>
@@ -44,7 +45,13 @@ export default async function Page({ params, searchParams }) {
           {owner && report.status === 'open' && <Decide id={id} kind={report.kind} />}
         </article>
         <aside>
-          <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          {people.map(([title, rows]) => (
+            <section key={title} className="person">
+              <h2>{title}</h2>
+              {rows.map(([k, v]) => <p key={k}><span>{k} :</span> {v}</p>)}
+            </section>
+          ))}
+          <p className="quiet">Sent {day(report.created)}</p>
         </aside>
       </div>
     </>

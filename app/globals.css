@@ -618,3 +618,20 @@ details.rowmenu:not(.menu):not(.card) { padding:0; border:0; }
 .rowmenu > div a:hover, .rowmenu > div .button:hover { background:color-mix(in srgb,var(--ink) 8%,transparent); }
 .rowmenu > div .danger { color:#d1434b; }
 @media (max-width:60rem) { .reportform, .ticket { grid-template-columns:1fr; } }
+
+/* actions column: header and buttons share one edge */
+.table .rowactions { justify-content:flex-end; }
+.ticket .person { margin-bottom:var(--s4); padding-bottom:var(--s4); border-bottom:1px solid var(--line); }
+.shell .ticket .person h2 { margin:0 0 var(--s2); }
+.person p { margin:var(--s1) 0 0; overflow-wrap:anywhere; }
+.person span { color:var(--muted); }
+
+/* row menu: plain dots, no movement, colour only on the text of risky actions */
+.shell .rowmenu summary.button.ghost { background:transparent; border-color:transparent; }
+.shell .rowmenu .button, .shell .rowmenu .button:hover, .shell .rowmenu .button:active { transform:none; box-shadow:none; filter:none; transition:none; }
+.shell .rowmenu summary.button.ghost:hover, .shell .rowmenu[open] summary.button.ghost { background:color-mix(in srgb,var(--ink) 7%,transparent); }
+.shell .rowmenu > div { width:13rem; padding:.375rem; text-align:left; }
+.shell .rowmenu > div a, .shell .rowmenu > div .button.ghost, .shell .rowmenu > div .button.ghost.danger { justify-content:flex-start; gap:var(--s2); background:transparent; border:0; font-size:.875rem; }
+.shell .rowmenu > div a:hover, .shell .rowmenu > div .button.ghost:hover { background:color-mix(in srgb,var(--ink) 7%,transparent); }
+.shell .rowmenu > div .button.ghost.danger { color:#d1434b; }
+.shell .rowmenu > div hr { width:100%; margin:.25rem 0; border:0; border-top:1px solid var(--line); }

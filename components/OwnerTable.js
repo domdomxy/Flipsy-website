@@ -2,10 +2,12 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import RowMenu from './RowMenu';
+import { Ban, LogOut, UserPlus } from 'lucide-react';
 import { blacklistDo, ownerDo, reportDo } from '../lib/actions';
 
 const RUN = { server: ownerDo, blacklist: blacklistDo, report: reportDo };
 const SIZE = 10;
+const ICONS = { Invite: UserPlus, Leave: LogOut, Blacklist: Ban };
 
 // same look as DataTable. rows: { key, cells, find, actions: [{ run, label, fields, confirm, danger }], href, tags }
 // filters: [{ key, label, options: [[value, text]] }] matched against row.tags
@@ -20,12 +22,15 @@ export default function OwnerTable({ noun, columns, rows, filters = [], newHref,
   const create = newHref && <Link href={newHref} className="button">{newLabel}</Link>;
   const filtered = q || Object.values(chosen).some(Boolean);
 
-  const forms = (r) => r.actions.map((a) => (
+  const forms = (r) => r.actions.map((a) => {
+    const Icon = r.menu && ICONS[a.label];
+    return (
                       <form key={a.label} action={RUN[a.run]} onSubmit={(e) => { if (a.confirm && !window.confirm(a.confirm)) e.preventDefault(); }}>
                         {Object.entries(a.fields).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
-                        <button className={a.danger ? 'button ghost danger' : 'button ghost'}>{a.label}</button>
+                        <button className={a.danger ? 'button ghost danger' : 'button ghost'}>{Icon && <Icon size={16} aria-hidden="true" />}{a.label}</button>
                       </form>
-                    ));
+    );
+  });
 
   // nothing to search yet, so no empty table and controls: say what goes here
   if (!rows.length) return <div className="blank"><p>{empty ?? `${noun[0].toUpperCase()}${noun.slice(1)}s will be listed here.`}</p>{create}</div>;
