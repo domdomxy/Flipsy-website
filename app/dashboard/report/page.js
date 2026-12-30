@@ -18,7 +18,7 @@ export default async function Page({ searchParams }) {
   return (
     <>
       <h1>My reports</h1>
-      <p>Track what you’ve sent to the bot owner.</p>
+      <p>Track what you’ve sent to Flipsy’s moderators.</p>
       <Waiting sent={sent} notice={notice} />
       {wait && <p className="card ownernote">Please wait a minute between reports.</p>}
       <OwnerTable noun="report" columns={['Report', 'Reported', 'Status']} rows={mine} filters={FILTERS}

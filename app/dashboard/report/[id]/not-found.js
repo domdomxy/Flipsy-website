@@ -7,7 +7,7 @@ export default async function NotFound() {
   const body = (
     <>
       <h1>You can’t open this report</h1>
-      <p>Only the person who sent it and the bot owner can see it. It may also have been cancelled.</p>
+      <p>Only the person who sent it and Flipsy’s moderators can see it. It may also have been cancelled.</p>
       {user
         ? <Link className="button" href="/dashboard/report">Go to my reports</Link>
         : <><p>If it’s yours, log in and then open the link again.</p><a className="button" href="/api/login">Log in with Discord</a></>}

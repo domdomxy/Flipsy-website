@@ -10,7 +10,7 @@ function Icon({ src, name }) {
 }
 const guildIcon = (g) => g.icon && `https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=64`;
 
-export default function Sidebar({ user, servers, owner }) {
+export default function Sidebar({ user, servers, owner, moderator }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
@@ -79,7 +79,8 @@ export default function Sidebar({ user, servers, owner }) {
 
       <div className="navscroll">
       <nav className="sidenav">
-        {[...links, { heading: 'Help' }, ['/dashboard/report', 'Report', Flag], ...(owner ? [{ heading: 'Bot owner' }, ['/dashboard/owner', 'All servers', Globe], ['/dashboard/owner/reports', 'Reports', Flag], { sub: 'Blacklist' }, ['/dashboard/owner/blacklist/users', 'Users', UserX], ['/dashboard/owner/blacklist/servers', 'Servers', Server]] : [])].map((item) => {
+        {[...links, { heading: 'Help' }, ['/dashboard/report', 'Report', Flag], ...(owner ? [{ heading: 'Bot owner' }, ['/dashboard/owner', 'All servers', Globe], ['/dashboard/owner/reports', 'Reports', Flag], { sub: 'Blacklist' }, ['/dashboard/owner/blacklist/users', 'Users', UserX], ['/dashboard/owner/blacklist/servers', 'Servers', Server]]
+          : moderator ? [{ heading: 'Moderator' }, ['/dashboard/owner/reports', 'Reports', Flag]] : [])].map((item) => {
           if (!Array.isArray(item)) return <p key={item.heading ?? item.sub} className={item.heading ? 'navhead' : 'navsub'}>{item.heading ?? item.sub}</p>;
           const [href, label, I, child] = item;
           return label === null ? (
