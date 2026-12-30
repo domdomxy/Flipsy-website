@@ -1,4 +1,7 @@
 import InfoTip from '../../../../components/InfoTip';
+import Submit from '../../../../components/Submit';
+import { Waiting } from '../../../../components/Editor';
+import { claimDaily } from '../../../../lib/actions';
 import Link from 'next/link';
 import { Star, Trophy, TrendingUp, Wallet, ChevronRight } from 'lucide-react';
 import { coins } from '../../../../components/Coins';
@@ -14,8 +17,9 @@ const wait = (ready) => {
 
 export const metadata = { title: 'My profile' };
 
-export default async function Page({ params }) {
+export default async function Page({ params, searchParams }) {
   const { guildId } = await params;
+  const { sent } = await searchParams;
   const user = await discord('/users/@me');
   const server = user && (await servers())?.find((s) => s.id === guildId && s.hasBot);
   if (!server) {
@@ -28,7 +32,7 @@ export default async function Page({ params }) {
     );
   }
 
-  const [saved, wallets, catalog] = await Promise.all([redis('HGET', 'prefixes', guildId), redis('GET', `wallets:${guildId}`), redis('GET', 'cosmetics')]);
+  const [saved, wallets, catalog, notice] = await Promise.all([redis('HGET', 'prefixes', guildId), redis('GET', `wallets:${guildId}`), redis('GET', 'cosmetics'), redis('GET', `notice:${guildId}:${user.id}`)]);
   const prefix = saved ?? '!';
   const name = user.global_name || user.username;
   const mine = JSON.parse(wallets ?? '{}')[user.id];
@@ -47,6 +51,7 @@ export default async function Page({ params }) {
         <div><h1>{server.name}</h1><p>Your overview, {name}.</p></div>
         {stats && <dl>{stats.map(([k, I, v]) => <div key={k}><dt><I size={16} />{k}</dt><dd>{v}</dd></div>)}</dl>}
       </section>
+      <Waiting sent={sent} notice={notice} />
       {!mine ? <p>Flipsy hasn’t shared your information yet. Try again shortly.</p> : (
         <div className="facts">
           <section className="card">
@@ -66,7 +71,11 @@ export default async function Page({ params }) {
             <section className="card">
               <h2>Daily bowl<InfoTip text="A reward you can claim once a day." /></h2>
               <p><b>{wait(mine.daily.ready)}</b> Current streak: {mine.daily.streak}.</p>
-              <p>Claim it with <code>{prefix}daily</code></p>
+              <form action={claimDaily} className="claim">
+                <input type="hidden" name="guild" value={guildId} />
+                <Submit className="button" disabled={mine.daily.ready * 1000 > Date.now()}>Claim daily bowl</Submit>
+              </form>
+              <p className="quiet">You can also use <code>{prefix}daily</code> in Discord.</p>
             </section>
           )}
           {items && (

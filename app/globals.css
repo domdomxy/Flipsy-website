@@ -5,7 +5,7 @@
 @media (prefers-color-scheme:dark) { :root:not([data-theme]) { color-scheme:dark; --bg:#14152b; --panel:#1d1f3a; --ink:#eef0ff; --accent:#ffc83d; --on:#171a3a; } }
 :root[data-theme="dark"] { color-scheme:dark; --bg:#14152b; --panel:#1d1f3a; --ink:#eef0ff; --accent:#ffc83d; --on:#171a3a; }
 :root[data-theme="candy"] { --bg:#fff0f6; --ink:#43112d; --accent:#b81461; }
-:root[data-theme="forest"] { color-scheme:dark; --bg:#10261f; --panel:#173328; --ink:#e8f7ee; --accent:#8ee3a8; --on:#10261f; }
+:root[data-theme="forest"] { color-scheme:light; --bg:#f1f9f4; --panel:#fff; --ink:#17281f; --accent:#1d7a4c; --on:#fff; }
 :root { --line:color-mix(in srgb,var(--ink) 12%,transparent); --muted:color-mix(in srgb,var(--ink) 72%,var(--bg)); }
 
 * { box-sizing:border-box; }
@@ -128,10 +128,10 @@ body:has(.shell) .bar, body:has(.shell) footer { display:none; }
 
 /* softer palette: off-white and dark grey, never pure black or white text */
 :root { --bg:#f7f8fa; --panel:#fff; --ink:#23262f; --accent:#4f56c4; --on:#fff; --shadow:0 1px 2px #1018280a, 0 4px 12px #1018280a; }
-@media (prefers-color-scheme:dark) { :root:not([data-theme]) { --bg:#121317; --panel:#1a1c22; --ink:#e3e5ea; --accent:#a5acf3; --on:#15161c; --shadow:none; } }
-:root[data-theme="dark"] { --bg:#121317; --panel:#1a1c22; --ink:#e3e5ea; --accent:#a5acf3; --on:#15161c; --shadow:none; }
+@media (prefers-color-scheme:dark) { :root:not([data-theme]) { --bg:#171a24; --panel:#212533; --ink:#eceef5; --accent:#f5b95f; --on:#231806; --shadow:none; } }
+:root[data-theme="dark"] { --bg:#171a24; --panel:#212533; --ink:#eceef5; --accent:#f5b95f; --on:#231806; --shadow:none; }
 :root[data-theme="candy"] { --bg:#fbf5f8; --ink:#3b2430; --accent:#a83a69; }
-:root[data-theme="forest"] { --bg:#24362e; --panel:#2e433a; --ink:#f0f7f3; --accent:#a9e0bf; --on:#16261f; --shadow:none; }
+:root[data-theme="forest"] { --bg:#f4fbf6; --panel:#fff; --ink:#1c2e24; --accent:#1f7f50; --on:#fff; }
 :root { --line:color-mix(in srgb,var(--ink) 9%,transparent); --muted:color-mix(in srgb,var(--ink) 68%,var(--bg)); }
 
 /* lighter type and shadows */
@@ -833,3 +833,5 @@ main.issue { max-width:none; min-height:70vh; padding:var(--s6) clamp(var(--s3),
 .viewer nav img { width:100%; height:100%; object-fit:cover; }
 /* the "drawn by Flipsy" line, with its button underneath */
 .note.fitnote { flex-direction:column; align-items:flex-start; margin-top:var(--s4); }
+:root[data-theme="forest"] .shell { --card:#fff; }
+.claim { margin:0 0 var(--s3); }
