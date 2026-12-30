@@ -1,8 +1,8 @@
 'use client';
 import { reportDo } from '../lib/actions';
 
-// One reason box, shared by the three decisions
-export default function Decide({ id, kind }) {
+// Start a review, or decide with one reason box shared by the three decisions
+export default function Decide({ id, kind, status }) {
   const ask = { blacklist: `Blacklist this ${kind}?`, reporter: 'Blacklist the reporter and dismiss this report?' };
   return (
     <form action={reportDo} className="decide" onSubmit={(e) => {
@@ -11,6 +11,12 @@ export default function Decide({ id, kind }) {
     }}>
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="do" defaultValue="" />
+      {status === 'open' && (
+        <div className="reviewstart">
+          <button className="button ghost" formNoValidate onClick={(e) => { e.currentTarget.form.elements.do.value = 'review'; }}>Start review</button>
+          <small>The reporter can’t cancel after this, and an “In review” notice is posted in the support server.</small>
+        </div>
+      )}
       <label>Reason for your decision
         <textarea name="note" rows={4} required minLength={3} maxLength={500} />
         <small>The reporter can read this, and it is posted publicly in the support server. Don’t include names.</small>
