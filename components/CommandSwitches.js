@@ -3,7 +3,7 @@ import InfoTip from './InfoTip';
 import { useState } from 'react';
 import { toggleCommand } from '../lib/actions';
 
-const CATEGORIES = ['moderation', 'utility', 'fun', 'economy', 'levels', 'music', 'voice', 'tickets', 'general'];
+const CATEGORIES = ['moderation', 'utility', 'fun', 'economy', 'levels', 'music', 'voice', 'tickets', 'welcome', 'general'];
 // The bot never lets these be switched off
 const PROTECTED = ['command', 'help', 'prefix', 'blacklist', 'servers'];
 const title = (s) => s[0].toUpperCase() + s.slice(1);

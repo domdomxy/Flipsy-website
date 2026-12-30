@@ -2128,5 +2128,51 @@
    "{prefix}duel @member"
   ],
   "aliases": []
+ },
+ {
+  "name": "greeting",
+  "category": "welcome",
+  "description": "Show the welcome, farewell and welcome DM messages.",
+  "usage": "",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}greeting"
+  ],
+  "aliases": [
+   "greetings"
+  ]
+ },
+ {
+  "name": "greeting welcome",
+  "category": "welcome",
+  "description": "Preview the welcome message. Turning this off stops it.",
+  "usage": "",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}greeting welcome"
+  ],
+  "aliases": []
+ },
+ {
+  "name": "greeting farewell",
+  "category": "welcome",
+  "description": "Preview the farewell message. Turning this off stops it.",
+  "usage": "",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}greeting farewell"
+  ],
+  "aliases": []
+ },
+ {
+  "name": "greeting dm",
+  "category": "welcome",
+  "description": "Preview the welcome DM. Turning this off stops it.",
+  "usage": "",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}greeting dm"
+  ],
+  "aliases": []
  }
 ]

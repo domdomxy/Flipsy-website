@@ -13,6 +13,15 @@ const DASHBOARD = [
 ];
 
 
+const SHOW = [
+  ['Website', 'https://noodlecore.net/'],
+  ['YouTube', 'https://www.youtube.com/@NoodleCoreTV'],
+  ['Instagram', 'https://www.instagram.com/noodlecorelol/'],
+  ['TikTok', 'https://www.tiktok.com/@noodlecorelol'],
+  ['Facebook', 'https://www.facebook.com/noodlecoretv'],
+  ['Patreon', 'https://www.patreon.com/cw/NoodleCore'],
+];
+
 const CARDS = [
   ['Moderation that keeps records', 'Warnings, timeouts, bans, channel locks and a mod log.', '!warn @sam Spamming', 'wide'],
   ['Levels', 'XP for chatting, roles as rewards.', '!leaderboard weekly', ''],
@@ -52,6 +61,15 @@ export default function Home() {
       <ul className="manage">
         {DASHBOARD.map(([title, text]) => <li key={title}><b>{title}</b><span>{text}</span></li>)}
       </ul>
+      <section className="show" aria-labelledby="show">
+        <div>
+          <h2 id="show">Flipsy comes from NoodleCore</h2>
+          <p>NoodleCore is an animated series about Jade, Illie and Flipsy, a green lovebird with a dry sense of humour. This bot is inspired by him. Watch the original and support its creators.</p>
+        </div>
+        <ul>
+          {SHOW.map(([name, url]) => <li key={name}><a href={url} target="_blank" rel="noreferrer"><b>{name}</b><small>{new URL(url).hostname.replace('www.', '')}</small></a></li>)}
+        </ul>
+      </section>
       <h2>Questions</h2>
       <details><summary>What prefix does Flipsy use?</summary><p>The examples use !, and administrators can change it.</p></details>
       <details><summary>Who can use the dashboard?</summary><p>Administrators manage a server’s settings. Members can see their own profile, backgrounds and the command list.</p></details>

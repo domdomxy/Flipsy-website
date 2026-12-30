@@ -742,3 +742,11 @@ details.rowmenu:not(.menu):not(.card) { padding:0; border:0; }
 /* "Open dashboard" would only lead back to this page */
 body:has(.blocked) .bar a.button { display:none; }
 @media (max-width:34rem) { .blocked dl > div { grid-template-columns:1fr; gap:var(--s1); } .blocked .actions .button { width:100%; } }
+
+/* Count badges beside dashboard headings */
+.shell h2 small, .shell h3.subgroup small { display:inline-block; min-width:1.75em; margin-left:.5rem; padding:.125em .5em; border-radius:999px; text-align:center; vertical-align:.1em; font-size:.8125rem; font-weight:700; background:color-mix(in srgb,var(--accent) 18%,transparent); color:var(--ink); }
+
+/* Plain text or embed picker */
+.modepick { display:flex; gap:.25rem; padding:.25rem; border:1px solid var(--line); border-radius:.625rem; }
+.modepick button { flex:1; min-height:2.25rem; border:0; border-radius:.375rem; background:none; color:var(--ink); font:inherit; cursor:pointer; }
+.modepick button[aria-pressed="true"] { background:var(--accent); color:var(--on); }

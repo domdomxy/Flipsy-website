@@ -1,13 +1,13 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { Shield, Wrench, PartyPopper, Coins, Trophy, Music, Mic, Ticket, Info } from 'lucide-react';
+import { Shield, Wrench, PartyPopper, Coins, Trophy, Music, Mic, Ticket, Hand, Info } from 'lucide-react';
 import { toggleCategory } from '../lib/actions';
 
 const CATEGORIES = [
   ['moderation', 'Moderation', Shield], ['utility', 'Utility', Wrench], ['fun', 'Fun', PartyPopper],
   ['economy', 'Economy', Coins], ['levels', 'Levels', Trophy], ['music', 'Music', Music],
-  ['voice', 'Voice', Mic], ['tickets', 'Tickets', Ticket], ['general', 'General', Info],
+  ['voice', 'Voice', Mic], ['tickets', 'Tickets', Ticket], ['welcome', 'Welcome', Hand], ['general', 'General', Info],
 ];
 
 // off is null until the bot has published its command rules

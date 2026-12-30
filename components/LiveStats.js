@@ -10,12 +10,12 @@ export default function LiveStats() {
     return () => clearInterval(timer);
   }, []);
 
-  // Nothing is shown until the bot has reported real numbers
+  // Dashes until the bot has reported real numbers
+  const n = (value) => <b>{value?.toLocaleString('en-US') ?? '–'}</b>;
   return (
-    <dl className="live" data-ready={!!stats}>
-      {[['Servers', stats?.servers], ['Members', stats?.members]].map(([label, n]) => (
-        <div key={label}><dd>{n?.toLocaleString('en-US') ?? '–'}</dd><dt>{label}</dt></div>
-      ))}
-    </dl>
+    <p className="live" data-ready={!!stats}>
+      <i aria-hidden="true" />
+      <span>Serving {n(stats?.members)} members in {n(stats?.servers)} {stats?.servers === 1 ? 'server' : 'servers'}</span>
+    </p>
   );
 }

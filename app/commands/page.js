@@ -3,7 +3,7 @@ import { useState } from 'react';
 import commands from '../../data/commands.json';
 import './commands.css';
 
-const CATEGORIES = ['moderation', 'utility', 'fun', 'economy', 'levels', 'music', 'voice', 'tickets', 'general'];
+const CATEGORIES = ['moderation', 'utility', 'fun', 'economy', 'levels', 'music', 'voice', 'tickets', 'welcome', 'general'];
 const title = (s) => s[0].toUpperCase() + s.slice(1);
 
 export default function Commands() {
