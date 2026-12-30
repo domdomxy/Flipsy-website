@@ -1,10 +1,23 @@
 import Sidebar from '../../components/Sidebar';
+import Blocked from '../../components/Blocked';
+import { blocked } from '../../lib/blocked';
 import { discord } from '../../lib/discord';
 import { reviewer } from '../../lib/owner';
 import { servers } from '../../lib/servers';
 
 export default async function DashboardLayout({ children }) {
   const user = await discord('/users/@me');
+  const entry = user && await blocked(user.id);
+  // nothing else in the dashboard is drawn for a blacklisted user
+  if (entry) {
+    return (
+      <main>
+        <Blocked title="You’re blacklisted from Flipsy" text="You can’t use the bot or this dashboard." reason={entry.reason}>
+          <a className="button ghost" href="/api/logout">Sign out</a>
+        </Blocked>
+      </main>
+    );
+  }
   const list = user ? await servers() : null;
   if (!list) return children;
 

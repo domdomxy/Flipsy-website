@@ -4,12 +4,12 @@ import { useState } from 'react';
 import RowMenu from './RowMenu';
 import LocalTime from './LocalTime';
 import ReasonDialog from './ReasonDialog';
-import { Ban, LogOut, UserPlus } from 'lucide-react';
+import { Ban, LogOut, ShieldCheck, UserPlus } from 'lucide-react';
 import { blacklistDo, ownerDo, reportDo } from '../lib/actions';
 
 const RUN = { server: ownerDo, blacklist: blacklistDo, report: reportDo };
 const SIZE = 10;
-const ICONS = { Invite: UserPlus, Leave: LogOut, Blacklist: Ban };
+const ICONS = { Invite: UserPlus, Leave: LogOut, Blacklist: Ban, 'Remove from blacklist': ShieldCheck };
 
 // same look as DataTable. rows: { key, cells, find, actions: [{ run, label, fields, confirm, askFor, hint, danger }], href, tags }
 // a cell can also be { time } for a date, or { text, time } for a date under the text
@@ -67,7 +67,7 @@ export default function OwnerTable({ noun, columns, rows, filters = [], newHref,
                           <div><span className="primary">{c.text}</span><span className="secondary">{c.sub}</span></div>
                         </div>
                       ) : c.time !== undefined && c.text === undefined ? <div className="when">{c.time ? <LocalTime seconds={c.time} /> : 'unknown'}</div>
-                      : <><span className="primary">{c.text}</span>{c.sub && <span className="secondary">{c.sub}</span>}{c.time && <span className="secondary when"><LocalTime seconds={c.time} /></span>}</>}
+                      : <><span className={c.wrap ? 'primary wrap' : 'primary'}>{c.text}</span>{c.sub && <span className="secondary">{c.sub}</span>}{c.time && <span className="secondary when"><LocalTime seconds={c.time} /></span>}</>}
                   </td>
                 ))}
                 <td>

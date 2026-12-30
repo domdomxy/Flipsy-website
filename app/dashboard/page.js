@@ -16,7 +16,9 @@ function Cards({ list }) {
               <h3>{s.name}</h3>
               <p>
                 {s.role}
-                {!s.hasBot
+                {s.banned !== null
+                  ? <span className="bannedtag">Blacklisted</span>
+                  : !s.hasBot
                   ? <a className="outline" href={invite(s.id)}><Plus size={16} />Add Flipsy</a>
                   : s.admin
                     ? <Link href={`/dashboard/${s.id}`}>Open<ChevronRight size={16} /></Link>

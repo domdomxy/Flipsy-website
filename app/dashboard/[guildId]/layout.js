@@ -1,8 +1,20 @@
 import { adminGuild, discord, myGuilds } from '../../../lib/discord';
+import Blocked from '../../../components/Blocked';
+import { blocked } from '../../../lib/blocked';
 
 export default async function ServerLayout({ children, params }) {
   const { guildId } = await params;
   if (await adminGuild(guildId)) return children;
+  const entry = await blocked(guildId);
+  // the reason is only for people who were in that server
+  const mine = entry && (await myGuilds())?.some((g) => g.id === guildId);
+  if (entry) {
+    return (
+      <Blocked title="This server is blacklisted" text="Flipsy can’t be used or added here." reason={mine && entry.reason}>
+        <a className="button ghost" href="/dashboard">Back to servers</a>
+      </Blocked>
+    );
+  }
   // a failed server list is not the same as having no permission
   const signedIn = (await myGuilds()) && await discord('/users/@me');
 

@@ -724,3 +724,5 @@ details.rowmenu:not(.menu):not(.card) { padding:0; border:0; }
 .reasonbox form > div { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:var(--s2); margin-top:var(--s4); }
 .button.destructive { background:#c62a30; color:#fff; }
 .table td .when { max-width:13rem; white-space:normal; font-variant-numeric:tabular-nums; }
+.table td span.primary.wrap { min-width:12rem; white-space:normal; overflow-wrap:anywhere; font-weight:400; }
+.bannedtag { font-weight:600; color:color-mix(in srgb,#e5484d 75%,var(--ink)); }
