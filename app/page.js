@@ -65,7 +65,7 @@ export default function Home() {
       <div>
       <details><summary>What prefix does Flipsy use?</summary><p>The examples use !, and administrators can change it.</p></details>
       <details><summary>Who can use the dashboard?</summary><p>Administrators manage a server’s settings. Members can see their own profile, backgrounds and the command list.</p></details>
-      <details><summary>Where are all the commands?</summary><p>See the <a href="/commands">list of {commands.length} commands</a>.</p></details>
+      <details><summary>Where are all the commands?</summary><p>See the <a href="/commands">commands list</a> for all {commands.length}.</p></details>
       </div>
       </section>
       <section className="cta">

@@ -11,7 +11,7 @@ Live at https://flipsy-website.vercel.app
 | `/` | Home: features, live numbers, NoodleCore links and questions |
 | `/about` | Who Flipsy is and what the bot does |
 | `/status` | Whether the bot is online, uptime, ping and counts |
-| `/commands` | Every command |
+| `/commands` | Commands list |
 | `/report-issue` | Report a problem with the website (signed in) |
 | `/dashboard` | Server settings for administrators; profile, backgrounds and reminders for members |
 | `/dashboard/report` | Report a user or server, and follow your reports |

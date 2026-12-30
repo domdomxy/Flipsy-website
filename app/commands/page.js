@@ -13,7 +13,7 @@ export default function Commands() {
 
   return (
     <main className="catalog">
-      <h1>Commands</h1>
+      <h1>Commands list</h1>
       <input className="search" aria-label="Search commands" placeholder="Search commands" value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="chips">
         {groups.map(([key, list]) => <a key={key} href={`#${key}`}>{title(key)} <small>{list.length}</small></a>)}

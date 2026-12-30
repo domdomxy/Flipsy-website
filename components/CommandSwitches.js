@@ -1,7 +1,7 @@
 'use client';
 import Toast from './Toast';
 import InfoTip from './InfoTip';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { toggleCommand } from '../lib/actions';
 
 const CATEGORIES = ['moderation', 'utility', 'fun', 'economy', 'levels', 'music', 'voice', 'tickets', 'welcome', 'general'];
@@ -27,6 +27,13 @@ export default function CommandSwitches({ guild, prefix, commands, rules, readOn
   const [channel, setChannel] = useState('');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState({});
+  // The loading screen shows first, so the browser and Next miss the #category in the link
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (!target) return;
+    const frame = requestAnimationFrame(() => target.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const scopes = channel ? [all[channel] ?? {}, all['']] : [all['']];
   const channelName = (id) => channels?.find((c) => c.id === id)?.name ?? 'deleted channel';
   const offByChannel = Object.entries(all)

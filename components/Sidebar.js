@@ -120,7 +120,7 @@ export default function Sidebar({ user, servers, owner, moderator }) {
       <details className="menu up" key={`u${path}`}>
         <summary><Icon src={avatar} name={name} /><span><b>{name}</b></span><ChevronsUpDown size={16} /></summary>
         <div>
-          <Link href="/commands"><Terminal size={18} />Commands</Link>
+          <Link href="/commands"><Terminal size={18} />Commands list</Link>
           <p className="row">Theme <ThemeToggle /></p>
           <hr />
           <a href="/api/logout"><LogOut size={18} />Sign out</a>

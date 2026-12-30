@@ -8,7 +8,7 @@ export default function SideNav({ id }) {
   const links = [
     [`/dashboard/${id}`, 'Overview', LayoutGrid],
     [`/dashboard/${id}/prefix`, 'Prefix', SquareSlash],
-    ['/commands', 'Commands', Terminal],
+    ['/commands', 'Commands list', Terminal],
     ['/dashboard', 'All servers', Server],
   ];
   return (

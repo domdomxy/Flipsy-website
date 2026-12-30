@@ -21,7 +21,7 @@ export default async function RootLayout({ children }) {
             <a href="/" className="brand"><img src="/logo.png" alt="" className="avatar" /> Flipsy Bot</a>
             <div className="links">
               <a href="/#features">Features</a>
-              <a href="/commands">Commands</a>
+              <a href="/commands">Commands list</a>
               <a href="/about">About</a>
               <a href="/status">Status</a>
             </div>
@@ -38,7 +38,7 @@ export default async function RootLayout({ children }) {
         <footer>
           <strong>Flipsy</strong>
           <a href="/about">About</a>
-          <a href="/commands">Commands</a>
+          <a href="/commands">Commands list</a>
           <a href="/status">Status</a>
           <a href="/dashboard">Dashboard</a>
           <a href="https://github.com/domdomxy/Flipsy">GitHub</a>

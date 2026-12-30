@@ -29,7 +29,7 @@ export default function About() {
           <p>One Discord bot for moderation, levels, music, games and support tickets, inspired by a green lovebird with a dry sense of humour.</p>
           <div className="actions">
             <a className="button" href={invite()}>Add to Discord</a>
-            <a className="button ghost" href="/commands">Browse commands</a>
+            <a className="button ghost" href="/commands">Commands list</a>
           </div>
         </div>
         <img src="/banner.jpg" width="447" height="447" alt="Illie, Jade and Flipsy from NoodleCore" />

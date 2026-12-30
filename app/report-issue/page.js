@@ -6,7 +6,7 @@ import { sendIssue } from '../../lib/issues';
 
 export const metadata = { title: 'Report a website problem' };
 
-const PAGES = ['Home page', 'Commands', 'Dashboard', 'Tags', 'Triggers', 'Welcome messages', 'Moderation', 'Tickets', 'Rank backgrounds', 'Leaderboard backgrounds', 'Reminders'];
+const PAGES = ['Home page', 'Commands list', 'Dashboard', 'Tags', 'Triggers', 'Welcome messages', 'Moderation', 'Tickets', 'Rank backgrounds', 'Leaderboard backgrounds', 'Reminders'];
 
 export default async function Page({ searchParams }) {
   const { sent, wait, short, t } = await searchParams;
