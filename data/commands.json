@@ -321,12 +321,13 @@
  {
   "name": "cooldown",
   "category": "moderation",
-  "description": "Check, set or reset slowmode for a channel or for one role in it.",
-  "usage": "[#channel] | set [#channel] [@role] <duration> | reset [#channel] [@role]",
+  "description": "Check, set or reset a channel's slowmode, or let a role skip it.",
+  "usage": "[#channel] | set [#channel] <duration> | bypass [#channel] @role | reset [#channel] [@role]",
   "permissions": "Manage Channels",
   "examples": [
    "{prefix}cooldown",
-   "{prefix}cooldown set #general @Members 30s",
+   "{prefix}cooldown set #general 30s",
+   "{prefix}cooldown bypass #general @VIP",
    "{prefix}slowmode reset #general"
   ],
   "aliases": [

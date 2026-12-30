@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { discord } from '../../../../lib/discord';
 
-// Report links are posted publicly, so explain why most people can't open them
+// A forwarded link or a cancelled report ends up here, so say why
 export default async function NotFound() {
   const user = await discord('/users/@me');
   const body = (

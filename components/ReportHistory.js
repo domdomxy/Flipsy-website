@@ -15,9 +15,11 @@ export default function ReportHistory({ report, reports }) {
           <ul>
             {others.map((r) => (
               <li key={r.id}>
-                <div><Link href={`/dashboard/report/${r.id}`}>{r.id}</Link><span className={`badge ${TONE[r.status]}`}>{LABEL[r.status] ?? r.status}</span></div>
-                <small>{day(r.created)}, from {r.reporterName || r.reporter}</small>
-                <p>{r.note ? `Decision: ${r.note}` : r.reason}</p>
+                <Link href={`/dashboard/report/${r.id}`}>
+                  <span className="top"><b>{r.id}</b><span className={`badge ${TONE[r.status]}`}>{LABEL[r.status] ?? r.status}</span></span>
+                  <span className="what">{r.note ? `Decision: ${r.note}` : r.reason}</span>
+                  <small>{day(r.created)}, from {r.reporterName || r.reporter}</small>
+                </Link>
               </li>
             ))}
           </ul>

@@ -1,29 +1,46 @@
 'use client';
 import Submit from './Submit';
 import Flash, { kindOf } from './Flash';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { send } from '../lib/actions';
 
 // Reloads the data while the bot picks up a change
 export function Waiting({ sent, notice }) {
   const router = useRouter();
+  // Keep the change's number here and take it out of the address, so a page refresh doesn't replay the message
+  const [id, setId] = useState('');
   useEffect(() => {
     if (!sent) return;
+    setId(sent);
+    // after the router has started, so it notices the new address
+    const timer = setTimeout(() => {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('sent');
+      window.history.replaceState(null, '', url);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [sent]);
+  const answered = useRef('');
+  useEffect(() => {
+    if (!id) return;
     const timers = [4000, 8000, 13000, 20000].map((ms) => setTimeout(() => router.refresh(), ms));
     return () => timers.forEach(clearTimeout);
-  }, [sent, router]);
+  }, [id, router]);
   const [message, setMessage] = useState('');
 
   useEffect(() => {
-    if (!sent) return;
+    if (!id) return;
+    // the bot's reply expires after a while; once it was shown, that is not a new wait
+    if (!notice && answered.current === id) return setMessage('');
+    if (notice) answered.current = id;
     setMessage(notice ?? 'saving');
     // success flashes for 2s; refusals stay longer so they can be read
     const ms = !notice ? 20000 : notice === 'Done.' ? 2000 : 6000;
     // with no reply at all, say so instead of letting the spinner just disappear
     const timer = setTimeout(() => setMessage(notice ? '' : 'silent'), ms);
     return () => clearTimeout(timer);
-  }, [sent, notice]);
+  }, [id, notice]);
 
   return <div role="status">{message && (message === 'saving'
     ? <Flash kind="saving" text="Sending your change to Flipsy." />

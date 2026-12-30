@@ -21,7 +21,6 @@ export default async function Page({ searchParams }) {
       <p>Track what you’ve sent to the bot owner.</p>
       <Waiting sent={sent} notice={notice} />
       {wait && <p className="card ownernote">Please wait a minute between reports.</p>}
-      {notice && <p className="card ownernote" role="status">{notice}</p>}
       <OwnerTable noun="report" columns={['Report', 'Reported', 'Status']} rows={mine} filters={FILTERS}
         newHref="/dashboard/report/new" newLabel="New report" empty="Reports you send appear here with their status." />
     </>

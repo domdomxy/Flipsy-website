@@ -11,20 +11,18 @@ export default function Decide({ id, kind, status }) {
     }}>
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="do" defaultValue="" />
-      {status === 'open' && (
-        <div className="reviewstart">
-          <button className="button ghost" formNoValidate onClick={(e) => { e.currentTarget.form.elements.do.value = 'review'; }}>Start review</button>
-          <small>The reporter can’t cancel after this, and an “In review” notice is posted in the support server.</small>
-        </div>
-      )}
       <label>Reason for your decision
         <textarea name="note" rows={4} required minLength={3} maxLength={500} />
-        <small>The reporter can read this, and it is posted publicly in the support server. Don’t include names.</small>
+        <small>The reporter sees this on the website and in a DM from Flipsy.</small>
       </label>
       <div>
         <button className="button" onClick={(e) => { e.currentTarget.form.elements.do.value = 'blacklist'; }}>Blacklist {kind}</button>
         <button className="button ghost" onClick={(e) => { e.currentTarget.form.elements.do.value = 'dismiss'; }}>Dismiss report</button>
         <button className="button ghost danger" onClick={(e) => { e.currentTarget.form.elements.do.value = 'reporter'; }}>Block reporter</button>
+        {status === 'open' && (
+          <button className="button ghost reviewstart" formNoValidate title="The reporter can’t cancel after this, and gets a DM."
+            onClick={(e) => { e.currentTarget.form.elements.do.value = 'review'; }}>Start review</button>
+        )}
       </div>
     </form>
   );
