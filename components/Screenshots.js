@@ -1,4 +1,5 @@
 'use client';
+import Toast from './Toast';
 import { useEffect, useState } from 'react';
 import { ImagePlus, X } from 'lucide-react';
 
@@ -53,7 +54,7 @@ export default function Screenshots() {
         <small>PNG or JPEG</small>
         <input type="file" accept="image/*" multiple disabled={full} onChange={(e) => { add(e.target.files); e.target.value = ''; }} />
       </label>
-      {error && <p role="alert">{error}</p>}
+      {error && <Toast kind="error" text={error} onDone={() => setError('')} />}
       <div className="shots">
         {shots.map((s, i) => (
           <figure key={i}>

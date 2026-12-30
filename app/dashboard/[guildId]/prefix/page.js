@@ -1,4 +1,4 @@
-import Flash from '../../../../components/Flash';
+import Toast from '../../../../components/Toast';
 import Submit from '../../../../components/Submit';
 import { redirect } from 'next/navigation';
 import { adminGuild } from '../../../../lib/discord';
@@ -11,9 +11,9 @@ async function save(formData) {
   const page = `/dashboard/${id}/prefix`;
   if (!(await adminGuild(id))) redirect('/dashboard');
   // Same rules as the bot's prefix command
-  if (!/^[^\s`]{1,5}$/.test(prefix) || /^[<\/]/.test(prefix)) redirect(`${page}?status=invalid`);
+  if (!/^[^\s`]{1,5}$/.test(prefix) || /^[<\/]/.test(prefix)) redirect(`${page}?status=invalid&t=${Date.now()}`);
   await redis('HSET', 'prefixes', id, prefix);
-  redirect(`${page}?status=saved`);
+  redirect(`${page}?status=saved&t=${Date.now()}`);
 }
 
 const MESSAGES = { saved: 'Saved. Flipsy picks it up within 30 seconds.', invalid: 'Use 1 to 5 characters, no spaces or backticks, not starting with / or <.' };
@@ -22,7 +22,7 @@ export const metadata = { title: 'Prefix' };
 
 export default async function Prefix({ params, searchParams }) {
   const { guildId } = await params;
-  const { status } = await searchParams;
+  const { status, t } = await searchParams;
   const guild = await adminGuild(guildId);
   if (!guild) return null;
   const current = (await redis('HGET', 'prefixes', guildId)) ?? '!';
@@ -39,7 +39,7 @@ export default async function Prefix({ params, searchParams }) {
             <Submit className="button">Save prefix</Submit>
             <Submit className="button ghost" name="reset" value="1">Reset to !</Submit>
           </p>
-          {MESSAGES[status] && <div role="status"><Flash inline kind={status === 'saved' ? 'success' : 'error'} text={MESSAGES[status]} /></div>}
+          {MESSAGES[status] && <Toast key={t} kind={status === 'saved' ? 'success' : 'error'} text={MESSAGES[status]} clear={['status', 't']} />}
         </form>
         <p>In Discord: <code>{current}prefix set &lt;new_prefix&gt;</code></p>
     </>

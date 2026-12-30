@@ -26,7 +26,6 @@ export default async function Page({ searchParams }) {
       <h1>All servers<InfoTip text="Use the three dots on a row to see reports, invite, leave or blacklist." /></h1>
       <p>Every server Flipsy is in.</p>
       <Waiting sent={sent} notice={notice} />
-      {notice && <p className="card ownernote" role="status">{notice}</p>}
       <dl className="summary">
         <div><dt>Servers</dt><dd>{servers.length.toLocaleString('en-US')}</dd></div>
         <div><dt>Members</dt><dd>{servers.reduce((n, s) => n + s.members, 0).toLocaleString('en-US')}</dd></div>

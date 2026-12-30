@@ -1,4 +1,4 @@
-import Flash from '../../../components/Flash';
+import Toast from '../../../components/Toast';
 import InfoTip from '../../../components/InfoTip';
 import Submit from '../../../components/Submit';
 import { redirect } from 'next/navigation';
@@ -14,9 +14,9 @@ async function save(formData) {
   const page = `/dashboard/${id}`;
   if (!(await adminGuild(id))) redirect('/dashboard');
   // Same rules as the bot's prefix command
-  if (!/^[^\s`]{1,5}$/.test(prefix) || /^[<\/]/.test(prefix)) redirect(`${page}?status=invalid`);
+  if (!/^[^\s`]{1,5}$/.test(prefix) || /^[<\/]/.test(prefix)) redirect(`${page}?status=invalid&t=${Date.now()}`);
   await redis('HSET', 'prefixes', id, prefix);
-  redirect(`${page}?status=saved`);
+  redirect(`${page}?status=saved&t=${Date.now()}`);
 }
 
 const MESSAGES = { saved: 'Saved. Flipsy picks it up within 30 seconds.', invalid: 'Use 1 to 5 characters, no spaces or backticks, not starting with / or <.' };
@@ -25,7 +25,7 @@ export const metadata = { title: 'Overview' };
 
 export default async function Overview({ params, searchParams }) {
   const { guildId } = await params;
-  const { status } = await searchParams;
+  const { status, t } = await searchParams;
   const guild = await adminGuild(guildId);
   if (!guild) return null;
   const prefix = (await redis('HGET', 'prefixes', guildId)) ?? '!';
@@ -50,7 +50,7 @@ export default async function Overview({ params, searchParams }) {
           <Submit className="button">Save prefix</Submit>
           <Submit className="button ghost" name="reset" value="1">Reset to !</Submit>
         </p>
-        {MESSAGES[status] && <div role="status"><Flash inline kind={status === 'saved' ? 'success' : 'error'} text={MESSAGES[status]} /></div>}
+        {MESSAGES[status] && <Toast key={t} kind={status === 'saved' ? 'success' : 'error'} text={MESSAGES[status]} clear={['status', 't']} />}
       </form>
       <h2>Command categories<InfoTip text="Turning a category off disables all of its commands." /></h2>
       <CategoryCards key={guildId} guild={guildId} counts={counts} off={state.off ?? null} />

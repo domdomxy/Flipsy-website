@@ -1,4 +1,5 @@
 'use client';
+import Toast from './Toast';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Shield, Wrench, PartyPopper, Coins, Trophy, Music, Mic, Ticket, Hand, Info } from 'lucide-react';
@@ -25,7 +26,8 @@ export default function CategoryCards({ guild, counts, off }) {
 
   return (
     <>
-      <p role="status">{error || (off ? 'Changes reach Flipsy in about 10 seconds.' : 'Update and restart Flipsy to use the switches.')}</p>
+      <p>{off ? 'Changes reach Flipsy in about 10 seconds.' : 'Update and restart Flipsy to use the switches.'}</p>
+      {error && <Toast kind="error" text={error} onDone={() => setError('')} />}
       <div className="categories">
         {CATEGORIES.map(([key, name, Icon]) => {
           const on = !disabled.includes(key);

@@ -66,7 +66,7 @@ export default function Fitting({ guildId, items, mine, kinds }) {
           <button type="button" aria-label="Close preview" onClick={() => setClosed(true)}>×</button>
         </div>
       )}
-      <p className="note">{board ? 'The first page of this server’s leaderboard, drawn by Flipsy.' : 'Your card, drawn by Flipsy.'}
+      <p className="note fitnote">{board ? 'The first page of this server’s leaderboard, drawn by Flipsy.' : 'Your card, drawn by Flipsy.'}
         {Object.keys(tried).length > 0 && <button type="button" className="button ghost" onClick={() => setTried({})}>Back to equipped</button>}</p>
 
       <div className="shopfilter" role="group" aria-label="Show items">

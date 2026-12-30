@@ -1,3 +1,4 @@
+import Toast from '../../../../components/Toast';
 import InfoTip from '../../../../components/InfoTip';
 import OwnerTable from '../../../../components/OwnerTable';
 import { notFound } from 'next/navigation';
@@ -7,7 +8,8 @@ import { redis } from '../../../../lib/redis';
 
 export const metadata = { title: 'Website issues' };
 
-export default async function Page() {
+export default async function Page({ searchParams }) {
+  const { done } = await searchParams;
   if (!(await botOwner())) notFound();
   const issues = ((await redis('LRANGE', 'siteissues', 0, -1)) ?? []).map((raw) => JSON.parse(raw));
   const rows = issues.map((i) => {
@@ -23,6 +25,7 @@ export default async function Page() {
   });
   return (
     <>
+      {done && <Toast key={done} text="Issue deleted." clear={['done']} />}
       <h1>Website issues<InfoTip text="Problems sent from the Report a website problem page." /></h1>
       <p>Open an issue to see its details.</p>
       <OwnerTable empty="No website problems reported." noun="issue" columns={['Issue', 'Page', 'Reporter', 'Status']} rows={rows}

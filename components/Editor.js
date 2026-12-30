@@ -36,11 +36,23 @@ export function Waiting({ sent, notice }) {
     if (notice) answered.current = id;
     setMessage(notice ?? 'saving');
     // success flashes for 2s; refusals stay longer so they can be read
+    // a message with a link stays until it is closed
+    if (/https?:\/\//.test(notice ?? '')) return;
     const ms = !notice ? 20000 : notice === 'Done.' ? 2000 : 6000;
     // with no reply at all, say so instead of letting the spinner just disappear
     const timer = setTimeout(() => setMessage(notice ? '' : 'silent'), ms);
     return () => clearTimeout(timer);
   }, [id, notice]);
+
+  const link = message.match(/https?:\/\/\S+/)?.[0];
+  if (link) {
+    return (
+      <div role="status" className="flash success">
+        <span><b>Invite ready</b><small>{message.replace(link, '')} <a href={link} target="_blank" rel="noreferrer">{link}</a></small></span>
+        <button type="button" className="button ghost" onClick={() => setMessage('')}>Close</button>
+      </div>
+    );
+  }
 
   return <div role="status">{message && (message === 'saving'
     ? <Flash kind="saving" text="Sending your change to Flipsy." />

@@ -1,4 +1,5 @@
 'use client';
+import Toast from './Toast';
 import InfoTip from './InfoTip';
 import { useState } from 'react';
 import { toggleCommand } from '../lib/actions';
@@ -50,7 +51,8 @@ export default function CommandSwitches({ guild, prefix, commands, rules, readOn
   return (
     <>
       <h1>Commands<InfoTip text="Channel settings take priority over server settings." /></h1>
-      <p role="status">{readOnly ? 'Everything Flipsy can do in this server.' : error || (rules ? 'Changes reach Flipsy in about 10 seconds. Choose where the switches apply.' : 'Update and restart Flipsy to use the switches.')}</p>
+      <p>{readOnly ? 'Everything Flipsy can do in this server.' : (rules ? 'Changes reach Flipsy in about 10 seconds. Choose where the switches apply.' : 'Update and restart Flipsy to use the switches.')}</p>
+      {error && <Toast kind="error" text={error} onDone={() => setError('')} />}
       {!readOnly && channels && (
         <>
           <p className="scope">

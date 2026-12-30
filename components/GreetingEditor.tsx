@@ -1,4 +1,5 @@
 'use client';
+import Toast from './Toast';
 import { useState } from 'react';
 import Submit from './Submit';
 import { Chat, Message, TagBody } from './Preview';
@@ -58,7 +59,7 @@ export default function GreetingEditor({ guild, kind, command, saved, channels, 
         <label className="toggle">Send this message
           <input type="checkbox" role="switch" checked={on} onChange={(e) => toggle(e.target.checked)} />
         </label>
-        {error && <small role="alert">{error}</small>}
+        {error && <Toast kind="error" text={error} onDone={() => setError('')} />}
         {kind !== 'dm' && (
           <label>Channel
             <select name="channel" value={channel} onChange={(e) => setChannel(e.target.value)} required>

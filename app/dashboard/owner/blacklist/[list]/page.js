@@ -46,7 +46,6 @@ export default async function Page({ params, searchParams }) {
       <h1>{title}</h1>
       <p>{about}</p>
       <Waiting sent={sent} notice={notice} />
-      {notice && <p className="card ownernote" role="status">{notice}</p>}
       {staff.owner && (
         <form action={blacklistDo} className="addbar">
           <input type="hidden" name="kind" value={kind} />

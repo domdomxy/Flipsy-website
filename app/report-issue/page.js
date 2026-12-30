@@ -1,3 +1,4 @@
+import Toast from '../../components/Toast';
 import Screenshots from '../../components/Screenshots';
 import Submit from '../../components/Submit';
 import { me } from '../../lib/discord';
@@ -8,15 +9,15 @@ export const metadata = { title: 'Report a website problem' };
 const PAGES = ['Home page', 'Commands', 'Dashboard', 'Tags', 'Triggers', 'Welcome messages', 'Moderation', 'Tickets', 'Rank backgrounds', 'Leaderboard backgrounds', 'Reminders'];
 
 export default async function Page({ searchParams }) {
-  const { sent, wait, short } = await searchParams;
+  const { sent, wait, short, t } = await searchParams;
   const user = await me();
   return (
     <main className="issue">
       <h1>Report a website problem</h1>
       <p>Something broken, confusing or ugly on this site? Only the bot owner reads these.</p>
-      {sent && <p className="card" role="status">Sent. Thanks for pointing it out.</p>}
-      {wait && <p className="card" role="alert">Wait a minute before sending another one.</p>}
-      {short && <p className="card" role="alert">Describe the problem in at least 10 characters.</p>}
+      {sent && <Toast key={t} title="Report sent" text="Thanks for pointing it out." clear={['sent', 't']} />}
+      {wait && <Toast key={t} kind="error" text="Wait a minute before sending another one." clear={['wait', 't']} />}
+      {short && <Toast key={t} kind="error" text="Describe the problem in at least 10 characters." clear={['short', 't']} />}
       {!user ? <a className="button" href="/api/login">Sign in with Discord to send a report</a> : (
         <form action={sendIssue} className="reportform">
           <div className="reportfields issuefields">

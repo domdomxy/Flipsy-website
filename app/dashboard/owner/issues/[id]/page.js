@@ -1,3 +1,4 @@
+import Toast from '../../../../../components/Toast';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import InfoTip from '../../../../../components/InfoTip';
@@ -13,8 +14,9 @@ export async function generateMetadata({ params }) {
   return { title: `Issue ${shortId((await params).id)}` };
 }
 
-export default async function Page({ params }) {
+export default async function Page({ params, searchParams }) {
   const { id } = await params;
+  const { done } = await searchParams;
   if (!(await botOwner())) notFound();
   const issues = ((await redis('LRANGE', 'siteissues', 0, -1)) ?? []).map((raw) => JSON.parse(raw));
   const issue = issues.find((i) => i.id === id);
@@ -26,6 +28,7 @@ export default async function Page({ params }) {
   return (
     <>
       <Link className="backlink" href="/dashboard/owner/issues">Back to website issues</Link>
+      {done && <Toast key={done} text="Issue updated." clear={['done']} />}
       <h1>{shortId(id)} <span className={`badge ${tone}`}>{label}</span><InfoTip text="Open: not looked at yet. In review: being worked on. Fixed or dismissed: closed." /></h1>
       <div className="ticket reportview">
         <article>
