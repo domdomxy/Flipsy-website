@@ -1,3 +1,4 @@
+import Flash from '../../../../components/Flash';
 import Submit from '../../../../components/Submit';
 import { redirect } from 'next/navigation';
 import { adminGuild } from '../../../../lib/discord';
@@ -38,7 +39,7 @@ export default async function Prefix({ params, searchParams }) {
             <Submit className="button">Save prefix</Submit>
             <Submit className="button ghost" name="reset" value="1">Reset to !</Submit>
           </p>
-          {MESSAGES[status] && <p role="status">{MESSAGES[status]}</p>}
+          {MESSAGES[status] && <div role="status"><Flash inline kind={status === 'saved' ? 'success' : 'error'} text={MESSAGES[status]} /></div>}
         </form>
         <p>In Discord: <code>{current}prefix set &lt;new_prefix&gt;</code></p>
     </>

@@ -297,36 +297,36 @@
  {
   "name": "lock",
   "category": "moderation",
-  "description": "Stop @everyone from sending messages in a channel.",
-  "usage": "[#channel] [duration]",
+  "description": "Stop everyone, or one role, from sending messages in a channel.",
+  "usage": "[#channel] [@role] [duration]",
   "permissions": "Manage Channels",
   "examples": [
    "{prefix}lock #general",
-   "{prefix}lock #general 5m"
+   "{prefix}lock #general @Members 5m"
   ],
   "aliases": []
  },
  {
   "name": "unlock",
   "category": "moderation",
-  "description": "Let @everyone send messages in a locked channel again.",
-  "usage": "[#channel] [duration]",
+  "description": "Let everyone, or one role, send messages in a channel again.",
+  "usage": "[#channel] [@role] [duration]",
   "permissions": "Manage Channels",
   "examples": [
    "{prefix}unlock #general",
-   "{prefix}unlock #general 5m"
+   "{prefix}unlock #general @Members"
   ],
   "aliases": []
  },
  {
   "name": "cooldown",
   "category": "moderation",
-  "description": "Check, set or reset a channel's slowmode.",
-  "usage": "[#channel] | set [#channel] <duration> | reset [#channel]",
+  "description": "Check, set or reset slowmode for a channel or for one role in it.",
+  "usage": "[#channel] | set [#channel] [@role] <duration> | reset [#channel] [@role]",
   "permissions": "Manage Channels",
   "examples": [
    "{prefix}cooldown",
-   "{prefix}cooldown set #general 30s",
+   "{prefix}cooldown set #general @Members 30s",
    "{prefix}slowmode reset #general"
   ],
   "aliases": [
@@ -608,6 +608,17 @@
   "permissions": "Manage Server",
   "examples": [
    "{prefix}trigger delete good job"
+  ],
+  "aliases": []
+ },
+ {
+  "name": "report",
+  "category": "utility",
+  "description": "Report a user or server to the bot owner.",
+  "usage": "[user]",
+  "permissions": "Everyone",
+  "examples": [
+   "{prefix}report @someone"
   ],
   "aliases": []
  },

@@ -647,3 +647,21 @@ details.rowmenu:not(.menu):not(.card) { padding:0; border:0; }
 .tip { position:relative; display:inline-flex; margin-left:var(--s2); vertical-align:middle; color:var(--muted); cursor:help; }
 .tip::after { content:attr(data-tip); position:absolute; left:-.5rem; top:calc(100% + .375rem); z-index:20; width:max-content; max-width:min(16rem,70vw); padding:var(--s2) var(--s3); border-radius:var(--r-button); background:var(--ink); color:var(--bg); font:400 .8125rem/1.4 'Hanken Grotesk',sans-serif; letter-spacing:0; text-transform:none; text-align:left; white-space:normal; visibility:hidden; pointer-events:none; }
 .tip:hover::after, .tip:focus::after { visibility:visible; }
+
+/* flash messages with moving icons */
+.flash { display:flex; align-items:center; gap:var(--s3); --tone:var(--accent); border-left:3px solid var(--tone); }
+.flash.success { --tone:#30a46c; }
+.flash.error { --tone:#d1434b; }
+.flash.inline { position:static; margin-top:var(--s3); padding:var(--s3); background:color-mix(in srgb,var(--tone) 9%,transparent); border-radius:var(--r-button); }
+.flash b, .flash small { display:block; }
+.flash b { font-weight:600; }
+.flash small { color:var(--muted); font-size:.875rem; }
+.flash svg { flex:none; width:1.75rem; height:1.75rem; fill:none; stroke:var(--tone); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.flash.saving svg { animation:spin .8s linear infinite; }
+.flash.saving circle { stroke-dasharray:44 63; }
+.flash.success circle, .flash.error circle { stroke-dasharray:63; stroke-dashoffset:63; animation:draw .45s ease-out forwards; }
+.flash path { stroke-dasharray:24; stroke-dashoffset:24; animation:draw .3s .35s ease-out forwards; }
+.flash.error svg { animation:shake .4s .5s; }
+@keyframes draw { to { stroke-dashoffset:0; } }
+@keyframes shake { 25% { transform:translateX(-3px); } 50% { transform:translateX(3px); } 75% { transform:translateX(-2px); } }
+@media (prefers-reduced-motion:reduce) { .flash svg, .flash circle, .flash path { animation:none !important; stroke-dashoffset:0 !important; } }

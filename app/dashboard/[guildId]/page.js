@@ -1,3 +1,4 @@
+import Flash from '../../../components/Flash';
 import InfoTip from '../../../components/InfoTip';
 import Submit from '../../../components/Submit';
 import { redirect } from 'next/navigation';
@@ -49,7 +50,7 @@ export default async function Overview({ params, searchParams }) {
           <Submit className="button">Save prefix</Submit>
           <Submit className="button ghost" name="reset" value="1">Reset to !</Submit>
         </p>
-        {MESSAGES[status] && <p role="status">{MESSAGES[status]}</p>}
+        {MESSAGES[status] && <div role="status"><Flash inline kind={status === 'saved' ? 'success' : 'error'} text={MESSAGES[status]} /></div>}
       </form>
       <h2>Command categories<InfoTip text="Turning a category off disables all of its commands." /></h2>
       <CategoryCards key={guildId} guild={guildId} counts={counts} off={state.off ?? null} />

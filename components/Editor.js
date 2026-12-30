@@ -1,5 +1,6 @@
 'use client';
 import Submit from './Submit';
+import Flash, { kindOf } from './Flash';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { send } from '../lib/actions';
@@ -16,14 +17,16 @@ export function Waiting({ sent, notice }) {
 
   useEffect(() => {
     if (!sent) return;
-    setMessage(notice ?? 'Saving…');
+    setMessage(notice ?? 'saving');
     // success flashes for 2s; refusals stay longer so they can be read
     const ms = !notice ? 20000 : notice === 'Done.' ? 2000 : 6000;
     const timer = setTimeout(() => setMessage(''), ms);
     return () => clearTimeout(timer);
   }, [sent, notice]);
 
-  return <div role="status">{message && <p className="flash">{message}</p>}</div>;
+  return <div role="status">{message && (message === 'saving'
+    ? <Flash kind="saving" text="Sending your change to Flipsy." />
+    : <Flash kind={kindOf(message)} text={message === 'Done.' ? 'Flipsy applied your change.' : message} />)}</div>;
 }
 
 export function Form({ guild, type, label, remove, children }) {
