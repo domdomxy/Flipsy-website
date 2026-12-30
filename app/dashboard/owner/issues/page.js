@@ -1,28 +1,32 @@
-import ShotGallery from '../../../../components/ShotGallery';
-import { removeIssue } from '../../../../lib/issues';
+import InfoTip from '../../../../components/InfoTip';
+import OwnerTable from '../../../../components/OwnerTable';
+import { notFound } from 'next/navigation';
+import { STATUS, shortId } from '../../../../lib/issueStatus';
 import { botOwner } from '../../../../lib/owner';
 import { redis } from '../../../../lib/redis';
 
 export const metadata = { title: 'Website issues' };
 
 export default async function Page() {
-  if (!(await botOwner())) return <p>Only the bot owner can see this page.</p>;
+  if (!(await botOwner())) notFound();
   const issues = ((await redis('LRANGE', 'siteissues', 0, -1)) ?? []).map((raw) => JSON.parse(raw));
-  const images = await Promise.all(issues.map((i) => redis('GET', `issueimg:${i.id}`)));
+  const rows = issues.map((i) => {
+    const [label, tone] = STATUS[i.status ?? 'open'];
+    return {
+      key: i.id,
+      href: `/dashboard/owner/issues/${i.id}`,
+      tags: { status: i.status ?? 'open' },
+      find: [shortId(i.id), i.page, i.text, i.name, i.by].join(' '),
+      cells: [{ text: shortId(i.id), time: Math.floor(i.at / 1000) }, { text: i.page || 'No page given', sub: i.text }, { text: i.name, sub: i.by }, { text: label, tone }],
+      actions: [],
+    };
+  });
   return (
     <>
-      <h1>Website issues</h1>
-      {issues.length === 0 && <p>No website problems reported.</p>}
-      {issues.map((i, n) => (
-        <article key={i.id} className="card issuecard">
-          <b>{i.page || 'No page given'}</b>
-          <p>{i.text}</p>
-          {images[n] && <ShotGallery shots={JSON.parse(images[n])} />}
-          <small>{i.name} ({i.by}), {new Date(i.at).toLocaleDateString('en-GB', { dateStyle: 'medium' })}</small>
-          {i.device && <small>{i.device}</small>}
-          <form action={removeIssue}><input type="hidden" name="id" value={i.id} /><button className="button ghost">Delete</button></form>
-        </article>
-      ))}
+      <h1>Website issues<InfoTip text="Problems sent from the Report a website problem page." /></h1>
+      <p>Open an issue to see its details.</p>
+      <OwnerTable empty="No website problems reported." noun="issue" columns={['Issue', 'Page', 'Reporter', 'Status']} rows={rows}
+        filters={[{ key: 'status', label: 'Status', options: [['open', 'Open'], ['review', 'In review'], ['fixed', 'Fixed'], ['dismissed', 'Dismissed']] }]} />
     </>
   );
 }

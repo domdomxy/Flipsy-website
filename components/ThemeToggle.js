@@ -1,8 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Monitor, Sun, Moon, Candy, Trees } from 'lucide-react';
+import { Monitor, Sun, Moon, Candy, Trees, Droplet } from 'lucide-react';
 
-const THEMES = [['system', Monitor], ['light', Sun], ['dark', Moon], ['candy', Candy], ['forest', Trees]];
+const THEMES = [['system', Monitor], ['light', Sun], ['dark', Moon], ['candy', Candy], ['forest', Trees], ['azure', Droplet]];
 
 export default function ThemeToggle() {
   const [index, setIndex] = useState(0);

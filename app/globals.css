@@ -811,3 +811,21 @@ main.issue { max-width:none; min-height:70vh; padding:var(--s6) clamp(var(--s3),
 .table td span.secondary:not(.when), .table td span.primary.wrap { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
 /* phone drawer: the links scroll between the server picker and the account menu */
 @media (max-width:45rem) { .shell > aside[data-open] .navscroll { flex:1 0 8rem; overflow-y:auto; } }
+/* azure: pale blue page, white cards, deep blue actions */
+:root[data-theme="azure"] { color-scheme:light; --bg:#eef4fc; --panel:#fff; --ink:#1b1f27; --accent:#0b5cbe; --on:#fff; }
+:root[data-theme="azure"] .shell { --card:#fff; }
+/* the icon is swapped on click; keeping the button as the click target stops the account menu closing */
+.theme svg { pointer-events:none; }
+/* screenshot viewer */
+.viewer { width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:var(--s3); border:0; border-radius:0; background:#0b0d10f2; color:#fff; }
+.viewer[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:var(--s3); }
+.viewer header, .viewer nav { display:flex; align-items:center; justify-content:center; gap:var(--s2); max-width:none; margin:0; padding:0; }
+.viewer header span { margin-right:auto; }
+.viewer figure { position:relative; display:grid; grid-template-rows:minmax(0,1fr); place-items:center; min-height:0; margin:0; }
+.viewer figure img { display:block; width:100%; height:100%; min-height:0; object-fit:contain; }
+.viewer :is(header a, header button, figure button) { display:grid; place-items:center; width:2.75rem; height:2.75rem; padding:0; border:0; border-radius:50%; background:#ffffff1f; color:#fff; cursor:pointer; }
+.viewer figure button { position:absolute; top:calc(50% - 1.375rem); left:0; background:#000a; }
+.viewer figure button.after { left:auto; right:0; }
+.viewer nav button { width:4.5rem; height:3rem; padding:0; border:2px solid transparent; border-radius:.5rem; background:none; opacity:.5; cursor:pointer; overflow:hidden; }
+.viewer nav button[aria-current="true"] { border-color:#fff; opacity:1; }
+.viewer nav img { width:100%; height:100%; object-fit:cover; }

@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download, X } from 'lucide-react';
 
 // Even tiles; a click opens the full picture, and the arrow keys move between them
 export default function ShotGallery({ shots }) {
@@ -19,17 +19,30 @@ export default function ShotGallery({ shots }) {
           </button>
         ))}
       </div>
-      {/* Escape closes it natively; so does a click outside the picture */}
+      {/* Escape closes it natively */}
       <dialog ref={dialog} className="viewer" aria-label="Screenshot viewer" onClose={() => setOpen(null)}
-        onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
         onKeyDown={(e) => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); }}>
-        {open !== null && <img src={shots[open]} alt={`Screenshot ${open + 1}`} />}
-        <div>
-          {shots.length > 1 && <button type="button" onClick={() => step(-1)} aria-label="Previous screenshot"><ChevronLeft size={20} /></button>}
-          <span>{(open ?? 0) + 1} of {shots.length}</span>
-          {shots.length > 1 && <button type="button" onClick={() => step(1)} aria-label="Next screenshot"><ChevronRight size={20} /></button>}
-          <button type="button" className="close" onClick={() => dialog.current.close()} aria-label="Close"><X size={20} /></button>
-        </div>
+        {open !== null && (
+          <>
+            <header>
+              <span>Screenshot {open + 1} of {shots.length}</span>
+              <a href={shots[open]} download={`screenshot-${open + 1}.jpg`} aria-label="Download screenshot"><Download size={20} /></a>
+              <button type="button" onClick={() => dialog.current.close()} aria-label="Close"><X size={20} /></button>
+            </header>
+            <figure>
+              <img src={shots[open]} alt={`Screenshot ${open + 1}`} />
+              {shots.length > 1 && <>
+                <button type="button" onClick={() => step(-1)} aria-label="Previous screenshot"><ChevronLeft size={22} /></button>
+                <button type="button" className="after" onClick={() => step(1)} aria-label="Next screenshot"><ChevronRight size={22} /></button>
+              </>}
+            </figure>
+            <nav aria-label="All screenshots">
+              {shots.length > 1 && shots.map((s, i) => (
+                <button key={i} type="button" aria-current={i === open} aria-label={`Screenshot ${i + 1}`} onClick={() => setOpen(i)}><img src={s} alt="" /></button>
+              ))}
+            </nav>
+          </>
+        )}
       </dialog>
     </>
   );
