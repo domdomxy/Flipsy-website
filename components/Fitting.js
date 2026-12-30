@@ -61,7 +61,7 @@ export default function Fitting({ guildId, items, mine, kinds }) {
         {status && <p role="status">{status}</p>}
       </div>
       {away && !closed && image && (
-        <div className="floating">
+        <div className={`floating${board ? ' tall' : ''}`}>
           <img src={image} alt="Preview of your card" />
           <button type="button" aria-label="Close preview" onClick={() => setClosed(true)}>×</button>
         </div>

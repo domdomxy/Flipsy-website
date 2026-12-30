@@ -750,3 +750,9 @@ body:has(.blocked) .bar a.button { display:none; }
 .modepick { display:flex; gap:.25rem; padding:.25rem; border:1px solid var(--line); border-radius:.625rem; }
 .modepick button { flex:1; min-height:2.25rem; border:0; border-radius:.375rem; background:none; color:var(--ink); font:inherit; cursor:pointer; }
 .modepick button[aria-pressed="true"] { background:var(--accent); color:var(--on); }
+
+/* Larger try-on preview */
+.mock { max-width:56rem; }
+.floating { width:min(34rem,85vw); }
+.floating.tall { width:min(30rem,85vw); }
+.floating img { max-height:calc(78vh / .9); }

@@ -34,7 +34,7 @@ const CARDS = [
 
 export default function Home() {
   return (
-    <main>
+    <main className="home">
       <header className="home-hero">
         <div>
         <h1>One bot.<br />Every corner of your server.</h1>
@@ -43,10 +43,10 @@ export default function Home() {
           <a className="button" href={invite()}>Add to Discord</a>
           <a className="button ghost" href="/dashboard">Open dashboard</a>
         </div>
-        <LiveStats />
         </div>
         <Demo />
       </header>
+      <LiveStats commands={commands.length} />
       <h2 id="features">What Flipsy does</h2>
       <div className="bento">
         {CARDS.map(([title, text, sample, size]) => (
@@ -70,10 +70,14 @@ export default function Home() {
           {SHOW.map(([name, url]) => <li key={name}><a href={url} target="_blank" rel="noreferrer"><b>{name}</b><small>{new URL(url).hostname.replace('www.', '')}</small></a></li>)}
         </ul>
       </section>
+      <section className="faq">
       <h2>Questions</h2>
+      <div>
       <details><summary>What prefix does Flipsy use?</summary><p>The examples use !, and administrators can change it.</p></details>
       <details><summary>Who can use the dashboard?</summary><p>Administrators manage a server’s settings. Members can see their own profile, backgrounds and the command list.</p></details>
       <details><summary>Where are all the commands?</summary><p>See the <a href="/commands">list of {commands.length} commands</a>.</p></details>
+      </div>
+      </section>
       <section className="cta">
         <h2>Bring Flipsy to your server</h2>
         <a className="button" href={invite()}>Add to Discord</a>

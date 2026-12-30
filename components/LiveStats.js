@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 
-export default function LiveStats() {
+export default function LiveStats({ commands }) {
   const [stats, setStats] = useState(null);
   useEffect(() => {
     const load = () => fetch('/api/stats').then((r) => (r.ok ? r.json() : null)).then((s) => s && setStats(s)).catch(() => {});
@@ -11,11 +11,13 @@ export default function LiveStats() {
   }, []);
 
   // Dashes until the bot has reported real numbers
-  const n = (value) => <b>{value?.toLocaleString('en-US') ?? '–'}</b>;
+  const rows = [['Members served', stats?.members], ['Servers', stats?.servers], ['Commands', commands]];
   return (
-    <p className="live" data-ready={!!stats}>
-      <i aria-hidden="true" />
-      <span>Serving {n(stats?.members)} members in {n(stats?.servers)} {stats?.servers === 1 ? 'server' : 'servers'}</span>
-    </p>
+    <section className="live" data-ready={!!stats} aria-label="Flipsy in numbers">
+      <p><i aria-hidden="true" />{stats ? 'Live from Flipsy' : 'Waiting for Flipsy'}</p>
+      <dl>
+        {rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value?.toLocaleString('en-US') ?? '–'}</dd></div>)}
+      </dl>
+    </section>
   );
 }

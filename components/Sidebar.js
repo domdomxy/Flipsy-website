@@ -25,6 +25,8 @@ export default function Sidebar({ user, servers, owner, moderator }) {
   const parts = path.split('/');
   const member = parts[2] === 'member';
   const id = member ? parts[3] : parts[2];
+  // help and owner pages stay on the server list, away from a server's own menu
+  const inServer = /^\d+$/.test(id ?? '');
   const current = servers.find((s) => s.id === id);
   const name = user.global_name || user.username;
   const avatar = user.avatar && `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`;
@@ -82,7 +84,7 @@ export default function Sidebar({ user, servers, owner, moderator }) {
 
       <div className="navscroll">
       <nav className="sidenav">
-        {[...links, { heading: 'Help' }, ['/dashboard/report', 'Report', Flag], ...(owner ? [{ heading: 'Bot owner' }, ['/dashboard/owner', 'All servers', Globe], ['/dashboard/owner/reports', 'Reports', Flag], ...blacklists]
+        {[...links, ...(inServer ? [] : [{ heading: 'Help' }, ['/dashboard/report', 'Report', Flag]]), ...(inServer ? [] : owner ? [{ heading: 'Bot owner' }, ['/dashboard/owner', 'All servers', Globe], ['/dashboard/owner/reports', 'Reports', Flag], ...blacklists]
           : moderator ? [{ heading: 'Moderator' }, ['/dashboard/owner/reports', 'Reports', Flag], ...blacklists] : [])].map((item) => {
           if (!Array.isArray(item)) return <p key={item.heading ?? item.sub} className={item.heading ? 'navhead' : 'navsub'}>{item.heading ?? item.sub}</p>;
           const [href, label, I, child] = item;

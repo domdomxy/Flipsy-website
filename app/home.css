@@ -5,13 +5,6 @@
 .manage span { color:var(--muted); }
 @media (max-width:45rem) { .manage li { grid-template-columns:1fr; gap:.25rem; } }
 
-/* Live numbers: one sentence with the figures set apart */
-.home-hero .live { display:flex; align-items:center; gap:.75rem; margin:1.5rem 0 0; padding:0; border:0; font-size:1rem; color:var(--muted); }
-.home-hero .live i { flex:none; width:.625rem; height:.625rem; border-radius:50%; background:var(--muted); }
-.home-hero .live[data-ready="true"] i { background:#30a46c; box-shadow:0 0 0 .25rem #30a46c33; }
-.home-hero .live span { line-height:2.25; }
-.home-hero .live b { display:inline-block; min-width:2.5ch; margin:0 .125rem; padding:.125rem .625rem; line-height:1.4; text-align:center; font-size:1.25rem; font-variant-numeric:tabular-nums; color:var(--ink); background:color-mix(in srgb,var(--accent) 16%,transparent); border-radius:.5rem; }
-
 /* The show behind the bot: text beside a plain link list */
 .show { display:grid; gap:1.5rem 3rem; margin:3rem 0; }
 .show h2 { margin-top:0; }
@@ -21,3 +14,42 @@
 .show a:hover b { text-decoration:underline; }
 .show small { color:var(--muted); }
 @media (min-width:48rem) { .show { grid-template-columns:1.2fr 1fr; align-items:start; } }
+
+/* The home page uses the whole screen */
+body:has(main.home) :is(.bar nav, footer), main.home { max-width:none; padding-inline:clamp(1.25rem,5vw,6rem); }
+main.home h2 { font-size:clamp(1.75rem,2.6vw,2.5rem); margin-top:5rem; }
+.home .home-hero { grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(2rem,5vw,6rem); min-height:34rem; padding-block:3rem; }
+.home .home-hero h1 { font-size:clamp(2.5rem,5vw,5rem); line-height:1.04; }
+
+/* Demo: a small Discord with the features as channels */
+.home .window { display:grid; grid-template-columns:12rem minmax(0,1fr); background:#2b2d31; box-shadow:0 2rem 4rem -2rem #0009; }
+.window .channels { display:flex; flex-direction:column; gap:.25rem; padding:1rem .5rem; color:#dbdee1; }
+.window .channels b { padding:0 .625rem .75rem; }
+.window .channels button { display:flex; gap:.5rem; padding:.5rem .625rem; border:0; border-radius:.375rem; background:none; color:#a5a8b0; font:inherit; text-align:left; cursor:pointer; }
+.window .channels button:hover { background:#35373c; color:#fff; }
+.window .channels button[aria-pressed="true"] { background:#404249; color:#fff; }
+.home .window .preview { display:flex; flex-direction:column; }
+.home .window .messages { flex:1; display:flex; flex-direction:column; min-height:24rem; }
+.home .window .card-reply { max-width:24rem; margin:.5rem 0 0; padding:.625rem .875rem; border-left:4px solid #5865f2; border-radius:4px; background:#2b2d31; }
+.card-reply div { display:flex; justify-content:space-between; gap:1rem; padding:.25rem 0; }
+.card-reply dt { color:#a5a8b0; } .card-reply dd { margin:0; font-weight:600; }
+.home .window .composer { margin:auto 0 0; padding:.75rem 1rem; border-radius:.5rem; background:#383a40; color:#949ba4; }
+
+/* Live numbers across the page */
+.live { display:grid; gap:1rem; padding:1.5rem 0; border-block:1px solid var(--line); }
+.live p { display:flex; align-items:center; gap:.625rem; margin:0; color:var(--muted); }
+.live i { width:.625rem; height:.625rem; border-radius:50%; background:var(--muted); }
+.live[data-ready="true"] i { background:#30a46c; box-shadow:0 0 0 .25rem #30a46c33; }
+.live dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:0; }
+.live dl div { display:flex; flex-direction:column-reverse; }
+.live dd { margin:0; font-size:clamp(2.25rem,5vw,4.5rem); font-weight:600; line-height:1.1; font-variant-numeric:tabular-nums; }
+.live dt { color:var(--muted); }
+
+.faq { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:0 3rem; }
+.home .cta { margin-top:5rem; padding-block:5rem; }
+@media (max-width:60rem) { .home .home-hero, .faq { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:40rem) {
+  .home .window { grid-template-columns:minmax(0,1fr); }
+  .window .channels { flex-direction:row; overflow-x:auto; } .window .channels b { display:none; }
+  .live dl { gap:.5rem; }
+}
