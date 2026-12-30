@@ -131,7 +131,7 @@ body:has(.shell) .bar, body:has(.shell) footer { display:none; }
 @media (prefers-color-scheme:dark) { :root:not([data-theme]) { --bg:#121317; --panel:#1a1c22; --ink:#e3e5ea; --accent:#a5acf3; --on:#15161c; --shadow:none; } }
 :root[data-theme="dark"] { --bg:#121317; --panel:#1a1c22; --ink:#e3e5ea; --accent:#a5acf3; --on:#15161c; --shadow:none; }
 :root[data-theme="candy"] { --bg:#fbf5f8; --ink:#3b2430; --accent:#a83a69; }
-:root[data-theme="forest"] { --bg:#121a17; --panel:#19231f; --ink:#dfe8e3; --accent:#93cba8; --on:#121a17; --shadow:none; }
+:root[data-theme="forest"] { --bg:#24362e; --panel:#2e433a; --ink:#f0f7f3; --accent:#a9e0bf; --on:#16261f; --shadow:none; }
 :root { --line:color-mix(in srgb,var(--ink) 9%,transparent); --muted:color-mix(in srgb,var(--ink) 68%,var(--bg)); }
 
 /* lighter type and shadows */
