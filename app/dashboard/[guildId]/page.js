@@ -6,6 +6,7 @@ import CategoryCards from '../../../components/CategoryCards';
 import { adminGuild } from '../../../lib/discord';
 import { redis } from '../../../lib/redis';
 import commands from '../../../data/commands.json';
+import { SLASH_COMMANDS } from '../../../lib/counts';
 
 async function save(formData) {
   'use server';
@@ -32,13 +33,13 @@ export default async function Overview({ params, searchParams }) {
   const state = JSON.parse((await redis('GET', `state:${guildId}`)) ?? '{}');
   const counts = {};
   for (const c of commands) counts[c.category] = (counts[c.category] ?? 0) + 1;
-  const stats = [['Members', guild.approximate_member_count ?? 'Unknown'], ['Prefix', prefix], ['Commands', commands.length]];
+  const stats = [['Members', guild.approximate_member_count ?? 'Unknown'], ['Prefix', prefix], ['Prefix commands', commands.length], ['Slash commands', SLASH_COMMANDS]];
 
   return (
     <>
       <section className="banner">
         {guild.icon && <img src={`https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png?size=128`} alt="" />}
-        <div><h1>{guild.name}</h1><p>Manage Flipsy in this server.</p></div>
+        <div><h1>{guild.name}</h1><p>Manage Flipsy in this server. Most commands work with the prefix or a slash.</p></div>
         <dl>{stats.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </section>
       <h2>Command prefix<InfoTip text="What members type before a text command. Slash commands don’t need it." /></h2>

@@ -32,11 +32,13 @@ export default async function Page({ params, searchParams }) {
     <>
       <h1>Reminders</h1>
       <Waiting sent={sent} notice={notice} />
+      <div className="remindgrid">
+      <section>
       <h2>New reminder<InfoTip text="Flipsy sends your text once, after the time you choose." /></h2>
       <form action={remind} className="card editor">
         {hidden('reminder_add')}
-        <label>In<input name="duration" placeholder="10m, 2h or 3d" required maxLength={20} /></label>
         <label>Remind me to<input name="text" required maxLength={500} /></label>
+        <label>In<input name="duration" placeholder="10m, 2h or 3d" required maxLength={20} /></label>
         <label>Send it
           <select name="where">
             <option value="dm">By direct message</option>
@@ -45,8 +47,10 @@ export default async function Page({ params, searchParams }) {
         </label>
         <p className="actions"><Submit className="button">Set reminder</Submit></p>
       </form>
+      </section>
+      <section>
       <h2>Your reminders</h2>
-      {mine.personal.length === 0 && <p>Nothing is waiting.</p>}
+      {mine.personal.length === 0 && <p className="card">Nothing is waiting.</p>}
       {mine.personal.map((r) => (
         <form key={r.id} action={remind} className="card reminder">
           {hidden('reminder_remove')}
@@ -55,8 +59,11 @@ export default async function Page({ params, searchParams }) {
           <Submit className="button ghost danger">Cancel</Submit>
         </form>
       ))}
+      </section>
+      </div>
       <h2>Game reminders<InfoTip text="Sent when a game command is ready to use again." /></h2>
       <p>Flipsy tells you when a cooldown ends. These apply in every server.</p>
+      <div className="gamegrid">
       {GAMES.map(([key, name, how]) => {
         const on = !mine.off.includes(key);
         return (
@@ -69,6 +76,7 @@ export default async function Page({ params, searchParams }) {
           </form>
         );
       })}
+      </div>
     </>
   );
 }

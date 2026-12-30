@@ -40,7 +40,7 @@ main.home h2 { font-size:clamp(1.75rem,2.6vw,2.5rem); margin-top:5rem; }
 .live p { display:flex; align-items:center; gap:.625rem; margin:0; color:var(--muted); }
 .live i { width:.625rem; height:.625rem; border-radius:50%; background:var(--muted); }
 .live[data-ready="true"] i { background:#30a46c; box-shadow:0 0 0 .25rem #30a46c33; }
-.live dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:0; }
+.live dl { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin:0; }
 .live dl div { display:flex; flex-direction:column-reverse; }
 .live dd { margin:0; font-size:clamp(2.25rem,5vw,4.5rem); font-weight:600; line-height:1.1; font-variant-numeric:tabular-nums; }
 .live dt { color:var(--muted); }
@@ -66,3 +66,4 @@ main.home .faq details[open] { border-color:color-mix(in srgb,var(--accent) 45%,
   .window .channels { flex-direction:row; overflow-x:auto; } .window .channels b { display:none; }
   .live dl { gap:.5rem; }
 }
+@media (max-width:40rem) { .live dl { grid-template-columns:repeat(2,minmax(0,1fr)); } }

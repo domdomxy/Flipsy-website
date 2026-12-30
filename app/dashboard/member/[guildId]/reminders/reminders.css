@@ -4,3 +4,14 @@
 .reminder small { color:var(--muted); font-weight:400; }
 .shell .reminder.card { padding:.75rem 1.5rem; }
 .editor label { display:grid; gap:.25rem; }
+
+/* Wide screens: form beside the waiting list, games in a row underneath */
+.remindgrid { display:grid; column-gap:var(--s5); align-items:start; }
+.remindgrid > section { display:flex; flex-direction:column; min-width:0; }
+.shell .remindgrid .card { max-width:none; }
+.shell .remindgrid .editor.card { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:0; }
+.remindgrid .editor > label:first-of-type { grid-column:1 / -1; }
+.gamegrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:var(--s3); }
+.shell .gamegrid .card { max-width:none; margin:0; }
+@media (min-width:75rem) { .remindgrid { grid-template-columns:minmax(0,3fr) minmax(0,2fr); } }
+@media (max-width:40rem) { .shell .remindgrid .editor.card { grid-template-columns:minmax(0,1fr); } }
