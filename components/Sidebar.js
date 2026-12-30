@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutGrid, Bell, CircleUser, Globe, Flag, ScrollText, ShieldAlert, UserX, Image, Trophy, Terminal, Server, ChevronsUpDown, Hand, DoorOpen, Mail, Tag, Zap, Ticket, LogOut, Menu, X } from 'lucide-react';
+import { LayoutGrid, Bell, CircleUser, Globe, Flag, ScrollText, ShieldAlert, UserX, Image, Trophy, Terminal, Server, ChevronsUpDown, Bug, Hand, DoorOpen, Mail, Tag, Zap, Ticket, LogOut, Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 function Icon({ src, name }) {
@@ -14,6 +14,14 @@ export default function Sidebar({ user, servers, owner, moderator }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
+  // while the drawer is open the page behind it stays still, and Escape closes it
+  useEffect(() => {
+    if (!open) return;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); };
+  }, [open]);
   // Tickets starts closed unless you are already on one of its pages
   const [tickets, setTickets] = useState(path.includes('/tickets'));
   const [mini, setMini] = useState(false);
@@ -54,13 +62,23 @@ export default function Sidebar({ user, servers, owner, moderator }) {
   }, []);
 
   return (
-    <aside data-open={open} data-mini={mini}>
+    <>
+    <header className="mobilebar">
+      <button type="button" className="theme burger" aria-expanded={open} aria-controls="sidebar" aria-label="Open menu" onClick={() => setOpen(true)}><Menu size={20} /></button>
+      <Link href="/"><img src="/logo.png" alt="" className="avatar" />Flipsy</Link>
+    </header>
+    {open && <div className="scrim" onClick={() => setOpen(false)} />}
+    <aside id="sidebar" data-open={open} data-mini={mini} onClick={(e) => { if (e.target.closest('a')) setOpen(false); }}>
       <div className="edge">
         <button type="button" aria-label={mini ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!mini} onClick={() => collapse(!mini)}>{mini ? '›' : '‹'}</button>
       </div>
       <div className="topbar">
-      <Link href="/" className="brand"><img src="/logo.png" alt="" className="avatar" />Flipsy Bot</Link>
-        <button type="button" className="theme burger" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
+        <Link href="/" className="brand" aria-label="Flipsy home">
+          <span className="cover" />
+          <img src="/logo.png" alt="" className="avatar" />
+          <span className="who"><b>Flipsy</b><small>Dashboard</small></span>
+        </Link>
+        <button type="button" className="theme burger" aria-label="Close menu" onClick={() => setOpen(false)}><X size={20} /></button>
       </div>
 
       {/* key closes the menu after navigating */}
@@ -84,7 +102,7 @@ export default function Sidebar({ user, servers, owner, moderator }) {
 
       <div className="navscroll">
       <nav className="sidenav">
-        {[...links, ...(inServer ? [] : [{ heading: 'Help' }, ['/dashboard/report', 'Report', Flag]]), ...(inServer ? [] : owner ? [{ heading: 'Bot owner' }, ['/dashboard/owner', 'All servers', Globe], ['/dashboard/owner/reports', 'Reports', Flag], ...blacklists]
+        {[...links, ...(inServer ? [] : [{ heading: 'Help' }, ['/dashboard/report', 'Report', Flag]]), ...(inServer ? [] : owner ? [{ heading: 'Bot owner' }, ['/dashboard/owner', 'All servers', Globe], ['/dashboard/owner/reports', 'Reports', Flag], ['/dashboard/owner/issues', 'Website issues', Bug], ...blacklists]
           : moderator ? [{ heading: 'Moderator' }, ['/dashboard/owner/reports', 'Reports', Flag], ...blacklists] : [])].map((item) => {
           if (!Array.isArray(item)) return <p key={item.heading ?? item.sub} className={item.heading ? 'navhead' : 'navsub'}>{item.heading ?? item.sub}</p>;
           const [href, label, I, child] = item;
@@ -109,5 +127,6 @@ export default function Sidebar({ user, servers, owner, moderator }) {
         </div>
       </details>
     </aside>
+    </>
   );
 }

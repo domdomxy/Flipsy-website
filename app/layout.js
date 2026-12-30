@@ -38,6 +38,7 @@ export default async function RootLayout({ children }) {
           <a href="/commands">Commands</a>
           <a href="/dashboard">Dashboard</a>
           <a href="https://github.com/domdomxy/Flipsy">GitHub</a>
+          <a href="/report-issue">Report a website problem</a>
         </footer>
       </body>
     </html>

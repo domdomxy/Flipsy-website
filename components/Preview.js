@@ -15,7 +15,7 @@ export function Message({ name = 'Flipsy', bot = true, children }) {
   return (
     <div className="message">
       {bot ? <img src="/logo.png" alt="" className="avatar" /> : <span className="avatar">{name[0].toUpperCase()}</span>}
-      <div><b>{name}</b> {bot && <em>APP</em>} <time>Today at 12:00</time>{children}</div>
+      <div><b>{name}</b> {bot && <em className="apptag">APP</em>} <time>Today at 12:00</time>{children}</div>
     </div>
   );
 }
@@ -25,11 +25,11 @@ export function TagBody({ tag, embed = !!tag.title || Object.keys(tag.options ??
   o.footericon ??= o.footer_icon;
   const link = (key) => (o[key]?.startsWith('https://') ? o[key] : null);
   if (!embed) return <p>{tag.content ? <Filled text={tag.content} only={only} /> : <i>Nothing to preview yet. Type a message.</i>}</p>;
-  const fill = (text, plain) => <Filled text={text} only={only} plain={plain} />;
+  const fill = (text, plain, raw) => <Filled text={text} only={only} plain={plain} raw={raw} />;
   return (
     <div className="embed" style={{ borderColor: `#${(o.color || '4f56c4').replace('#', '')}` }}>
       {link('thumbnail') && <img className="thumb" src={link('thumbnail')} alt="" />}
-      {(o.author || link('authoricon')) && <small>{link('authoricon') && <img className="icon" src={link('authoricon')} alt="" />}{fill(o.author, true)}</small>}
+      {(o.author || link('authoricon')) && <small>{link('authoricon') && <img className="icon" src={link('authoricon')} alt="" />}{fill(o.author, true, true)}</small>}
       {tag.title && <b>{link('url') ? <a href={link('url')} target="_blank" rel="noreferrer">{fill(tag.title, true)}</a> : fill(tag.title, true)}</b>}
       <p>{fill(tag.content)}</p>
       {o.fields?.length > 0 && (
@@ -38,7 +38,7 @@ export function TagBody({ tag, embed = !!tag.title || Object.keys(tag.options ??
         </div>
       )}
       {link('image') && <img className="picture" src={link('image')} alt="" />}
-      {(o.footer || link('footericon')) && <small>{link('footericon') && <img className="icon" src={link('footericon')} alt="" />}{fill(o.footer, true)}</small>}
+      {(o.footer || link('footericon')) && <small>{link('footericon') && <img className="icon" src={link('footericon')} alt="" />}{fill(o.footer, true, true)}</small>}
     </div>
   );
 }
