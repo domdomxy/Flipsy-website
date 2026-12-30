@@ -6,7 +6,7 @@ import LocalTime from '../../../../../components/LocalTime';
 import Party from '../../../../../components/Party';
 import ShotGallery from '../../../../../components/ShotGallery';
 import { issueDo } from '../../../../../lib/issues';
-import { STATUS, shortId } from '../../../../../lib/issueStatus';
+import { MOVES, STATUS, shortId } from '../../../../../lib/issueStatus';
 import { botOwner } from '../../../../../lib/owner';
 import { redis } from '../../../../../lib/redis';
 
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }) {
 
 export default async function Page({ params, searchParams }) {
   const { id } = await params;
-  const { done } = await searchParams;
+  const { done, short } = await searchParams;
   if (!(await botOwner())) notFound();
   const issues = ((await redis('LRANGE', 'siteissues', 0, -1)) ?? []).map((raw) => JSON.parse(raw));
   const issue = issues.find((i) => i.id === id);
@@ -29,6 +29,7 @@ export default async function Page({ params, searchParams }) {
     <>
       <Link className="backlink" href="/dashboard/owner/issues">Back to website issues</Link>
       {done && <Toast key={done} text="Issue updated." clear={['done']} />}
+      {short && <Toast key={short} kind="error" text="Write a note of at least 3 characters." clear={['short']} />}
       <h1>{shortId(id)} <span className={`badge ${tone}`}>{label}</span><InfoTip text="Open: not looked at yet. In review: being worked on. Fixed or dismissed: closed." /></h1>
       <div className="ticket reportview">
         <article>
@@ -39,16 +40,18 @@ export default async function Page({ params, searchParams }) {
           <form action={issueDo} className="decide">
             {/* not name="id": that hides the form's own id and the clicked button's value gets lost */}
             <input type="hidden" name="issue" value={id} />
-            <label>Your note
-              <textarea name="note" rows={3} maxLength={500} defaultValue={issue.note} />
-              <small>Only you can see this.</small>
+            {issue.note && <p className="lastnote"><span>Last note</span>{issue.note}</p>}
+            {/* a fresh, empty box after every change of status */}
+            <label key={status}>Your note
+              <textarea name="note" rows={3} required minLength={3} maxLength={500} />
+              <small>Required to change the status. Only you can see this.</small>
             </label>
             <div>
-              <button className="button" name="do" value="fixed">Mark as fixed</button>
-              <button className="button ghost" name="do" value="dismissed">Dismiss issue</button>
-              {status !== 'open' && <button className="button ghost" name="do" value="open">Reopen</button>}
-              <button className="button ghost danger" name="do" value="delete">Delete issue</button>
-              {status === 'open' && <button className="button ghost reviewstart" name="do" value="review">Start review</button>}
+              {MOVES[status].includes('fixed') && <button className="button" name="do" value="fixed">Mark as fixed</button>}
+              {MOVES[status].includes('dismissed') && <button className="button ghost" name="do" value="dismissed">Dismiss issue</button>}
+              {MOVES[status].includes('open') && <button className="button" name="do" value="open">Reopen</button>}
+              <button className="button ghost danger" name="do" value="delete" formNoValidate>Delete issue</button>
+              {MOVES[status].includes('review') && <button className="button ghost reviewstart" name="do" value="review">Start review</button>}
             </div>
           </form>
         </article>
