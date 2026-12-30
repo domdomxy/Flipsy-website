@@ -1,3 +1,4 @@
+import InfoTip from '../../../../components/InfoTip';
 import Link from 'next/link';
 import Screenshots from '../../../../components/Screenshots';
 import { sendReport } from '../../../../lib/actions';
@@ -18,7 +19,7 @@ export default async function Page({ searchParams }) {
       <form action={sendReport} className="reportform">
         <div className="reportfields">
         <fieldset className="segmented">
-          <legend>What are you reporting?</legend>
+          <legend>What are you reporting?<InfoTip text="To copy an ID, turn on Developer Mode in Discord, then right-click and choose Copy ID." /></legend>
           <label><input type="radio" name="kind" value="user" defaultChecked={type !== 'server'} />A user</label>
           <label><input type="radio" name="kind" value="server" defaultChecked={type === 'server'} />A server</label>
         </fieldset>

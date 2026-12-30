@@ -635,3 +635,15 @@ details.rowmenu:not(.menu):not(.card) { padding:0; border:0; }
 .shell .rowmenu > div a:hover, .shell .rowmenu > div .button.ghost:hover { background:color-mix(in srgb,var(--ink) 7%,transparent); }
 .shell .rowmenu > div .button.ghost.danger { color:#d1434b; }
 .shell .rowmenu > div hr { width:100%; margin:.25rem 0; border:0; border-top:1px solid var(--line); }
+
+/* report text, next step and info tips */
+.ticket .reason.quote { padding:var(--s3); margin-bottom:var(--s4); background:var(--bg); border:1px solid var(--line); border-radius:var(--r-button); }
+.ticket .reason.quote.owner { border-color:color-mix(in srgb,var(--accent) 45%,transparent); }
+.ticket .shots { margin-bottom:var(--s4); }
+.next { padding:var(--s3); border-radius:var(--r-button); background:color-mix(in srgb,var(--accent) 10%,transparent); }
+.next p { margin:var(--s1) 0 0; }
+.cancelreport { margin-top:var(--s3); }
+.reviewstart { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3); margin:0; max-width:none; }
+.tip { position:relative; display:inline-flex; margin-left:var(--s2); vertical-align:middle; color:var(--muted); cursor:help; }
+.tip::after { content:attr(data-tip); position:absolute; left:-.5rem; top:calc(100% + .375rem); z-index:20; width:max-content; max-width:min(16rem,70vw); padding:var(--s2) var(--s3); border-radius:var(--r-button); background:var(--ink); color:var(--bg); font:400 .8125rem/1.4 'Hanken Grotesk',sans-serif; letter-spacing:0; text-transform:none; text-align:left; white-space:normal; visibility:hidden; pointer-events:none; }
+.tip:hover::after, .tip:focus::after { visibility:visible; }

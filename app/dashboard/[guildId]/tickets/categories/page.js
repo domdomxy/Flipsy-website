@@ -1,3 +1,4 @@
+import InfoTip from '../../../../../components/InfoTip';
 import { Waiting } from '../../../../../components/Editor';
 import DataTable from '../../../../../components/DataTable';
 import { load } from '../../../../../lib/state';
@@ -19,7 +20,7 @@ export default async function Page({ params, searchParams }) {
 
   return (
     <>
-      <h1>Categories</h1>
+      <h1>Categories<InfoTip text="The topics members pick from when they need help." /></h1>
       <p>Answers and ticket types members can pick from a panel.</p>
       <Waiting sent={sent} notice={notice} />
       {state ? <DataTable guild={g} noun="category" plural="categories" columns={['Category', 'Tickets', 'Answer shown']} rows={rows} newHref={`${base}/edit`} removeType="topic_delete" full={rows.length >= 25 && '25 of 25 categories used'} /> : <p>Waiting for Flipsy. Make sure the updated bot is running, then refresh.</p>}

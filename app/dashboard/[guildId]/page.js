@@ -1,3 +1,4 @@
+import InfoTip from '../../../components/InfoTip';
 import Submit from '../../../components/Submit';
 import { redirect } from 'next/navigation';
 import CategoryCards from '../../../components/CategoryCards';
@@ -39,7 +40,7 @@ export default async function Overview({ params, searchParams }) {
         <div><h1>{guild.name}</h1><p>Manage Flipsy in this server.</p></div>
         <dl>{stats.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </section>
-      <h2>Command prefix</h2>
+      <h2>Command prefix<InfoTip text="What members type before a text command. Slash commands don’t need it." /></h2>
       <form action={save} className="card editor">
         <input type="hidden" name="guild" value={guildId} />
         <label htmlFor="prefix">The characters that start Flipsy’s text commands.</label>
@@ -50,7 +51,7 @@ export default async function Overview({ params, searchParams }) {
         </p>
         {MESSAGES[status] && <p role="status">{MESSAGES[status]}</p>}
       </form>
-      <h2>Command categories</h2>
+      <h2>Command categories<InfoTip text="Turning a category off disables all of its commands." /></h2>
       <CategoryCards key={guildId} guild={guildId} counts={counts} off={state.off ?? null} />
     </>
   );

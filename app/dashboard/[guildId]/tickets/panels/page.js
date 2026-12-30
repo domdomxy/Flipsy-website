@@ -1,3 +1,4 @@
+import InfoTip from '../../../../../components/InfoTip';
 import { Waiting } from '../../../../../components/Editor';
 import DataTable from '../../../../../components/DataTable';
 import { load } from '../../../../../lib/state';
@@ -20,7 +21,7 @@ export default async function Page({ params, searchParams }) {
 
   return (
     <>
-      <h1>Panels</h1>
+      <h1>Panels<InfoTip text="A panel is the message members use to open a ticket." /></h1>
       <p>The messages members use to open a ticket. You can have up to three.</p>
       <Waiting sent={sent} notice={notice} />
       {state?.panels ? <DataTable guild={g} noun="panel" columns={['Panel', 'Channel', 'Button text', 'Status']} rows={rows} newHref={`${base}/edit`} removeType="panel_delete" full={rows.length >= 3 && '3 of 3 panels used'} /> : <p>Waiting for Flipsy. Make sure the updated bot is running, then refresh.</p>}

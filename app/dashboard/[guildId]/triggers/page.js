@@ -1,3 +1,4 @@
+import InfoTip from '../../../../components/InfoTip';
 import { Waiting } from '../../../../components/Editor';
 import DataTable from '../../../../components/DataTable';
 import { lastEdit } from '../../../../lib/history';
@@ -19,7 +20,7 @@ export default async function Page({ params, searchParams }) {
   }));
   return (
     <>
-      <h1>Triggers</h1>
+      <h1>Triggers<InfoTip text="Flipsy replies or reacts when a message contains your phrase." /></h1>
       <p>Automatic reactions and replies when someone says a phrase.</p>
       <Waiting sent={sent} notice={notice} />
       {state ? <DataTable guild={g} noun="trigger" columns={['When someone says', 'Flipsy does', 'Format', 'Author', 'Last edited']} rows={rows} newHref={`${base}/edit`} removeType="trigger_delete" /> : <p>Waiting for Flipsy. Make sure the bot is running, then refresh.</p>}

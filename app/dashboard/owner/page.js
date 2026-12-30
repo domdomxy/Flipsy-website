@@ -1,3 +1,4 @@
+import InfoTip from '../../../components/InfoTip';
 import { Waiting } from '../../../components/Editor';
 import OwnerTable from '../../../components/OwnerTable';
 import { day, openReports, ownerData } from '../../../lib/ownerData';
@@ -22,7 +23,7 @@ export default async function Page({ searchParams }) {
   });
   return (
     <>
-      <h1>All servers</h1>
+      <h1>All servers<InfoTip text="Use the three dots on a row to see reports, invite, leave or blacklist." /></h1>
       <p>Every server Flipsy is in.</p>
       <Waiting sent={sent} notice={notice} />
       {notice && <p className="card ownernote" role="status">{notice}</p>}

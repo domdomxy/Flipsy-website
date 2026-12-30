@@ -1,3 +1,4 @@
+import InfoTip from '../../../../../components/InfoTip';
 import { Waiting } from '../../../../../components/Editor';
 import Submit from '../../../../../components/Submit';
 import { discord } from '../../../../../lib/discord';
@@ -31,7 +32,7 @@ export default async function Page({ params, searchParams }) {
     <>
       <h1>Reminders</h1>
       <Waiting sent={sent} notice={notice} />
-      <h2>New reminder</h2>
+      <h2>New reminder<InfoTip text="Flipsy sends your text once, after the time you choose." /></h2>
       <form action={remind} className="card editor">
         {hidden('reminder_add')}
         <label>In<input name="duration" placeholder="10m, 2h or 3d" required maxLength={20} /></label>
@@ -54,7 +55,7 @@ export default async function Page({ params, searchParams }) {
           <Submit className="button ghost danger">Cancel</Submit>
         </form>
       ))}
-      <h2>Game reminders</h2>
+      <h2>Game reminders<InfoTip text="Sent when a game command is ready to use again." /></h2>
       <p>Flipsy tells you when a cooldown ends. These apply in every server.</p>
       {GAMES.map(([key, name, how]) => {
         const on = !mine.off.includes(key);

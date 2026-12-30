@@ -1,3 +1,4 @@
+import InfoTip from '../../../../components/InfoTip';
 import Link from 'next/link';
 import { Star, Trophy, TrendingUp, Wallet, ChevronRight } from 'lucide-react';
 import { coins } from '../../../../components/Coins';
@@ -49,7 +50,7 @@ export default async function Page({ params }) {
       {!mine ? <p>Flipsy hasn’t shared your information yet. Try again shortly.</p> : (
         <div className="facts">
           <section className="card">
-            <h2>Level progress</h2>
+            <h2>Level progress<InfoTip text="You earn XP by chatting. A full bar takes you to the next level." /></h2>
             {mine.rank ? (
               <>
                 <progress value={mine.rank.xp} max={mine.rank.needed} aria-label="XP towards the next level" />
@@ -58,19 +59,19 @@ export default async function Page({ params }) {
             ) : <p>Send a message in the server to earn your first XP.</p>}
           </section>
           <section className="card">
-            <h2>This week</h2>
+            <h2>This week<InfoTip text="XP you earned this week, compared with others here." /></h2>
             {mine.rank?.weeklyXp ? <p><b>{number(mine.rank.weeklyXp)} XP</b>, ranked #{mine.rank.weeklyPosition} in this server.</p> : <p>No XP yet this week.</p>}
           </section>
           {mine.daily && (
             <section className="card">
-              <h2>Daily bowl</h2>
+              <h2>Daily bowl<InfoTip text="A reward you can claim once a day." /></h2>
               <p><b>{wait(mine.daily.ready)}</b> Current streak: {mine.daily.streak}.</p>
               <p>Claim it with <code>{prefix}daily</code></p>
             </section>
           )}
           {items && (
             <section className="card">
-              <h2>Your collection</h2>
+              <h2>Your collection<InfoTip text="Backgrounds and frames you own, and the ones in use." /></h2>
               <ul className="collection">
                 {[['backgrounds', 'Rank background', 'rank'], ['frames', 'Frame', 'rank'], ['boards', 'Leaderboard', 'leaderboard']].map(([kind, label, page]) => (
                   <li key={kind}>

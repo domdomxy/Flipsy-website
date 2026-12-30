@@ -1,3 +1,4 @@
+import InfoTip from '../../../../../components/InfoTip';
 import Submit from '../../../../../components/Submit';
 import { notFound } from 'next/navigation';
 import { Waiting } from '../../../../../components/Editor';
@@ -44,7 +45,7 @@ export default async function Page({ params, searchParams }) {
           {section === 'logs' && (
             <>
               <section>
-                <h2>Channels</h2>
+                <h2>Channels<InfoTip text="Choose the channels these settings use." /></h2>
                 <p>Public channels get punishments without staff names. Private channels get everything else.</p>
                 {[0, 1, 2, 3, 4].map((i) => (
                   <div key={i} className="logrow">
