@@ -100,7 +100,7 @@ export default function CommandSwitches({ guild, prefix, commands, rules, readOn
       </div>
       <p role="status">{needle && (found.length ? `${found.length} ${found.length === 1 ? 'command' : 'commands'} found` : 'No command matches. Try another word.')}</p>
       {shown.map((category) => (
-        <section key={category} id={category} className="commandgroup">
+        <section key={category} id={category} className={readOnly ? 'commandgroup three' : 'commandgroup'}>
           <h2>{title(category)}</h2>
           <div>
             {found.filter((c) => c.category === category).map((c) => {

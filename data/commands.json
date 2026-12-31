@@ -795,28 +795,28 @@
   "slash": []
  },
  {
-  "name": "tz",
+  "name": "timezone",
   "category": "utility",
   "description": "Show a member's location, time zone and local time.",
   "usage": "[@member] | set <city> | remove | list",
   "permissions": "Everyone",
   "examples": [
-   "{prefix}tz @member",
-   "{prefix}tz set Tunis",
-   "{prefix}tz list"
+   "{prefix}timezone @member",
+   "{prefix}timezone set Tunis",
+   "{prefix}timezone list"
   ],
   "aliases": [
    "timezone"
   ]
  },
  {
-  "name": "tz set",
+  "name": "timezone set",
   "category": "utility",
   "description": "Set your location and time zone.",
   "usage": "<city or zone>",
   "permissions": "Everyone",
   "examples": [
-   "{prefix}tz set Paris, France"
+   "{prefix}timezone set Paris, France"
   ],
   "aliases": [],
   "slash": [
@@ -829,25 +829,25 @@
   ]
  },
  {
-  "name": "tz remove",
+  "name": "timezone remove",
   "category": "utility",
   "description": "Delete your saved location and time zone.",
   "usage": "",
   "permissions": "Everyone",
   "examples": [
-   "{prefix}tz remove"
+   "{prefix}timezone remove"
   ],
   "aliases": [],
   "slash": []
  },
  {
-  "name": "tz list",
+  "name": "timezone list",
   "category": "utility",
   "description": "List members who have set a time zone.",
   "usage": "",
   "permissions": "Everyone",
   "examples": [
-   "{prefix}tz list"
+   "{prefix}timezone list"
   ],
   "aliases": [],
   "slash": []
@@ -856,7 +856,7 @@
   "name": "tag",
   "category": "utility",
   "description": "Send a saved message.",
-  "usage": "<name>",
+  "usage": "<name> [args]",
   "permissions": "Everyone",
   "examples": [
    "{prefix}tag rules"
@@ -3174,6 +3174,74 @@
     "required": true,
     "type": "user",
     "about": "Who you want to duel"
+   }
+  ]
+ },
+ {
+  "name": "follow",
+  "category": "utility",
+  "description": "See the accounts this server follows.",
+  "usage": "",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}follow"
+  ],
+  "aliases": [],
+  "slash": []
+ },
+ {
+  "name": "follow add",
+  "category": "utility",
+  "description": "Announce new posts from YouTube, Twitch, GitHub or an RSS feed.",
+  "usage": "<platform> <account> <#channel> [@role]",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}follow add youtube @NoodleCoreTV #news @Updates"
+  ],
+  "aliases": [],
+  "slash": [
+   {
+    "name": "platform",
+    "required": true,
+    "type": "string",
+    "about": "youtube, twitch, github or rss"
+   },
+   {
+    "name": "account",
+    "required": true,
+    "type": "string",
+    "about": "Handle, username or feed address"
+   },
+   {
+    "name": "channel",
+    "required": true,
+    "type": "channel",
+    "about": "Where to post"
+   },
+   {
+    "name": "role",
+    "required": false,
+    "type": "role",
+    "about": "Role to mention"
+   }
+  ]
+ },
+ {
+  "name": "follow remove",
+  "category": "utility",
+  "description": "Stop following an account.",
+  "usage": "<number>",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}follow remove 2"
+  ],
+  "aliases": [],
+  "slash": [
+   {
+    "name": "number",
+    "required": true,
+    "type": "integer",
+    "about": "Number from the follow list"
    }
   ]
  }

@@ -30,7 +30,7 @@ export default function Variables({ only = Object.keys(VARIABLES) }) {
 
   return (
     <div className="variables" ref={box}>
-      <small>Variables: click to insert</small>
+      <small>Variables: click to insert. <a href="/docs" target="_blank">TagScript docs</a></small>
       <div>{only.map((key) => <button key={key} type="button" title={VARIABLES[key]} onClick={() => insert(key)}>{`{${key}}`}</button>)}</div>
     </div>
   );

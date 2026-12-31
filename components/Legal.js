@@ -8,14 +8,15 @@ const slug = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const external = { target: '_blank', rel: 'noreferrer' };
 
 // [text](https://…) inside the page text becomes a link
-const rich = (text) => text.split(/(\[[^\]]+\]\(https:\/\/[^)\s]+\))/).map((part, i) => {
+const rich = (text) => text.split(/(\[[^\]]+\]\(https:\/\/[^)\s]+\)|`[^`]+`)/).map((part, i) => {
   if (!(i % 2)) return part;
+  if (part[0] === '`') return <code key={i}>{part.slice(1, -1)}</code>;
   const [, label, href] = part.match(/\[(.+)\]\((.+)\)/);
   return <a key={i} href={href} {...external}>{label}</a>;
 });
 
 // sections: [title, short summary, paragraphs or bullet lists]
-export default function Legal({ path, title, intro, sections, highlights, references }) {
+export default function Legal({ path, title, intro, sections, highlights, references, tabs = PAGES, label = 'Legal pages' }) {
   const [current, setCurrent] = useState(0);
   const [progress, setProgress] = useState(0);
   const words = JSON.stringify(sections).split(/\s+/).length;
@@ -37,8 +38,8 @@ export default function Legal({ path, title, intro, sections, highlights, refere
     <main className="legal">
       <div className="progress" aria-hidden="true" style={{ transform: `scaleX(${progress})` }} />
       <header>
-        <nav className="legaltabs" aria-label="Legal pages">
-          {PAGES.map(([href, name]) => <a key={href} href={href} aria-current={href === path ? 'page' : undefined}>{name}</a>)}
+        <nav className="legaltabs" aria-label={label}>
+          {tabs.map(([href, name]) => <a key={href} href={href} aria-current={href === path ? 'page' : undefined}>{name}</a>)}
         </nav>
         <h1>{title}</h1>
         <p>{intro}</p>
@@ -61,6 +62,7 @@ export default function Legal({ path, title, intro, sections, highlights, refere
             <p className="short">{short}</p>
             {blocks.map((block, n) => Array.isArray(block)
               ? <ul key={n}>{block.map((item) => <li key={item}>{rich(item)}</li>)}</ul>
+              : block.code ? <pre key={n}><code>{block.code}</code></pre>
               : <p key={n}>{rich(block)}</p>)}
           </div>
         </section>
