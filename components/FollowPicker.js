@@ -1,9 +1,10 @@
 'use client';
 import { useState } from 'react';
 import InfoTip from './InfoTip';
+import AccountInput from './AccountInput';
 import { PLATFORMS, detect } from '../lib/platforms';
 
-export default function FollowPicker() {
+export default function FollowPicker({ children }) {
   const [platform, setPlatform] = useState('youtube');
   const [account, setAccount] = useState('');
   const found = detect(account);
@@ -11,6 +12,7 @@ export default function FollowPicker() {
 
   return (
     <>
+      <div className="followbox">
       <fieldset className="platforms">
         <legend>Platform</legend>
         {PLATFORMS.map(([key, name, Icon, what]) => (
@@ -20,11 +22,15 @@ export default function FollowPicker() {
           </label>
         ))}
       </fieldset>
+      </div>
+      <div className="followbox followfields">
       <label>
         <span>Account<InfoTip text="Paste a link and the platform is picked for you. You can also type a name, handle or feed address." /></span>
-        <input name="account" value={account} onChange={(e) => type(e.target.value)} required maxLength={300} placeholder="Paste a link or type a name" />
+        <AccountInput value={account} onChange={type} placeholder="Paste a link or type a name" />
         <small role="status">{found === platform ? `Detected ${PLATFORMS.find(([key]) => key === found)[1]}.` : ''}</small>
       </label>
+      {children}
+      </div>
     </>
   );
 }

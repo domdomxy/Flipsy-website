@@ -32,11 +32,11 @@ export default async function Page({ params, searchParams }) {
       <h1>Follows<InfoTip text="Announce new videos, streams and posts. Flipsy checks every 5 minutes, and posts that already exist are not announced." /></h1>
       <Waiting sent={sent} notice={notice} />
       {!follows ? <p>Waiting for Flipsy. Make sure the bot is up to date and running, then refresh.</p> : (
-        <div className="followgrid">
-          <form action={send} className="editor followbox">
+        <>
+          <form action={send} className="editor followgrid">
             <input type="hidden" name="guild" value={g} />
             <input type="hidden" name="type" value="follow_add" />
-            <FollowPicker />
+            <FollowPicker>
             <label>Post in
               <select name="channel" required defaultValue="">
                 <option value="" disabled>Choose a channel</option>
@@ -50,8 +50,9 @@ export default async function Page({ params, searchParams }) {
               </select>
             </label>
             <p className="actions"><Submit className="button">Follow account</Submit></p>
+            </FollowPicker>
           </form>
-          <section className="followbox">
+          <section className="followbox following">
             <h2><span className="withtip">Following<InfoTip text="Use the pencil to edit a follow, or × to stop following it." /></span> <span>{follows.length} of 15</span></h2>
             {follows.length === 0 ? <p className="quiet">Nothing yet. Accounts you follow show up here.</p> : (
               <ul className="followlist">
@@ -72,7 +73,7 @@ export default async function Page({ params, searchParams }) {
               </ul>
             )}
           </section>
-        </div>
+        </>
       )}
       <Guide parts={GUIDE} />
     </>

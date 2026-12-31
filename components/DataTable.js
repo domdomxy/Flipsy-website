@@ -1,8 +1,8 @@
 'use client';
-import Submit from './Submit';
 import { useState } from 'react';
 import Link from 'next/link';
 import { send } from '../lib/actions';
+import ReasonDialog from './ReasonDialog';
 
 const SIZE = 10;
 
@@ -14,6 +14,7 @@ const plain = (s) => String(s).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/
 export default function DataTable({ guild, noun, columns, rows, newHref, removeType, plural = `${noun}s`, full }) {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(0);
+  const [doomed, setDoomed] = useState(null);
   const q = search.trim().toLowerCase();
   const found = rows.filter((r) => r.cells.map((c) => (typeof c === 'object' ? `${c.text} ${c.sub ?? ''}` : c)).join(' ').toLowerCase().includes(q));
   const pages = Math.max(1, Math.ceil(found.length / SIZE));
@@ -39,13 +40,10 @@ export default function DataTable({ guild, noun, columns, rows, newHref, removeT
                   </td>
                 ))}
                 <td>
-                  <form action={send} onSubmit={(e) => { if (!window.confirm(`Delete this ${noun}?`)) e.preventDefault(); }}>
-                    <input type="hidden" name="guild" value={guild} />
-                    <input type="hidden" name="type" value={removeType} />
-                    {Object.entries(r.remove).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
+                  <div className="rowbuttons">
                     <Link href={r.edit} className="button ghost edit">Edit</Link>
-                    <Submit className="button ghost danger">Delete</Submit>
-                  </form>
+                    <button type="button" className="button ghost danger" onClick={() => setDoomed(r)}>Delete</button>
+                  </div>
                 </td>
               </tr>
             ))}
@@ -58,6 +56,10 @@ export default function DataTable({ guild, noun, columns, rows, newHref, removeT
         <button type="button" className="button ghost" disabled={current === 0} onClick={() => setPage(current - 1)}>Previous</button>
         <button type="button" className="button ghost" disabled={current >= pages - 1} onClick={() => setPage(current + 1)}>Next</button>
       </div>
+      {doomed && (
+        <ReasonDialog title={`Delete this ${noun}?`} text={`“${doomed.cells[0]?.text ?? doomed.cells[0]}” will be deleted. This can’t be undone.`}
+          confirmLabel={`Delete ${noun}`} danger action={send} fields={{ guild, type: removeType, ...doomed.remove }} onClose={() => setDoomed(null)} />
+      )}
     </>
   );
 }

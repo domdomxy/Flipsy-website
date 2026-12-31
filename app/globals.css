@@ -248,7 +248,7 @@ input[role="switch"]:disabled { opacity:.5; cursor:not-allowed; }
 .table th { font-weight:600; color:var(--muted); }
 .table td span { display:block; max-width:22rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .table th:last-child, .table td:last-child { text-align:right; }
-.table td form { display:flex; justify-content:flex-end; gap:var(--s2); }
+.table td form, .table td .rowbuttons { display:flex; justify-content:flex-end; gap:var(--s2); }
 .table .button.danger { margin:0; }
 .pager { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:var(--s2); }
 .pager span { margin-right:auto; color:var(--muted); }
@@ -729,13 +729,17 @@ details.rowmenu:not(.menu):not(.card) { padding:0; border:0; }
 .gallery[data-count="5"] button:nth-child(n+3) { grid-row:span 1; }
 
 /* confirmation window */
-.reasonbox { width:min(32rem, calc(100vw - 2rem)); max-height:calc(100dvh - 2rem); padding:var(--s4); border:1px solid var(--line); border-radius:var(--r-card); background:var(--panel); color:var(--ink); }
+.reasonbox { width:min(28rem, calc(100vw - 2rem)); max-height:calc(100dvh - 2rem); padding:0; border:1px solid var(--line); border-radius:1rem; background:var(--panel); color:var(--ink); box-shadow:0 1.5rem 3rem rgb(0 0 0 / .3); }
 .reasonbox::backdrop { background:rgb(0 0 0 / .55); }
-.reasonbox h2 { margin:0 0 var(--s2); font-size:1.25rem; overflow-wrap:anywhere; }
-.reasonbox label { display:grid; gap:var(--s2); font-weight:600; }
+.reasonbody { display:flex; gap:var(--s3); padding:var(--s4); }
+.reasonbody > div { flex:1; min-width:0; }
+.reasonicon { display:grid; flex:none; place-items:center; width:2.5rem; height:2.5rem; border-radius:50%; background:color-mix(in srgb,#e5484d 14%,transparent); color:#d1434b; }
+.reasonbox h2, .shell .reasonbox h2 { margin:0; padding-top:var(--s1); font-size:1.25rem; line-height:1.3; overflow-wrap:anywhere; }
+.reasonbox p { margin:var(--s2) 0 0; color:var(--muted); overflow-wrap:anywhere; }
+.reasonbox label { display:grid; gap:var(--s2); margin-top:var(--s3); font-weight:600; }
 .reasonbox textarea { width:100%; padding:var(--s2) var(--s3); font:inherit; font-weight:400; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:var(--r-button); resize:vertical; }
 .reasonbox small { font-weight:400; color:var(--muted); }
-.reasonbox form > div { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:var(--s2); margin-top:var(--s4); }
+.reasonfoot { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:var(--s2); padding:var(--s3) var(--s4); border-top:1px solid var(--line); background:color-mix(in srgb,var(--ink) 4%,transparent); }
 .button.destructive { background:#c62a30; color:#fff; }
 .table td span.secondary.when { max-width:13rem; }
 .table td span.primary.wrap { min-width:12rem; white-space:normal; overflow-wrap:anywhere; font-weight:400; }
@@ -962,7 +966,7 @@ details[open] > summary:not(.menu summary, .rowmenu summary)::after { transform:
 .logcard input[type=checkbox] { width:1.05rem; height:1.05rem; margin:0; accent-color:var(--accent); }
 .addchannel { display:flex; align-items:center; justify-content:center; gap:var(--s2); min-height:3rem; border:1px dashed var(--muted); border-radius:var(--r-card); background:none; color:inherit; font:inherit; cursor:pointer; }
 .addchannel:hover { border-color:var(--accent); color:var(--accent); }
-.followgrid + .guide, p + .guide { margin-top:var(--s4); }
+.following + .guide, p + .guide { margin-top:var(--s4); }
 
 .shell .followbox h2 .withtip { color:inherit; font-size:inherit; font-weight:inherit; }
 
@@ -973,4 +977,4 @@ details[open] > summary:not(.menu summary, .rowmenu summary)::after { transform:
 .savebar { position:sticky; bottom:var(--s3); z-index:4; display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:var(--s2); margin-top:var(--s4); padding:var(--s2) var(--s3); background:var(--panel); border:1px solid var(--accent); border-radius:var(--r-card); }
 .savebar p { margin:0 auto 0 0; font-weight:600; }
 .reasonbox input, .reasonbox select { width:100%; min-height:2.75rem; padding:0 var(--s3); font:inherit; font-weight:400; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:var(--r-button); }
-.reasonbox label + label { margin-top:var(--s3); }
+.fielderror { color:#d1434b; font-weight:500; }

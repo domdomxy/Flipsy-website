@@ -2,11 +2,13 @@
 import { useState } from 'react';
 import { Pencil, X } from 'lucide-react';
 import ReasonDialog from './ReasonDialog';
+import AccountInput from './AccountInput';
 import { send } from '../lib/actions';
 
 export default function FollowActions({ guild, follow, channels, roles }) {
   const [open, setOpen] = useState('');
-  const close = () => setOpen('');
+  const [account, setAccount] = useState(follow.account);
+  const close = () => { setOpen(''); setAccount(follow.account); };
   const fields = { guild, id: follow.id };
   return (
     <div className="followactions">
@@ -14,7 +16,7 @@ export default function FollowActions({ guild, follow, channels, roles }) {
       <button type="button" className="unfollow remove" aria-label={`Stop following ${follow.account}`} title="Stop following" onClick={() => setOpen('remove')}><X size={16} aria-hidden="true" /></button>
       {open === 'edit' && (
         <ReasonDialog title="Edit follow" confirmLabel="Save changes" action={send} fields={{ ...fields, type: 'follow_edit' }} onClose={close}>
-          <label>Account<input name="account" defaultValue={follow.account} required maxLength={300} /></label>
+          <label>Account<AccountInput value={account} onChange={setAccount} /></label>
           <label>Post in
             <select name="channel" required defaultValue={channels.some((c) => c.id === follow.channel) ? follow.channel : ''}>
               <option value="" disabled>Choose a channel</option>
