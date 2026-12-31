@@ -932,3 +932,12 @@ details[open] > summary:not(.menu summary, .rowmenu summary)::after { transform:
 .editor:has(> .previewpane) > .previewpane { border-top:1px solid var(--line); padding-top:var(--s4); }
 @media (min-width:62rem) { .editor:has(> .previewpane) > .previewpane { border-top:0; padding-top:0; border-left:1px solid var(--line); padding-left:var(--s5); align-self:stretch; position:static; display:block; }
   .previewpane > .preview { position:sticky; top:var(--s4); margin-top:var(--s3); } }
+
+/* log channels and link buttons */
+.guided .editor { margin:0; }
+.logchannel { padding:var(--s3) var(--s4); border:1px solid var(--line); border-radius:var(--r-card); background:var(--panel); }
+.logchannel > select { width:100%; margin:var(--s3) 0; }
+.logchannel fieldset { padding:0; border:0; background:none; margin-bottom:var(--s3); }
+.linkrows { display:grid; gap:var(--s3); min-width:0; margin:0; padding:var(--s3); border:1px solid var(--line); border-radius:var(--r-card); }
+.linkrows > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(10rem,1fr)); gap:var(--s2); align-items:end; }
+.linkbuttons { display:flex; flex-wrap:wrap; gap:var(--s2); }

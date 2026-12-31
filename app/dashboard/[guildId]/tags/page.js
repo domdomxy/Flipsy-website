@@ -14,7 +14,7 @@ export default async function Page({ params, searchParams }) {
   const base = `/dashboard/${g}/tags`;
   const rows = (state?.tags ?? []).map((t) => ({
     key: t.name,
-    cells: [{ text: t.name, sub: t.content }, t.title || Object.keys(t.options ?? {}).some((k) => k !== 'staff') ? { text: 'Embed', tone: 'accent' } : { text: 'Text', tone: 'plain' }, t.options?.staff ? { text: 'Staff only', tone: 'warn' } : { text: 'Everyone', tone: 'good' }, { text: t.author ?? '—' }, lastEdit(t)],
+    cells: [{ text: t.name, sub: t.content }, t.title || Object.keys(t.options ?? {}).some((k) => !['staff', 'buttons'].includes(k)) ? { text: 'Embed', tone: 'accent' } : { text: 'Text', tone: 'plain' }, t.options?.staff ? { text: 'Staff only', tone: 'warn' } : { text: 'Everyone', tone: 'good' }, { text: t.author ?? '—' }, lastEdit(t)],
     edit: `${base}/edit?name=${encodeURIComponent(t.name)}`,
     remove: { name: t.name },
   }));

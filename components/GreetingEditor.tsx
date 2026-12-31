@@ -3,8 +3,9 @@ import Toast from './Toast';
 import { useState } from 'react';
 import Submit from './Submit';
 import { Chat, Message, TagBody } from './Preview';
+import LinkButtons from './LinkButtons';
 import Variables from './Variables';
-import EmbedFields, { embedState } from './EmbedFields';
+import EmbedFields, { AboveField, embedState } from './EmbedFields';
 import { send, toggleCommand } from '../lib/actions';
 
 export type Kind = 'join' | 'leave' | 'dm';
@@ -38,6 +39,7 @@ export default function GreetingEditor({ guild, kind, command, saved, channels, 
   const [content, setContent] = useState(saved?.content ?? STARTERS[kind]);
   const [channel, setChannel] = useState(saved?.channel ?? '');
   const [look, setLook] = useState<any>(embedState(saved?.options as any, saved?.title));
+  const [buttons, setButtons] = useState<any[]>((saved?.options as any)?.buttons ?? []);
   const [on, setOn] = useState(enabled);
   const [error, setError] = useState('');
   const embed = mode === 'embed';
@@ -74,16 +76,18 @@ export default function GreetingEditor({ guild, kind, command, saved, channels, 
           ))}
         </div>
         <Variables only={['user', 'username', 'server', 'membercount']} />
+        {embed && <AboveField value={look} onChange={setLook} />}
         <label>{embed ? 'Embed description' : 'Message'}
           <textarea name="content" value={content} maxLength={2000} required={!embed} onChange={(e) => setContent(e.target.value)} />
         </label>
         <small>{content.length} / 2000</small>
         {embed && <EmbedFields value={look} onChange={setLook} />}
+        {kind === 'dm' && <LinkButtons value={buttons} onChange={setButtons} />}
       </div>
       <div className="previewpane">
         <span>Preview</span>
         <Chat channel={kind === 'dm' ? 'direct message' : channels.find((c) => c.id === channel)?.name ?? 'welcome'}>
-          <Message><TagBody embed={embed} only={undefined} tag={{ title: look.title, content, options: look }} /></Message>
+          <Message><TagBody embed={embed} only={undefined} tag={{ title: look.title, content, options: { ...look, buttons } }} /></Message>
         </Chat>
       </div>
       <p className="actions end">

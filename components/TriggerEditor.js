@@ -6,7 +6,7 @@ import { send } from '../lib/actions';
 import { Chat, Message, TagBody } from './Preview';
 import { Filled } from '../lib/variables';
 import Variables from './Variables';
-import EmbedFields, { embedState } from './EmbedFields';
+import EmbedFields, { AboveField, embedState } from './EmbedFields';
 
 function Emoji({ value }) {
   const custom = value.match(/^<(a?):\w+:(\d+)>$/);
@@ -49,7 +49,10 @@ export default function TriggerEditor({ guild, trigger, tags }) {
           </select>
         </label>
       ) : (
+        <>
+        {t.kind === 'embed' && <AboveField value={look} onChange={setLook} />}
         <label>{react ? 'Emoji' : t.kind === 'embed' ? 'Embed description' : 'Reply text'}<textarea name="value" value={t.value} onChange={(e) => change({ value: e.target.value })} placeholder={react ? '👋' : 'Good morning!'} required maxLength={2000} /></label>
+        </>
       )}
 
       {t.kind === 'embed' && <EmbedFields value={look} onChange={setLook} />}

@@ -1,4 +1,4 @@
-import InfoTip from '../../../../../components/InfoTip';
+import Guide from '../../../../../components/Guide';
 import Submit from '../../../../../components/Submit';
 import { notFound } from 'next/navigation';
 import { Waiting } from '../../../../../components/Editor';
@@ -23,6 +23,8 @@ const number = (name, value, min, max, unit) => (
   <span className="amount"><input type="number" name={name} defaultValue={value} min={min} max={max} required />{unit}</span>
 );
 const GUIDE = {
+  logs: [['How it works', ['Add up to 5 channels and tick what each one receives.', 'Punishment entries never name the staff member.', 'Flipsy needs to view, send and embed links in each channel.']],
+    ['Tips', ['Keep a staff-only channel for deleted messages and other server actions.', 'Give members a separate channel with just the punishments, if you want one.', 'A channel must have at least one thing ticked.']]],
   antispam: [['What gets caught', ['Too many messages inside your time window.', 'The same message 4 times within 30 seconds.', '6 or more different people or roles mentioned in one message.']],
     ['What happens', ['The member is timed out and the spam is deleted.', 'A short warning is posted, and the event goes to your mod logs.', 'Members with Manage Messages are never checked.']],
     ['Tips', ['Start with 5 messages in 5 seconds, then loosen it if busy chats trip it.', 'Exempt a bot-command or spam channel with the antispam ignore command.', 'Keep timeouts short at first. Repeat offenders can be handled by staff.']]],
@@ -51,33 +53,27 @@ export default async function Page({ params, searchParams }) {
         <form action={send} className="settings" key={JSON.stringify(saved)}>
           <input type="hidden" name="guild" value={guildId} />
           <input type="hidden" name="type" value={type} />
-          {section === 'logs' && (
-            <>
-              <section>
-                <h2>Channels<InfoTip text="Choose the channels these settings use." /></h2>
-                <p>Public channels get punishments without staff names. Private channels get everything else.</p>
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <div key={i} className="logrow">
-                    <select name={`channel${i}`} aria-label={`Log channel ${i + 1}`} defaultValue={saved.targets[i]?.channel ?? ''}>
-                      <option value="">Not used</option>
-                      {state.channels.map((c) => <option key={c.id} value={c.id}>#{c.name}</option>)}
-                    </select>
-                    <select name={`shows${i}`} aria-label={`What channel ${i + 1} shows`} defaultValue={saved.targets[i]?.shows ?? 'all'}>
-                      <option value="all">Everything</option><option value="public">Public only</option><option value="private">Private only</option>
-                    </select>
-                  </div>
+          {section === 'logs' && [0, 1, 2, 3, 4].map((i) => {
+            const target = saved.targets[i];
+            const name = state.channels.find((c) => c.id === target?.channel)?.name;
+            return (
+              <details key={i} className="logchannel" open={i === 0 || !!target}>
+                <summary>Log channel {i + 1}{name ? `: #${name}` : ''}</summary>
+                <select name={`channel${i}`} aria-label={`Log channel ${i + 1}`} defaultValue={target?.channel ?? ''}>
+                  <option value="">Not used</option>
+                  {state.channels.map((c) => <option key={c.id} value={c.id}>#{c.name}</option>)}
+                </select>
+                {[['Punishments', saved.kinds.filter((k) => PUNISH.includes(k))], ['Server actions', saved.kinds.filter((k) => !PUNISH.includes(k))]].map(([heading, kinds]) => (
+                  <fieldset key={heading}>
+                    <legend>{heading}</legend>
+                    <div className="chips">
+                      {kinds.map((k) => <label key={k}><input type="checkbox" name={`kind${i}_${k}`} defaultChecked={!target?.off.includes(k)} />{k}</label>)}
+                    </div>
+                  </fieldset>
                 ))}
-              </section>
-              {[['Punishments', saved.kinds.filter((k) => PUNISH.includes(k))], ['Server actions', saved.kinds.filter((k) => !PUNISH.includes(k))]].map(([heading, kinds]) => (
-                <fieldset key={heading}>
-                  <legend>{heading} to record</legend>
-                  <div className="chips">
-                    {kinds.map((k) => <label key={k}><input type="checkbox" name={`kind_${k}`} defaultChecked={!saved.off.includes(k)} />{k}</label>)}
-                  </div>
-                </fieldset>
-              ))}
-            </>
-          )}
+              </details>
+            );
+          })}
           {section === 'antispam' && (
             <section>
               <Row title="Anti-spam" help="Time out members automatically."><input type="checkbox" role="switch" className="onoff" name="enabled" defaultChecked={saved.enabled} /></Row>
@@ -94,9 +90,7 @@ export default async function Page({ params, searchParams }) {
           <div className="savebar"><button className="button">Save changes</button></div>
         </form>
         {GUIDE[section] && (
-          <aside className="guide">
-            {GUIDE[section].map(([heading, lines]) => <section key={heading}><h2>{heading}</h2><ul>{lines.map((l) => <li key={l}>{l}</li>)}</ul></section>)}
-          </aside>
+          <Guide parts={GUIDE[section]} />
         )}
         </div>
       )}

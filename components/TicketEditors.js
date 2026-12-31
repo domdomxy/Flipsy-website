@@ -3,7 +3,7 @@ import Submit from './Submit';
 import { useState } from 'react';
 import Link from 'next/link';
 import { send } from '../lib/actions';
-import EmbedFields, { embedState } from './EmbedFields';
+import EmbedFields, { AboveField, embedState } from './EmbedFields';
 import { Chat, Message, TagBody } from './Preview';
 import Variables from './Variables';
 
@@ -30,6 +30,7 @@ export function PanelEditor({ guild, panel = {}, channels }) {
         </label>
         <label>Button text<input name="button" value={button} maxLength={80} placeholder="Open a ticket" onChange={(e) => setButton(e.target.value)} /></label>
       </div>
+      <AboveField value={embed} onChange={setEmbed} />
       <label>Message<textarea name="description" value={description} maxLength={2000} placeholder="Open a private ticket to talk with our staff." onChange={(e) => setDescription(e.target.value)} /></label>
       <EmbedFields value={embed} onChange={setEmbed} />
       </div>
@@ -68,6 +69,7 @@ export function TopicEditor({ guild, topic }) {
       <label>Name<input name="name" value={name} required maxLength={80} onChange={(e) => setName(e.target.value)} /></label>
       <label>Short description<input name="summary" defaultValue={topic?.summary} maxLength={100} /></label>
       </div>
+      <AboveField value={embed} onChange={setEmbed} />
       <label>Information shown when picked<textarea name="answer" value={answer} required={!tickets} maxLength={4000} onChange={(e) => setAnswer(e.target.value)} /></label>
       <label className="toggle">Members can open a ticket<input type="checkbox" role="switch" name="tickets" checked={tickets} onChange={(e) => setTickets(e.target.checked)} /></label>
       <EmbedFields value={embed} onChange={setEmbed} />

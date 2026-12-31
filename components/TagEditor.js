@@ -3,15 +3,17 @@ import Submit from './Submit';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Chat, Message, TagBody } from './Preview';
+import LinkButtons from './LinkButtons';
 import Variables from './Variables';
-import EmbedFields, { embedState } from './EmbedFields';
+import EmbedFields, { AboveField, embedState } from './EmbedFields';
 import { send } from '../lib/actions';
 
 const BLANK = { name: '', title: '', content: '', options: {} };
 export default function TagEditor({ guild, tag = BLANK }) {
   const [value, setValue] = useState({ name: tag.name, content: tag.content });
   const [look, setLook] = useState(embedState(tag.options, tag.title));
-  const [embed, setEmbed] = useState(!!tag.title || Object.keys(tag.options ?? {}).some((k) => k !== 'staff'));
+  const [buttons, setButtons] = useState(tag.options?.buttons ?? []);
+  const [embed, setEmbed] = useState(!!tag.title || Object.keys(tag.options ?? {}).some((k) => !['staff', 'buttons'].includes(k)));
   const field = (name, max) => ({ name, maxLength: max, value: value[name] ?? '', onChange: (e) => setValue({ ...value, [name]: e.target.value }) });
 
   return (
@@ -21,7 +23,8 @@ export default function TagEditor({ guild, tag = BLANK }) {
       <div className="editorform">
       <Variables />
       <label>Name<input {...field('name', 32)} placeholder="rules" pattern="[A-Za-z0-9_\-]+" readOnly={!!tag.name} required /></label>
-      <label>Content<textarea {...field('content', 2000)} placeholder="Read the rules before posting." required /></label>
+      {embed && <AboveField value={look} onChange={setLook} />}
+      <label>{embed ? 'Embed description' : 'Content'}<textarea {...field('content', 2000)} placeholder="Read the rules before posting." required /></label>
       <small>{(value.content ?? '').length} / 2000</small>
       <label>Who can use it
         <select name="access" defaultValue={tag.options?.staff ? 'staff' : 'everyone'}>
@@ -30,12 +33,13 @@ export default function TagEditor({ guild, tag = BLANK }) {
       </label>
       <label className="toggle">Send as embed<input type="checkbox" role="switch" name="embed" checked={embed} onChange={(e) => setEmbed(e.target.checked)} /></label>
       {embed && <EmbedFields value={look} onChange={setLook} />}
+      <LinkButtons value={buttons} onChange={setButtons} />
 
       </div>
       <div className="previewpane">
       <span>Response preview</span>
       <Chat>
-        <Message><TagBody embed={embed} tag={{ title: look.title, content: value.content, options: look }} /></Message>
+        <Message><TagBody embed={embed} tag={{ title: look.title, content: value.content, options: { ...look, buttons } }} /></Message>
       </Chat>
       </div>
 
