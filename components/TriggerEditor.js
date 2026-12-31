@@ -6,27 +6,25 @@ import { send } from '../lib/actions';
 import { Chat, Message, TagBody } from './Preview';
 import { Filled } from '../lib/variables';
 import Variables from './Variables';
+import EmojiField, { Emoji } from './EmojiField';
+import { splitEmojis } from '../lib/emojis';
 import EmbedFields, { AboveField, embedState } from './EmbedFields';
 
-function Emoji({ value }) {
-  const custom = value.match(/^<(a?):\w+:(\d+)>$/);
-  return custom ? <img src={`https://cdn.discordapp.com/emojis/${custom[2]}.${custom[1] ? 'gif' : 'png'}`} alt="" /> : value;
-}
-
-export default function TriggerEditor({ guild, trigger, tags }) {
+export default function TriggerEditor({ guild, trigger, tags, emojis }) {
   const saved = trigger?.kind === 'embed' ? JSON.parse(trigger.value) : null;
   const [t, setT] = useState(saved ? { ...trigger, value: saved.content } : trigger ?? { phrase: '', action: 'respond', kind: 'text', value: '' });
   const [look, setLook] = useState(embedState(saved?.options, saved?.title));
   const react = t.action === 'react';
   const change = (next) => setT({ ...t, ...next });
   const tag = tags.find((x) => x.name === t.value);
+  const chosen = react ? splitEmojis(t.value) : [];
 
   return (
     <form action={send} className="card editor">
       <input type="hidden" name="guild" value={guild} />
       <input type="hidden" name="type" value="trigger_save" />
       <div className="editorform">
-      <Variables />
+      {!react && <Variables />}
       <label>Phrase<input name="phrase" value={t.phrase} onChange={(e) => change({ phrase: e.target.value })} placeholder="good morning" readOnly={!!trigger} required minLength={2} maxLength={100} /></label>
       {trigger && <input type="hidden" name="action" value={t.action} />}
       <label>Type
@@ -41,7 +39,12 @@ export default function TriggerEditor({ guild, trigger, tags }) {
           </select>
         </label>
       )}
-      {!react && t.kind === 'tag' ? (
+      {react ? (
+        <>
+          <input type="hidden" name="value" value={chosen.join(' ')} />
+          <EmojiField value={chosen} onChange={(list) => change({ value: list.join(' ') })} custom={emojis} />
+        </>
+      ) : t.kind === 'tag' ? (
         <label>Tag
           <select name="value" value={t.value} onChange={(e) => change({ value: e.target.value })} required>
             <option value="">{tags.length ? 'Choose a tag' : 'Create a tag first'}</option>
@@ -51,7 +54,7 @@ export default function TriggerEditor({ guild, trigger, tags }) {
       ) : (
         <>
         {t.kind === 'embed' && <AboveField value={look} onChange={setLook} />}
-        <label>{react ? 'Emoji' : t.kind === 'embed' ? 'Embed description' : 'Reply text'}<textarea name="value" value={t.value} onChange={(e) => change({ value: e.target.value })} placeholder={react ? '👋' : 'Good morning!'} required maxLength={2000} /></label>
+        <label>{t.kind === 'embed' ? 'Embed description' : 'Reply text'}<textarea name="value" value={t.value} onChange={(e) => change({ value: e.target.value })} placeholder="Good morning!" required maxLength={2000} /></label>
         </>
       )}
 
@@ -63,7 +66,7 @@ export default function TriggerEditor({ guild, trigger, tags }) {
       <Chat>
         <Message name="domdom" bot={false}>
           <p>{t.phrase || <i>Type a phrase</i>}</p>
-          {react && t.value && <span className="reaction"><Emoji value={t.value.trim()} /> 1</span>}
+          {chosen.length > 0 && <span className="reactions">{chosen.map((e) => <span key={e} className="reaction"><Emoji value={e} /> 1</span>)}</span>}
         </Message>
         {!react && <Message>{t.kind === 'tag' && tag ? <TagBody tag={tag} /> : t.kind === 'embed' ? <TagBody embed tag={{ title: look.title, content: t.value, options: look }} /> : <p>{(t.kind === 'text' && t.value) ? <Filled text={t.value} /> : <i>Nothing to preview yet.</i>}</p>}</Message>}
       </Chat>
@@ -72,7 +75,7 @@ export default function TriggerEditor({ guild, trigger, tags }) {
       <p className="actions end">
         {trigger && <Submit className="button ghost danger" name="type" value="trigger_delete" formNoValidate>Delete</Submit>}
         <Link href={`/dashboard/${guild}/triggers`} className="button ghost">Cancel</Link>
-        <Submit className="button">{trigger ? 'Save trigger' : 'Create trigger'}</Submit>
+        <Submit className="button" disabled={react && !chosen.length}>{trigger ? 'Save trigger' : 'Create trigger'}</Submit>
       </p>
     </form>
   );
