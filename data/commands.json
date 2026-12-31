@@ -3192,7 +3192,7 @@
  {
   "name": "follow add",
   "category": "utility",
-  "description": "Announce new posts from YouTube, Twitch, GitHub or an RSS feed.",
+  "description": "Announce posts and streams from YouTube, Twitch, Kick, Bluesky and more.",
   "usage": "<platform> <account> <#channel> [@role]",
   "permissions": "Manage Server",
   "examples": [
@@ -3204,7 +3204,7 @@
     "name": "platform",
     "required": true,
     "type": "string",
-    "about": "youtube, twitch, github or rss"
+    "about": "youtube, twitch, kick, github, rss, bluesky, mastodon or steam"
    },
    {
     "name": "account",
