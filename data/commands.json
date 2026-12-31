@@ -876,6 +876,93 @@
   "slash": []
  },
  {
+  "name": "message",
+  "category": "utility",
+  "description": "Send or edit messages as Flipsy.",
+  "usage": "",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}message"
+  ],
+  "aliases": [],
+  "slash": []
+ },
+ {
+  "name": "message send",
+  "category": "utility",
+  "description": "Send a plain message to a channel.",
+  "usage": "<#channel> <text>",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}message send #news Doors open at 8!"
+  ],
+  "aliases": [],
+  "slash": [
+   {
+    "name": "channel",
+    "required": true,
+    "type": "channel",
+    "about": "Where to post it"
+   },
+   {
+    "name": "text",
+    "required": true,
+    "type": "string",
+    "about": "The message"
+   }
+  ]
+ },
+ {
+  "name": "message embed",
+  "category": "utility",
+  "description": "Send an embed to a channel.",
+  "usage": "<#channel> <title | text>",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}message embed #news Movie night | Friday at 8"
+  ],
+  "aliases": [],
+  "slash": [
+   {
+    "name": "channel",
+    "required": true,
+    "type": "channel",
+    "about": "Where to post it"
+   },
+   {
+    "name": "text",
+    "required": true,
+    "type": "string",
+    "about": "Title | Text, or just the text"
+   }
+  ]
+ },
+ {
+  "name": "message edit",
+  "category": "utility",
+  "description": "Change the text of a message Flipsy sent.",
+  "usage": "<link or ID> <text>",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}message edit 123456789012345678 New text"
+  ],
+  "aliases": [],
+  "slash": [
+   {
+    "name": "link",
+    "required": true,
+    "type": "string",
+    "about": "Message link or ID"
+   },
+   {
+    "name": "text",
+    "required": true,
+    "type": "string",
+    "about": "The new text"
+   }
+  ]
+ },
+ {
   "name": "trigger",
   "category": "utility",
   "description": "List the react and reply triggers.",

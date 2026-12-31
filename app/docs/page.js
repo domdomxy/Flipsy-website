@@ -1,3 +1,6 @@
+import Reading from '../../components/Reading';
+import { SUPPORT } from '../../lib/blocked';
+import '../../components/legal.css';
 import CopyCode from '../../components/CopyCode';
 import { Chat, Message, TagBody } from '../../components/Preview';
 import './docs.css';
@@ -40,19 +43,29 @@ const SECTIONS = [
 ];
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
+const NAMES = [...SECTIONS.map(([name]) => name), 'Limits'];
+const HIGHLIGHTS = [
+  ['Braces are blocks', 'Flipsy swaps them out before sending. Everything else is sent as written.'],
+  ['Try it by copying', 'Every block has a script you can copy, next to what Flipsy would answer.'],
+  ['Nothing breaks', 'A block Flipsy doesn’t know is left exactly as typed.'],
+];
+
 export default function Page() {
   return (
-    <main className="docs">
-      <aside>
-        <b>On this page</b>
-        <ol>{[...SECTIONS.map(([name]) => name), 'Limits'].map((name) => <li key={name}><a href={`#${slug(name)}`}>{name}</a></li>)}</ol>
-      </aside>
-      <div>
+    <main className="legal docs">
+      <Reading />
+      <header>
         <h1>TagScript reference</h1>
-        <p>Make tags, triggers, greetings and embeds that change with who is reading. A block Flipsy doesn’t know is left exactly as typed.</p>
-        {SECTIONS.map(([name, short, entries], i) => (
-          <section key={name} id={slug(name)}>
-            <h2><span>{i + 1}</span>{name}</h2>
+        <p>Make tags, triggers, greetings and embeds that change with who is reading.</p>
+        <dl>{HIGHLIGHTS.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+      </header>
+      <ol className="toc" aria-label="On this page">
+        {NAMES.map((name, i) => <li key={name}><a href={`#${slug(name)}`}><span>{i + 1}</span>{name}</a></li>)}
+      </ol>
+      {SECTIONS.map(([name, short, entries], i) => (
+        <section key={name} id={slug(name)} data-n={i}>
+          <div className="heading"><span>{i + 1}</span><h2>{name}</h2></div>
+          <div>
             <p className="short">{short}</p>
             {entries.map(([block, about, script, typed, answer, reactions]) => (
               <article className="entry" key={block}>
@@ -67,13 +80,21 @@ export default function Page() {
                 </div>
               </article>
             ))}
-          </section>
-        ))}
-        <section id="limits">
-          <h2><span>{SECTIONS.length + 1}</span>Limits</h2>
-          <p>A run stops after about 500 blocks or 6,000 characters, and text replies are cut to 2,000 characters. Tags and triggers never ping anyone.</p>
-          <p className="note">Cooldown, role restriction, redirect and debug blocks aren’t supported.</p>
+          </div>
         </section>
+      ))}
+      <section id="limits" data-n={SECTIONS.length}>
+        <div className="heading"><span>{NAMES.length}</span><h2>Limits</h2></div>
+        <div>
+          <p className="short">Scripts are kept small and safe.</p>
+          <p>A run stops after about 500 blocks or 6,000 characters, and text replies are cut to 2,000 characters. Tags and triggers never ping anyone.</p>
+          <p>Cooldown, role restriction, redirect and debug blocks aren’t supported.</p>
+        </div>
+      </section>
+      <div className="contact">
+        <div><b>Stuck on a script?</b><p>Ask on the Flipsy support server.</p></div>
+        <a className="button" href={SUPPORT} target="_blank" rel="noreferrer">Open support server</a>
+        <a className="button ghost" href="#">Back to top</a>
       </div>
     </main>
   );

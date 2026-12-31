@@ -1,21 +1,62 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Submit from './Submit';
 import { Chat, Message, TagBody } from './Preview';
 import Variables from './Variables';
 import EmbedFields, { AboveField, embedState } from './EmbedFields';
-import { send } from '../lib/actions';
+import { askPost, getPost, send } from '../lib/actions';
 
 const VARIABLES = ['server', 'membercount'];
 
-export default function PostEditor({ guild, channels, draft }) {
-  const [channel, setChannel] = useState(draft?.channel ?? '');
-  const [message, setMessage] = useState(draft?.message ?? '');
-  const [mode, setMode] = useState(draft?.mode ?? 'embed');
-  const [content, setContent] = useState(draft?.content ?? '');
-  const [look, setLook] = useState(embedState(draft?.options, draft?.title));
+export default function PostEditor({ guild, channels }) {
+  const [channel, setChannel] = useState('');
+  const [message, setMessage] = useState('');
+  const [mode, setMode] = useState('embed');
+  const [content, setContent] = useState('');
+  const [look, setLook] = useState(embedState());
+  const [status, setStatus] = useState('');
+  const [loaded, setLoaded] = useState(''); // "channel/message" now in the editor
+  const current = useRef('');
   const embed = mode === 'embed';
   const editing = message.trim() !== '';
+  const id = message.match(/\d{15,21}(?=\D*$)/)?.[0];
+  const ready = !editing || loaded === `${channel}/${id}`;
+
+  useEffect(() => { askPost(guild).catch(() => {}); }, [guild]); // wakes the bot, so loading is quick
+
+  // Load as soon as there is an ID; a message link also says which channel
+  useEffect(() => {
+    if (!id) { setStatus(message.trim() ? 'Paste a full message ID or link.' : ''); return; }
+    const linked = message.match(/channels\/\d+\/(\d+)\//)?.[1];
+    const where = linked ?? channel;
+    if (loaded === `${where}/${id}`) return;
+    let stopped = false;
+    const run = `${where}/${id}`;
+    current.current = run;
+    const timer = setTimeout(async () => {
+      setStatus('Loading the message…');
+      try {
+        const request = await askPost(guild, where, id);
+        for (let i = 0; i < 25 && !stopped; i++) {
+          await new Promise((done) => setTimeout(done, 700));
+          const found = await getPost(guild, request);
+          if (stopped || current.current !== run) return;
+          if (!found) continue;
+          if (found.error) return setStatus(found.error);
+          setChannel(found.channel);
+          setMode(found.mode);
+          setContent(found.content);
+          setLook(embedState(found.options, found.title));
+          setLoaded(`${found.channel}/${id}`);
+          return setStatus('Message loaded. Change it, then save.');
+        }
+        if (!stopped) setStatus('Flipsy didn’t answer. Check the bot is running, then paste the ID again.');
+      } catch {
+        if (!stopped) setStatus('Could not load the message. Try again.');
+      }
+    }, 400);
+    return () => { stopped = true; clearTimeout(timer); };
+  }, [guild, channel, message, id, loaded]);
 
   return (
     <form action={send} className="card editor">
@@ -32,12 +73,7 @@ export default function PostEditor({ guild, channels, draft }) {
         <label>Message ID or link (only to edit)
           <input name="message" value={message} maxLength={200} placeholder="Leave empty to send a new message" onChange={(e) => setMessage(e.target.value)} />
         </label>
-        {editing && (
-          <>
-            <Submit className="button ghost" name="type" value="post_load" formNoValidate>Load message</Submit>
-            <small>Load it first. Saving replaces its text and embed with what is shown here.</small>
-          </>
-        )}
+        <small role="status">{status}</small>
         <div className="modepick" role="group" aria-label="Message type">
           {['text', 'embed'].map((m) => (
             <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}>{m === 'text' ? 'Plain text' : 'Embed'}</button>
@@ -56,10 +92,10 @@ export default function PostEditor({ guild, channels, draft }) {
         <Chat channel={channels.find((c) => c.id === channel)?.name ?? 'channel'}>
           <Message><TagBody embed={embed} only={VARIABLES} tag={{ title: look.title, content, options: look }} /></Message>
         </Chat>
-        <small>@everyone and role mentions won’t ping.</small>
+        <small>Mentions ping only from plain text, never from inside an embed, and only if you could ping them yourself. Edits don’t notify anyone.</small>
       </div>
       <p className="actions end">
-        <Submit className="button">{editing ? 'Save changes' : 'Send message'}</Submit>
+        <Submit className="button" disabled={!ready}>{editing ? 'Save changes' : 'Send message'}</Submit>
       </p>
     </form>
   );
