@@ -25,6 +25,13 @@ export default function Sidebar({ user, servers, owner, moderator }) {
   // Tickets starts closed unless you are already on one of its pages
   const [tickets, setTickets] = useState(path.includes('/tickets'));
   const [mini, setMini] = useState(false);
+  // bring the ticket pages into view when the group opens
+  useEffect(() => {
+    if (!tickets || mini) return;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const last = [...document.querySelectorAll('.sidenav a.child')].pop();
+    last?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+  }, [tickets, mini]);
   useEffect(() => { try { setMini(localStorage.getItem('sidebar') === 'mini'); } catch {} }, []);
   const collapse = (next) => {
     setMini(next);

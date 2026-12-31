@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { CloudOff } from 'lucide-react';
 import { pending } from '../lib/pending';
 
 export default function QueueNotice({ guild }) {
@@ -30,16 +31,19 @@ export default function QueueNotice({ guild }) {
   if (!queue?.offline) return null;
   const count = queue.items.length;
   return (
-    <section className="queued" role="status">
-      <h2>Flipsy is offline</h2>
-      <p>{count ? `${count} ${count === 1 ? 'change is' : 'changes are'} saved and will apply in order when it’s back.` : 'You can keep editing. Changes are saved and apply when it’s back.'}</p>
+    <div className="queued" role="status">
+      <span className="pic"><CloudOff size={20} aria-hidden="true" /></span>
+      <div>
+        <h2>Flipsy is offline</h2>
+        <p>{count ? `${count} ${count === 1 ? 'change is' : 'changes are'} saved and will apply in order when it’s back.` : 'You can keep editing. Changes are saved and apply when it’s back.'}</p>
+      </div>
       {count > 0 && (
         <details>
-          <summary>See waiting changes</summary>
+          <summary>Waiting changes ({count})</summary>
           <ol>{queue.items.map((item, i) => <li key={i}>{item}</li>)}</ol>
-          <p>Forms show their old values until Flipsy applies the change.</p>
+          <p>Forms show their old values until then.</p>
         </details>
       )}
-    </section>
+    </div>
   );
 }

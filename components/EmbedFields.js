@@ -14,19 +14,21 @@ export default function EmbedFields({ value, onChange }) {
         pattern={isLink(key) ? 'https://.*' : undefined} placeholder={isLink(key) ? 'https://' : ''} onChange={(e) => set({ [key]: e.target.value })} />
     </label>
   );
-  const group = (title, children, open) => (
-    <details className="group" open={open}><summary>{title}</summary><div>{children}</div></details>
+  const part = (title, children) => (
+    <section className="part"><h3>{title}</h3><div>{children}</div></section>
   );
 
   return (
     <div className="embedfields" onInvalidCapture={(e) => { const d = e.target.closest('details'); if (d) d.open = true; }}>
       <input type="hidden" name="fields" value={JSON.stringify(value.fields)} />
-      {group('Title and color', <>
-        {text('title', 'Title')}
-        {text('url', 'Title link')}
-        <label>Color<input type="color" name="color" value={`#${value.color.replace('#', '')}`} onChange={(e) => set({ color: e.target.value.slice(1) })} /></label>
-      </>, true)}
-      {group(`Fields (${value.fields.length})`, <>
+      <section className="part"><h3>Text above the embed</h3><div>
+        <label className="wide">Plain message (optional)<textarea name="above" value={value.above ?? ''} maxLength={2000} placeholder="Shown over the embed. Mentions and variables work here." onChange={(e) => set({ above: e.target.value })} /></label>
+      </div></section>
+      {part('Header', <>{text('author', 'Small title above')}{text('authoricon', 'Title image URL')}{text('title', 'Title')}{text('url', 'Title link')}
+        <label>Side colour<input type="color" name="color" value={`#${value.color.replace('#', '')}`} onChange={(e) => set({ color: e.target.value.slice(1) })} /></label></>)}
+      {part('Images', <>{text('thumbnail', 'Thumbnail URL (top right)')}{text('image', 'Large image URL (bottom)')}</>)}
+      {part('Footer', <>{text('footer', 'Footer text', 200)}{text('footericon', 'Footer image URL')}</>)}
+      <details className="group" open><summary>Fields ({value.fields.length})</summary><div>
         {value.fields.map((f, i) => (
           <fieldset key={i}>
             <legend>Field {i + 1}</legend>
@@ -39,10 +41,7 @@ export default function EmbedFields({ value, onChange }) {
           </fieldset>
         ))}
         <button type="button" className="button ghost" disabled={value.fields.length >= 25} onClick={() => set({ fields: [...value.fields, { name: '', value: '', inline: false }] })}>Add field</button>
-      </>, true)}
-      {group('Author', <>{text('author', 'Name')}{text('authoricon', 'Icon URL')}</>)}
-      {group('Images', <>{text('thumbnail', 'Thumbnail URL')}{text('image', 'Large image URL')}</>)}
-      {group('Footer', <>{text('footer', 'Text', 200)}{text('footericon', 'Icon URL')}</>)}
+      </div></details>
     </div>
   );
 }

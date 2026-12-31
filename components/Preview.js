@@ -27,6 +27,8 @@ export function TagBody({ tag, embed = !!tag.title || Object.keys(tag.options ??
   if (!embed) return <p>{tag.content ? <Filled text={tag.content} only={only} /> : <i>Nothing to preview yet. Type a message.</i>}</p>;
   const fill = (text, plain, raw) => <Filled text={text} only={only} plain={plain} raw={raw} />;
   return (
+    <>
+    {o.above && <p>{fill(o.above)}</p>}
     <div className="embed" style={{ borderColor: `#${(o.color || '4f56c4').replace('#', '')}` }}>
       {link('thumbnail') && <img className="thumb" src={link('thumbnail')} alt="" />}
       {(o.author || link('authoricon')) && <small>{link('authoricon') && <img className="icon" src={link('authoricon')} alt="" />}{fill(o.author, true, true)}</small>}
@@ -40,5 +42,6 @@ export function TagBody({ tag, embed = !!tag.title || Object.keys(tag.options ??
       {link('image') && <img className="picture" src={link('image')} alt="" />}
       {(o.footer || link('footericon')) && <small>{link('footericon') && <img className="icon" src={link('footericon')} alt="" />}{fill(o.footer, true, true)}</small>}
     </div>
+    </>
   );
 }

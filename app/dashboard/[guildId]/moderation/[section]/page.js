@@ -22,6 +22,14 @@ const Row = ({ title, help, children }) => (
 const number = (name, value, min, max, unit) => (
   <span className="amount"><input type="number" name={name} defaultValue={value} min={min} max={max} required />{unit}</span>
 );
+const GUIDE = {
+  antispam: [['What gets caught', ['Too many messages inside your time window.', 'The same message 4 times within 30 seconds.', '6 or more different people or roles mentioned in one message.']],
+    ['What happens', ['The member is timed out and the spam is deleted.', 'A short warning is posted, and the event goes to your mod logs.', 'Members with Manage Messages are never checked.']],
+    ['Tips', ['Start with 5 messages in 5 seconds, then loosen it if busy chats trip it.', 'Exempt a bot-command or spam channel with the antispam ignore command.', 'Keep timeouts short at first. Repeat offenders can be handled by staff.']]],
+  antiraid: [['What happens', ['An account younger than your limit is kicked as it joins.', 'Flipsy tries to DM the person how old the account must be.', 'The kick is recorded in your mod logs.']],
+    ['Choosing an age', ['1 day stops throwaway accounts made for a raid.', '7 days is a sensible everyday setting.', '30 days is strict and will also turn away real newcomers.']],
+    ['Tips', ['Flipsy needs the Kick Members permission, with its role high enough.', 'Bots are not checked, since an administrator adds them.', 'During an active raid, use the lockdown command as well.']]],
+};
 const PUNISH = ['warn', 'ban', 'softban', 'unban', 'kick', 'timeout', 'untimeout', 'mute', 'unmute', 'blacklist', 'unblacklist'];
 
 export default async function Page({ params, searchParams }) {
@@ -39,6 +47,7 @@ export default async function Page({ params, searchParams }) {
       <p>{about}</p>
       <Waiting sent={sent} notice={notice} />
       {!saved ? <p>Waiting for Flipsy. Make sure the bot is running, then refresh.</p> : (
+        <div className={GUIDE[section] ? 'guided' : undefined}>
         <form action={send} className="settings" key={JSON.stringify(saved)}>
           <input type="hidden" name="guild" value={guildId} />
           <input type="hidden" name="type" value={type} />
@@ -84,6 +93,12 @@ export default async function Page({ params, searchParams }) {
           )}
           <div className="savebar"><button className="button">Save changes</button></div>
         </form>
+        {GUIDE[section] && (
+          <aside className="guide">
+            {GUIDE[section].map(([heading, lines]) => <section key={heading}><h2>{heading}</h2><ul>{lines.map((l) => <li key={l}>{l}</li>)}</ul></section>)}
+          </aside>
+        )}
+        </div>
       )}
     </>
   );
