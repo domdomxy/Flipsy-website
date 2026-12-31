@@ -1,3 +1,4 @@
+import LogChannels from '../../../../../components/LogChannels';
 import Guide from '../../../../../components/Guide';
 import Submit from '../../../../../components/Submit';
 import { notFound } from 'next/navigation';
@@ -32,7 +33,6 @@ const GUIDE = {
     ['Choosing an age', ['1 day stops throwaway accounts made for a raid.', '7 days is a sensible everyday setting.', '30 days is strict and will also turn away real newcomers.']],
     ['Tips', ['Flipsy needs the Kick Members permission, with its role high enough.', 'Bots are not checked, since an administrator adds them.', 'During an active raid, use the lockdown command as well.']]],
 };
-const PUNISH = ['warn', 'ban', 'softban', 'unban', 'kick', 'timeout', 'untimeout', 'mute', 'unmute', 'blacklist', 'unblacklist'];
 
 export default async function Page({ params, searchParams }) {
   const { guildId, section } = await params;
@@ -49,31 +49,11 @@ export default async function Page({ params, searchParams }) {
       <p>{about}</p>
       <Waiting sent={sent} notice={notice} />
       {!saved ? <p>Waiting for Flipsy. Make sure the bot is running, then refresh.</p> : (
-        <div className={GUIDE[section] ? 'guided' : undefined}>
+        <div className={section === 'logs' ? 'guided stacked' : 'guided'}>
         <form action={send} className="settings" key={JSON.stringify(saved)}>
           <input type="hidden" name="guild" value={guildId} />
           <input type="hidden" name="type" value={type} />
-          {section === 'logs' && [0, 1, 2, 3, 4].map((i) => {
-            const target = saved.targets[i];
-            const name = state.channels.find((c) => c.id === target?.channel)?.name;
-            return (
-              <details key={i} className="logchannel" open={i === 0 || !!target}>
-                <summary>Log channel {i + 1}{name ? `: #${name}` : ''}</summary>
-                <select name={`channel${i}`} aria-label={`Log channel ${i + 1}`} defaultValue={target?.channel ?? ''}>
-                  <option value="">Not used</option>
-                  {state.channels.map((c) => <option key={c.id} value={c.id}>#{c.name}</option>)}
-                </select>
-                {[['Punishments', saved.kinds.filter((k) => PUNISH.includes(k))], ['Server actions', saved.kinds.filter((k) => !PUNISH.includes(k))]].map(([heading, kinds]) => (
-                  <fieldset key={heading}>
-                    <legend>{heading}</legend>
-                    <div className="chips">
-                      {kinds.map((k) => <label key={k}><input type="checkbox" name={`kind${i}_${k}`} defaultChecked={!target?.off.includes(k)} />{k}</label>)}
-                    </div>
-                  </fieldset>
-                ))}
-              </details>
-            );
-          })}
+          {section === 'logs' && <LogChannels targets={saved.targets} kinds={saved.kinds} channels={state.channels} />}
           {section === 'antispam' && (
             <section>
               <Row title="Anti-spam" help="Time out members automatically."><input type="checkbox" role="switch" className="onoff" name="enabled" defaultChecked={saved.enabled} /></Row>

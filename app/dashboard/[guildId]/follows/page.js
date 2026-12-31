@@ -1,5 +1,6 @@
 import { Github, Rss, Twitch, Youtube, X } from 'lucide-react';
 import InfoTip from '../../../../components/InfoTip';
+import Guide from '../../../../components/Guide';
 import Submit from '../../../../components/Submit';
 import { Waiting } from '../../../../components/Editor';
 import { send } from '../../../../lib/actions';
@@ -10,6 +11,11 @@ export const metadata = { title: 'Follows' };
 
 const PLATFORMS = [['youtube', 'YouTube', Youtube, 'New videos'], ['twitch', 'Twitch', Twitch, 'Going live'],
   ['github', 'GitHub', Github, 'Public activity'], ['rss', 'RSS feed', Rss, 'Blogs, news and more']];
+const GUIDE = [
+  ['How it works', ['Flipsy checks each account every 5 minutes.', 'Only posts made after you follow are announced.', 'A server can follow up to 15 accounts.']],
+  ['What to enter', ['YouTube: the @handle or channel ID.', 'Twitch and GitHub: the username.', 'RSS: the full https address of the feed.']],
+  ['Tips', ['Use a separate announcements channel so posts don’t get buried.', 'To ping a role, make it mentionable first.', 'Flipsy needs to view, send and embed links in the channel.']],
+];
 const link = { youtube: (a) => `https://www.youtube.com/channel/${a}`, twitch: (a) => `https://twitch.tv/${a}`, github: (a) => `https://github.com/${a}`, rss: (a) => a };
 
 export default async function Page({ params, searchParams }) {
@@ -83,6 +89,7 @@ export default async function Page({ params, searchParams }) {
           </section>
         </div>
       )}
+      <Guide parts={GUIDE} />
     </>
   );
 }
