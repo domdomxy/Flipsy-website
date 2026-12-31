@@ -1,22 +1,80 @@
-import Legal from '../../components/Legal';
+import CopyCode from '../../components/CopyCode';
+import { Chat, Message, TagBody } from '../../components/Preview';
+import './docs.css';
 
-export const metadata = { title: 'TagScript docs', description: 'The blocks you can use in Flipsy tags, triggers, greetings and embeds.' };
+export const metadata = { title: 'TagScript docs', description: 'The blocks you can use in Flipsy tags, triggers, greetings and embeds, with examples.' };
 
-const HIGHLIGHTS = [['Braces run', 'Plain text is sent as written. Blocks in braces are replaced.'],
-  ['Safe to type', 'A block Flipsy doesn’t know is left as typed.'], ['No pings', 'Tags and triggers never ping anyone.']];
-const code = (text) => ({ code: text });
+const at = <span className="mention">@Sam</span>;
 
+// [block, what it does, script, what a member types, what Flipsy answers]
 const SECTIONS = [
-  ['Basics', 'A block is a name, sometimes with a value.', 'Write `{name}`, `{name:value}` or `{name(setting):value}`. Blocks can sit inside other blocks, and inner ones run first.', code('Hey {user}! {random:Good to see you~Welcome back}.')],
-  ['Variables', 'Who, where and how many.', ['`{user}` mentions the member. Also `{username}` and `{user.id}`.', '`{server}`, `{membercount}` and `{server.id}`.', '`{channel}`, `{channel.name}` and `{role}`.', '`{args}` is the text typed after a tag name. `{1}`, `{2}` are its words. Tags only.', '`{=(pet):cat}` saves a value; `{pet}` reads it.', '`{//:note}` is a comment and shows nothing.']],
-  ['Logic', 'Choose what to say.', 'Compare with `==`, `!=`, `>`, `<`, `>=`, `<=`.', ['`{if(condition):then|else}`', '`{any(a|b):then|else}` passes if one is true. `{all(a|b):then|else}` needs every one.', '`{not:condition}` gives true or false.', '`{stop(condition):message}` ends the script with the message.'], code('{if({args}==):Tell me your name!|Hi, {args}!}')],
-  ['Math and text', 'Count and reshape text.', ['`{math:(2+3)*4}`, also `{m:…}` or `{calc:…}`.', '`{upper:text}`, `{lower:text}`, `{len:text}`.', '`{replace(cat,dog):I love my cat}` and `{in(pie):apple pie}`.', '`{urlencode:text}` and `{urldecode:text}`.']],
-  ['Random and time', 'Pick something, or show the time.', ['`{random:a~b~c}` or `{choose:a|b|c}` picks one. `{random(seed):…}` always gives the same pick for that seed.', '`{range:1-6}` gives a whole number.', '`{unix}` is the current time, and `{strf:%A}` formats it (UTC).']],
-  ['Embeds', 'Build an embed from a tag.', 'These work in tags and tag triggers. Set `title`, `description`, `url`, `color` (as #rrggbb), `image`, `thumbnail`, `footer` or `author`.', code('{embed(title):{server}}{embed(color):#f38ba8}{embed(field):Members|{membercount}|true}'), 'The embed editors on this site accept variables and logic inside their own boxes.'],
-  ['Actions', 'React to or remove the command message.', 'These run when a member sends a tag with the prefix.', ['`{react:👍~👎}` adds up to 5 reactions.', '`{delete}` removes the message. Flipsy needs Manage Messages.']],
-  ['Limits', 'What Flipsy cuts off.', ['A run stops after about 500 blocks or 6,000 characters.', 'Text replies are cut to 2,000 characters.', 'Cooldown, role gate and redirect blocks aren’t supported.']],
+  ['Basics', 'Plain text is sent as written. Anything in braces is a block that Flipsy replaces first.', [
+    ['{name:value}', 'Some blocks take a value or a (setting), and blocks can sit inside each other.', 'Hey {user}! {random:Good to see you~Welcome back}.', '!tag hi', <p key="r">Hey {at}! Welcome back.</p>],
+  ]],
+  ['Variables', 'Who is reading, where, and how many.', [
+    ['{user} {server} {membercount}', 'Also {username}, {user.id}, {server.id}, {channel}, {channel.name} and {role}.', '{user} is one of {membercount} members of {server}.', '!tag count', <p key="r">{at} is one of 128 members of Flipsy Home.</p>],
+    ['{args}', 'The text typed after a tag name. {1} and {2} are its first and second words. Tags only.', 'You picked {1}. All of it: {args}', '!tag pick red blue', <p key="r">You picked red. All of it: red blue</p>],
+    ['{=(name):value}', 'Saves a value to use later. {//:note} is a comment that shows nothing.', '{=(pet):cat}{//:change me}My pet is a {pet}.', '!tag pet', <p key="r">My pet is a cat.</p>],
+  ]],
+  ['Logic', 'Choose what to say. Compare with ==, !=, >, <, >= or <=.', [
+    ['{if(condition):then|else}', 'Shows the first part when the condition is true, otherwise the second.', '{if({args}==):Tell me your name!|Hi, {args}!}', '!tag greet Sam', <p key="r">Hi, Sam!</p>],
+    ['{any(a|b):…} {all(a|b):…}', 'any needs one condition to be true, all needs every one. {not:condition} flips one.', '{all({1}>0|{1}<11):Picked {1}.|Pick 1 to 10.}', '!tag num 42', <p key="r">Pick 1 to 10.</p>],
+    ['{stop(condition):message}', 'Ends the script with your message when the condition is true.', '{stop({args}==):Tell me what to search.}Searching for {args}…', '!tag find', <p key="r">Tell me what to search.</p>],
+  ]],
+  ['Math and text', 'Count and reshape text.', [
+    ['{math:expression}', 'Supports + - * / % ^ and brackets. {m:…} and {calc:…} work too.', 'Total: {math:(2+3)*4}', '!tag total', <p key="r">Total: 20</p>],
+    ['{upper:…} {replace(a,b):…}', 'Also {lower:…}, {len:…}, {in(word):…}, {urlencode:…} and {urldecode:…}.', '{upper:loud} and {replace(cat,dog):I love my cat}', '!tag text', <p key="r">LOUD and I love my dog</p>],
+  ]],
+  ['Random and time', 'Pick something, or show the time.', [
+    ['{random:a~b~c}', '{choose:a|b|c} does the same with pipes. {random(seed):…} always gives the same pick.', 'The coin says {random:heads~tails}.', '!tag coin', <p key="r">The coin says heads.</p>],
+    ['{range:1-6} {strf:%A}', 'A whole number in a range, and today’s date in UTC. {unix} is the time in seconds.', 'You rolled {range:1-6} on a {strf:%A}.', '!tag roll', <p key="r">You rolled 4 on a Thursday.</p>],
+  ]],
+  ['Embeds', 'Build an embed from a tag or tag trigger.', [
+    ['{embed(part):value}', 'Set title, description, url, color (#rrggbb), image, thumbnail, footer, author or field.', '{embed(title):{server}}{embed(description):Be kind and stay on topic.}{embed(color):#f38ba8}{embed(field):Members|{membercount}|true}', '!tag rules',
+      <TagBody key="r" embed tag={{ title: 'Flipsy Home', content: 'Be kind and stay on topic.', options: { color: 'f38ba8', fields: [{ name: 'Members', value: '128', inline: true }] } }} />],
+  ]],
+  ['Actions', 'These run when a member sends a tag with the prefix.', [
+    ['{react:emoji~emoji}', 'Adds up to 5 reactions to the member’s message.', 'Vote now! {react:👍~👎}', '!tag vote', <p key="r">Vote now!</p>, '👍 👎'],
+    ['{delete}', 'Removes the member’s message. Flipsy needs Manage Messages.', '{delete}This stays, your command doesn’t.', '!tag quiet', <p key="r">This stays, your command doesn’t.</p>],
+  ]],
 ];
+const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 export default function Page() {
-  return <Legal path="/docs" tabs={[['/docs', 'TagScript'], ['/commands', 'Commands']]} label="Docs pages" title="TagScript reference" intro="Make tags, triggers, greetings and embeds that change with who is reading." sections={SECTIONS} highlights={HIGHLIGHTS} references={[['Discord embed limits', 'https://discord.com/developers/docs/resources/message']]} />;
+  return (
+    <main className="docs">
+      <aside>
+        <b>On this page</b>
+        <ol>{[...SECTIONS.map(([name]) => name), 'Limits'].map((name) => <li key={name}><a href={`#${slug(name)}`}>{name}</a></li>)}</ol>
+      </aside>
+      <div>
+        <h1>TagScript reference</h1>
+        <p>Make tags, triggers, greetings and embeds that change with who is reading. A block Flipsy doesn’t know is left exactly as typed.</p>
+        {SECTIONS.map(([name, short, entries], i) => (
+          <section key={name} id={slug(name)}>
+            <h2><span>{i + 1}</span>{name}</h2>
+            <p className="short">{short}</p>
+            {entries.map(([block, about, script, typed, answer, reactions]) => (
+              <article className="entry" key={block}>
+                <h3><code>{block}</code></h3>
+                <p>{about}</p>
+                <div className="demo">
+                  <CopyCode text={script} />
+                  <Chat channel="general">
+                    <Message name="Sam" bot={false}><p>{typed}</p>{reactions && <p>{reactions}</p>}</Message>
+                    <Message>{answer}</Message>
+                  </Chat>
+                </div>
+              </article>
+            ))}
+          </section>
+        ))}
+        <section id="limits">
+          <h2><span>{SECTIONS.length + 1}</span>Limits</h2>
+          <p>A run stops after about 500 blocks or 6,000 characters, and text replies are cut to 2,000 characters. Tags and triggers never ping anyone.</p>
+          <p className="note">Cooldown, role restriction, redirect and debug blocks aren’t supported.</p>
+        </section>
+      </div>
+    </main>
+  );
 }

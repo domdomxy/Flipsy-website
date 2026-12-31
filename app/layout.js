@@ -11,7 +11,7 @@ const initTheme = `try{var t=localStorage.getItem('theme');if(t)document.documen
 const FOOTER = [
   ['Product', [['Features', '/#features'], ['Commands list', '/commands'], ['Dashboard', '/dashboard'], ['Add to Discord', invite()]]],
   ['Resources', [['About', '/about'], ['Status', '/status'], ['Bot source code', 'https://github.com/domdomxy/Flipsy'], ['Website source code', 'https://github.com/domdomxy/Flipsy-website'], ['Report a website problem', '/report-issue']]],
-  ['Legal', [['Terms of use', '/terms'], ['Privacy', '/privacy'], ['Copyright', '/copyright'], ['TagScript docs', '/docs']]],
+  ['Legal', [['Terms of use', '/terms'], ['Privacy', '/privacy'], ['Copyright', '/copyright']]],
 ];
 
 export default async function RootLayout({ children }) {
@@ -30,6 +30,7 @@ export default async function RootLayout({ children }) {
             <div className="links">
               <a href="/#features">Features</a>
               <a href="/commands">Commands list</a>
+              <a href="/docs">Docs</a>
               <a href="/about">About</a>
               <a href="/status">Status</a>
             </div>

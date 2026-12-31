@@ -1,0 +1,21 @@
+.docs { display:grid; grid-template-columns:14rem minmax(0,1fr); gap:clamp(1.5rem,4vw,4rem); align-items:start; }
+.docs aside { position:sticky; top:5rem; font-size:.9375rem; }
+.docs aside ol { display:grid; gap:.125rem; margin:.5rem 0 0; padding:0; list-style:none; counter-reset:toc; }
+.docs aside a { display:block; padding:.375rem .75rem; border-left:2px solid var(--line); color:var(--muted); text-decoration:none; }
+.docs aside a:hover { border-color:var(--accent); color:inherit; }
+.docs section { scroll-margin-top:5rem; margin-top:3.5rem; padding-top:2rem; border-top:1px solid var(--line); }
+.docs h2 { display:flex; align-items:center; gap:.75rem; margin:0 0 .5rem; }
+.docs h2 span { display:grid; place-items:center; width:2rem; height:2rem; border-radius:50%; background:var(--accent); color:var(--on); font-size:1rem; }
+.docs .short { margin:0 0 1.5rem; color:var(--muted); }
+.entry { margin-top:2rem; }
+.entry h3 { margin:0 0 .25rem; font-size:1.0625rem; }
+.entry h3 code { padding:.125rem .5rem; border-radius:.375rem; background:color-mix(in srgb,var(--accent) 14%,transparent); }
+.demo { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:.75rem; align-items:stretch; }
+.demo > * { min-width:0; margin:0; }
+.script { display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--line); border-radius:.875rem; background:var(--panel); }
+.script > div { display:flex; justify-content:space-between; align-items:center; padding:.5rem 1rem; border-bottom:1px solid var(--line); color:var(--muted); font-size:.875rem; }
+.script button { border:0; background:none; color:inherit; font:inherit; cursor:pointer; }
+.script pre { margin:0; padding:1rem; white-space:pre-wrap; overflow-wrap:anywhere; font-size:.875rem; }
+.docs .note { display:block; margin-top:2rem; padding:1rem 1.25rem; border-left:3px solid var(--accent); background:var(--panel); }
+@media (max-width:70rem) { .demo { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:50rem) { .docs { grid-template-columns:minmax(0,1fr); } .docs aside { position:static; } }

@@ -806,7 +806,7 @@
    "{prefix}timezone list"
   ],
   "aliases": [
-   "timezone"
+   "tz"
   ]
  },
  {
