@@ -1,0 +1,18 @@
+.followgrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s4); align-items:start; }
+.followbox { margin:0; padding:var(--s4); border:1px solid var(--line); border-radius:var(--r-card); background:var(--card); }
+.followbox label { display:grid; gap:.25rem; }
+.platforms { display:grid; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); gap:var(--s2); margin:0; padding:0; border:0; }
+.platforms label { position:relative; padding:var(--s3); border:1px solid var(--line); border-radius:var(--r-button); cursor:pointer; }
+.platforms label:has(:checked) { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,transparent); }
+.platforms label:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:2px; }
+.platforms input { position:absolute; opacity:0; pointer-events:none; }
+.platforms small, .followlist small { color:var(--muted); font-size:.875rem; }
+.shell .followbox h2 { display:flex; justify-content:space-between; margin:0 0 var(--s3); font-size:1.25rem; }
+.followbox h2 span { color:var(--muted); font-size:.875rem; font-weight:400; }
+.followlist { display:grid; gap:var(--s2); margin:0; padding:0; list-style:none; }
+.followlist li { display:flex; align-items:center; gap:var(--s3); padding:var(--s3); border:1px solid var(--line); border-radius:var(--r-button); }
+.followlist li > svg { flex:none; color:var(--accent); }
+.followlist span { display:grid; flex:1; min-width:0; overflow-wrap:anywhere; }
+.unfollow { display:grid; place-items:center; width:2.25rem; height:2.25rem; padding:0; border:1px solid var(--line); border-radius:50%; background:none; color:inherit; cursor:pointer; }
+.unfollow:hover { border-color:#d1434b; color:#d1434b; }
+@media (max-width:60rem) { .followgrid { grid-template-columns:minmax(0,1fr); } }

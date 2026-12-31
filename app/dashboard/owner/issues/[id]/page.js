@@ -37,7 +37,7 @@ export default async function Page({ params, searchParams }) {
           <p className="reason quote">{issue.text}</p>
           <h2>Screenshots</h2>
           {shots.length ? <ShotGallery shots={shots} /> : <p className="quiet">None attached.</p>}
-          <form action={issueDo} className="decide">
+          <form className="decide">
             {/* not name="id": that hides the form's own id and the clicked button's value gets lost */}
             <input type="hidden" name="issue" value={id} />
             {issue.note && <p className="lastnote"><span>Last note</span>{issue.note}</p>}
@@ -47,11 +47,11 @@ export default async function Page({ params, searchParams }) {
               <small>Required to change the status. Only you can see this.</small>
             </label>
             <div>
-              {MOVES[status].includes('fixed') && <button className="button" name="do" value="fixed">Mark as fixed</button>}
-              {MOVES[status].includes('dismissed') && <button className="button ghost" name="do" value="dismissed">Dismiss issue</button>}
-              {MOVES[status].includes('open') && <button className="button" name="do" value="open">Reopen</button>}
-              <button className="button ghost danger" name="do" value="delete" formNoValidate>Delete issue</button>
-              {MOVES[status].includes('review') && <button className="button ghost reviewstart" name="do" value="review">Start review</button>}
+              {MOVES[status].includes('fixed') && <button className="button" formAction={issueDo.bind(null, 'fixed')}>Mark as fixed</button>}
+              {MOVES[status].includes('dismissed') && <button className="button ghost" formAction={issueDo.bind(null, 'dismissed')}>Dismiss issue</button>}
+              {MOVES[status].includes('open') && <button className="button" formAction={issueDo.bind(null, 'open')}>Reopen</button>}
+              <button className="button ghost danger" formAction={issueDo.bind(null, 'delete')} formNoValidate>Delete issue</button>
+              {MOVES[status].includes('review') && <button className="button ghost reviewstart" formAction={issueDo.bind(null, 'review')}>Start review</button>}
             </div>
           </form>
         </article>
