@@ -1,0 +1,19 @@
+main.legal { max-width:none; padding:var(--s6) clamp(1.25rem,5vw,6rem); }
+.legaltabs { display:flex; flex-wrap:wrap; gap:.5rem; max-width:none; margin:0; padding:0 0 1rem; border-bottom:1px solid var(--line); }
+.legaltabs a { padding:.5rem .875rem; border-radius:999px; text-decoration:none; color:var(--muted); }
+.legaltabs a[aria-current] { background:color-mix(in srgb,var(--accent) 16%,transparent); color:var(--ink); font-weight:600; }
+.legal h1 { margin:2rem 0 .5rem; font-size:clamp(2.25rem,4vw,3.5rem); }
+.legal header p { max-width:44rem; margin:0 0 .5rem; font-size:1.125rem; }
+.legal header small { color:var(--muted); }
+.legalbody { display:grid; grid-template-columns:16rem minmax(0,1fr); gap:clamp(2rem,6vw,7rem); margin-top:3rem; }
+.legalbody aside { position:sticky; top:1.5rem; align-self:start; }
+.legalbody aside ol { margin:.75rem 0 0; padding:0; list-style:none; border-left:1px solid var(--line); }
+.legalbody aside a { display:block; padding:.375rem .875rem; color:var(--muted); text-decoration:none; }
+.legalbody aside a:hover { color:var(--ink); box-shadow:inset 2px 0 var(--accent); }
+.legal section { max-width:46rem; margin-bottom:3rem; scroll-margin-top:1.5rem; line-height:1.7; }
+.legal section h2 { margin:0 0 .75rem; font-size:1.5rem; }
+.legal section h2 span { color:var(--muted); }
+.legal .short { padding:.75rem 1rem; border-radius:.625rem; background:color-mix(in srgb,var(--accent) 9%,transparent); font-weight:600; }
+.legal ul { padding-left:1.25rem; } .legal li { margin-bottom:.375rem; }
+.legal .contact { padding-top:1.5rem; border-top:1px solid var(--line); }
+@media (max-width:50rem) { .legalbody { grid-template-columns:minmax(0,1fr); margin-top:2rem; } .legalbody aside { position:static; } }

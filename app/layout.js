@@ -36,12 +36,15 @@ export default async function RootLayout({ children }) {
         </div>
         {children}
         <footer>
-          <strong>Flipsy</strong>
+          <strong>© {new Date().getFullYear()} Flipsy Bot</strong>
           <a href="/about">About</a>
           <a href="/commands">Commands list</a>
           <a href="/status">Status</a>
           <a href="/dashboard">Dashboard</a>
           <a href="https://github.com/domdomxy/Flipsy">GitHub</a>
+          <a href="/terms">Terms of use</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/copyright">Copyright</a>
           <a href="/report-issue">Report a website problem</a>
         </footer>
       </body>

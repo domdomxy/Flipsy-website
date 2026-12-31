@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import PingChart from './PingChart';
 
 const STALE = 120; // seconds without a report before Flipsy counts as offline
 
@@ -35,8 +36,6 @@ export default function StatusBoard() {
   const online = state === 'online';
   const pings = status?.pings ?? [];
   const values = pings.map((p) => p[1]);
-  const top = Math.max(100, ...values);
-  const average = values.length ? Math.round(values.reduce((a, b) => a + b, 0) / values.length) : null;
   const number = (value) => value?.toLocaleString('en-US') ?? '–';
 
   const services = [
@@ -64,16 +63,10 @@ export default function StatusBoard() {
       </dl>
       {state === 'offline' && status && <p className="hint">Server, member and command counts are from the last report.</p>}
 
+      <div className="statusgrid">
       <section className="panel">
-        <header><h2>Response time</h2>{average != null && <p>Average {average} ms</p>}</header>
-        {values.length ? (
-          <>
-            <div className="pings" role="img" aria-label={`Ping over the last ${values.length} checks: lowest ${Math.min(...values)}, average ${average}, highest ${Math.max(...values)} milliseconds`}>
-              {pings.map(([at, ms]) => <span key={at} style={{ height: `${Math.max(4, (ms / top) * 100)}%` }} title={`${new Date(at * 1000).toLocaleTimeString()}: ${ms} ms`} />)}
-            </div>
-            <p className="hint">The last {values.length} checks, up to 30 minutes, since Flipsy last started. Lower is better.</p>
-          </>
-        ) : <p className="hint">Nothing to draw yet.</p>}
+        <header><h2>Response time</h2>{values.length > 0 && <p>Last {values.length} checks</p>}</header>
+        {values.length ? <PingChart pings={pings} /> : <p className="hint">Nothing to draw yet.</p>}
       </section>
 
       <section className="panel">
@@ -83,6 +76,7 @@ export default function StatusBoard() {
         </ul>
         {status && <p className="hint">Running {status.library} on Python {status.python}.</p>}
       </section>
+      </div>
     </>
   );
 }
