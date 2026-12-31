@@ -490,62 +490,6 @@
   "aliases": []
  },
  {
-  "name": "tag create",
-  "category": "utility",
-  "description": "Save a new plain text tag.",
-  "usage": "<name> <text>",
-  "permissions": "Manage Messages",
-  "examples": [
-   "{prefix}tag create rules Be kind."
-  ],
-  "aliases": []
- },
- {
-  "name": "tag embed",
-  "category": "utility",
-  "description": "Save a new embed tag.",
-  "usage": "<name> <title | text>",
-  "permissions": "Manage Messages",
-  "examples": [
-   "{prefix}tag embed rules Rules | Be kind."
-  ],
-  "aliases": []
- },
- {
-  "name": "tag edit",
-  "category": "utility",
-  "description": "Change a tag's text.",
-  "usage": "<name> <text>",
-  "permissions": "Manage Messages",
-  "examples": [
-   "{prefix}tag edit rules Be very kind."
-  ],
-  "aliases": []
- },
- {
-  "name": "tag set",
-  "category": "utility",
-  "description": "Customize a tag's embed: title, color, footer, images and more.",
-  "usage": "<name> <option> [value]",
-  "permissions": "Manage Messages",
-  "examples": [
-   "{prefix}tag set rules footer Last updated today",
-   "{prefix}tag set rules color #5865F2"
-  ],
-  "aliases": []
- },
- {
-  "name": "tag delete",
-  "category": "utility",
-  "description": "Delete a tag and the triggers that use it.",
-  "usage": "<name>",
-  "permissions": "Manage Messages",
-  "examples": [
-   "{prefix}tag delete rules"
-  ],
-  "aliases": []
- },
- {
   "name": "tag list",
   "category": "utility",
   "description": "List this server's tags.",
@@ -559,56 +503,11 @@
  {
   "name": "trigger",
   "category": "utility",
-  "description": "Open the trigger menu to list or add react/reply triggers.",
-  "usage": "[reply|tag|react|delete]",
+  "description": "List the react and reply triggers.",
+  "usage": "",
   "permissions": "Manage Server",
   "examples": [
-   "{prefix}trigger",
-   "{prefix}trigger reply \"hello\" Hi there"
-  ],
-  "aliases": []
- },
- {
-  "name": "trigger reply",
-  "category": "utility",
-  "description": "Reply with a message when a phrase is said.",
-  "usage": "<\"phrase\"> <text>",
-  "permissions": "Manage Server",
-  "examples": [
-   "{prefix}trigger reply \"good morning\" Morning!"
-  ],
-  "aliases": []
- },
- {
-  "name": "trigger tag",
-  "category": "utility",
-  "description": "Send a tag when a phrase is said.",
-  "usage": "<\"phrase\"> <tag>",
-  "permissions": "Manage Server",
-  "examples": [
-   "{prefix}trigger tag \"the rules\" rules"
-  ],
-  "aliases": []
- },
- {
-  "name": "trigger react",
-  "category": "utility",
-  "description": "React with an emoji when a phrase is said.",
-  "usage": "<\"phrase\"> <emoji>",
-  "permissions": "Manage Server",
-  "examples": [
-   "{prefix}trigger react \"good job\" 🎉"
-  ],
-  "aliases": []
- },
- {
-  "name": "trigger delete",
-  "category": "utility",
-  "description": "Remove a phrase's reaction and reply.",
-  "usage": "<phrase>",
-  "permissions": "Manage Server",
-  "examples": [
-   "{prefix}trigger delete good job"
+   "{prefix}trigger"
   ],
   "aliases": []
  },
@@ -1800,50 +1699,6 @@
   "aliases": []
  },
  {
-  "name": "ticket setup",
-  "category": "tickets",
-  "description": "Set the staff role and post the Open a ticket button.",
-  "usage": "<@role> [#channel]",
-  "permissions": "Administrator",
-  "examples": [
-   "{prefix}ticket setup @Staff #support"
-  ],
-  "aliases": []
- },
- {
-  "name": "ticket panel",
-  "category": "tickets",
-  "description": "Edit the ticket panel, its categories and the new-ticket message.",
-  "usage": "",
-  "permissions": "Ticket staff",
-  "examples": [
-   "{prefix}ticket panel"
-  ],
-  "aliases": []
- },
- {
-  "name": "ticket transcripts",
-  "category": "tickets",
-  "description": "Choose a private channel for transcripts of deleted tickets.",
-  "usage": "[#channel]",
-  "permissions": "Administrator",
-  "examples": [
-   "{prefix}ticket transcripts #transcripts"
-  ],
-  "aliases": []
- },
- {
-  "name": "ticket disable",
-  "category": "tickets",
-  "description": "Stop members from opening new tickets.",
-  "usage": "",
-  "permissions": "Administrator",
-  "examples": [
-   "{prefix}ticket disable"
-  ],
-  "aliases": []
- },
- {
   "name": "ticket claim",
   "category": "tickets",
   "description": "Take charge of this ticket.",
@@ -2126,52 +1981,6 @@
   "permissions": "Everyone",
   "examples": [
    "{prefix}duel @member"
-  ],
-  "aliases": []
- },
- {
-  "name": "greeting",
-  "category": "welcome",
-  "description": "Show the welcome, farewell and welcome DM messages.",
-  "usage": "",
-  "permissions": "Manage Server",
-  "examples": [
-   "{prefix}greeting"
-  ],
-  "aliases": [
-   "greetings"
-  ]
- },
- {
-  "name": "greeting welcome",
-  "category": "welcome",
-  "description": "Preview the welcome message. Turning this off stops it.",
-  "usage": "",
-  "permissions": "Manage Server",
-  "examples": [
-   "{prefix}greeting welcome"
-  ],
-  "aliases": []
- },
- {
-  "name": "greeting farewell",
-  "category": "welcome",
-  "description": "Preview the farewell message. Turning this off stops it.",
-  "usage": "",
-  "permissions": "Manage Server",
-  "examples": [
-   "{prefix}greeting farewell"
-  ],
-  "aliases": []
- },
- {
-  "name": "greeting dm",
-  "category": "welcome",
-  "description": "Preview the welcome DM. Turning this off stops it.",
-  "usage": "",
-  "permissions": "Manage Server",
-  "examples": [
-   "{prefix}greeting dm"
   ],
   "aliases": []
  }

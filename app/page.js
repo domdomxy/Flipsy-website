@@ -20,7 +20,7 @@ const CARDS = [
   ['Music', 'YouTube, SoundCloud and Spotify links.', '!play <song>', ''],
   ['An economy to play with', 'Games, hunting, cooking, trading and a shop.', 'Hunt, cook, trade', 'wide'],
   ['Voice', 'Text to speech and personal voice channels.', '!vc lock', ''],
-  ['Tickets', 'Private support channels with transcripts.', '!ticket setup', ''],
+  ['Tickets', 'Private support channels with transcripts.', '!ticket', ''],
   ['Utility', 'Reminders, polls, translation and time zones.', '!tr fr Good morning', ''],
 ];
 

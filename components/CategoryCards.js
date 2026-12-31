@@ -40,7 +40,7 @@ export default function CategoryCards({ guild, counts, off }) {
                 </label>
               </div>
               <h3><Link href={`/dashboard/${guild}/commands#${key}`}>{name}</Link></h3>
-              <p>{counts[key] ?? 0} commands</p>
+              <p>{counts[key] ? `${counts[key]} commands` : 'Welcome messages'}</p>
             </article>
           );
         })}

@@ -45,7 +45,7 @@ export default function Sidebar({ user, servers, owner, moderator }) {
       { heading: 'Personal' }, [`/dashboard/member/${id}`, 'My profile', CircleUser], ...personal.slice(1),
       { heading: 'Management' }, { sub: 'General' }, [`/dashboard/${id}/tags`, 'Tags', Tag], [`/dashboard/${id}/triggers`, 'Triggers', Zap],
       { sub: 'Welcome' }, [`/dashboard/${id}/welcome/join`, 'Welcome', Hand], [`/dashboard/${id}/welcome/leave`, 'Farewell', DoorOpen], [`/dashboard/${id}/welcome/dm`, 'Welcome DM', Mail],
-      { sub: 'Moderation' }, [`/dashboard/${id}/moderation/logs`, 'Mod logs', ScrollText], [`/dashboard/${id}/moderation/antispam`, 'Anti-spam', ShieldAlert], [`/dashboard/${id}/moderation/antiraid`, 'Anti-raid', UserX], ['Tickets', null, Ticket], [`/dashboard/${id}/tickets/panels`, 'Panels', null, true], [`/dashboard/${id}/tickets/categories`, 'Categories', null, true]]
+      { sub: 'Moderation' }, [`/dashboard/${id}/moderation/logs`, 'Mod logs', ScrollText], [`/dashboard/${id}/moderation/antispam`, 'Anti-spam', ShieldAlert], [`/dashboard/${id}/moderation/antiraid`, 'Anti-raid', UserX], ['Tickets', null, Ticket], [`/dashboard/${id}/tickets/setup`, 'Setup', null, true], [`/dashboard/${id}/tickets/panels`, 'Panels', null, true], [`/dashboard/${id}/tickets/categories`, 'Categories', null, true]]
     : member ? [[`/dashboard/member/${id}`, 'Overview', LayoutGrid], [`/dashboard/member/${id}/commands`, 'Commands', Terminal], ...personal]
     : [['/dashboard', 'Servers', Server]];
 
