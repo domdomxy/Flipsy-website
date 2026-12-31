@@ -2,11 +2,70 @@ import Legal from '../../components/Legal';
 
 export const metadata = { title: "Privacy", description: "What Flipsy stores, why, and how to have it removed." };
 
+const HIGHLIGHTS = [
+  [
+    "Not sold",
+    "Your data is used to run Flipsy, not for advertising."
+  ],
+  [
+    "No ad trackers",
+    "The site’s code adds only sign-in cookies and preferences."
+  ],
+  [
+    "You can ask",
+    "Request a copy, a correction or deletion on the support server."
+  ]
+];
+
+const REFERENCES = [
+  [
+    "Discord Privacy Policy",
+    "https://discord.com/privacy"
+  ],
+  [
+    "Vercel Privacy Policy",
+    "https://vercel.com/legal/privacy-policy"
+  ],
+  [
+    "Upstash Privacy Policy",
+    "https://upstash.com/trust/privacy.pdf"
+  ],
+  [
+    "Google Privacy Policy",
+    "https://policies.google.com/privacy"
+  ],
+  [
+    "Microsoft Privacy Statement",
+    "https://privacy.microsoft.com/privacystatement"
+  ],
+  [
+    "YouTube Terms",
+    "https://www.youtube.com/t/terms"
+  ],
+  [
+    "Spotify Privacy Policy",
+    "https://www.spotify.com/legal/privacy-policy/"
+  ],
+  [
+    "SoundCloud Privacy Policy",
+    "https://soundcloud.com/pages/privacy"
+  ],
+  [
+    "MyMemory",
+    "https://mymemory.translated.net/"
+  ],
+  [
+    "Open-Meteo terms",
+    "https://open-meteo.com/en/terms"
+  ]
+];
+
 const SECTIONS = [
   [
     "Scope",
     "This covers the official bot and this website.",
-    "It explains what is stored, why, who can see it, how long it stays and what you can ask for. Copies of Flipsy run by other people from the open source code are not covered: ask whoever runs them."
+    "It explains what is stored, why, who can see it, how long it stays and what you can ask for. Copies of Flipsy run by other people from the open source code are not covered: ask whoever runs them.",
+    "Discord collects and uses data under its own [Discord Privacy Policy](https://discord.com/privacy). This page does not change what Discord does."
   ],
   [
     "What the bot stores",
@@ -44,6 +103,17 @@ const SECTIONS = [
     "The site’s code adds no advertising or tracking cookies. The host, database provider and Google Fonts receive the technical data any web request carries, such as your IP address and browser type."
   ],
   [
+    "Cookies and browser storage",
+    "Two cookies and two preferences, none for advertising.",
+    [
+      "token (cookie): keeps you signed in until the Discord token expires.",
+      "state (cookie): protects the sign-in step and lasts ten minutes.",
+      "theme (browser storage): remembers light or dark.",
+      "sidebar (browser storage): remembers whether the menu is folded."
+    ],
+    "Blocking cookies stops sign-in from working. The public pages still work without them."
+  ],
+  [
     "Services that receive data",
     "Some features have to send your request somewhere else.",
     [
@@ -59,7 +129,8 @@ const SECTIONS = [
   [
     "Why and who sees it",
     "Data is used to run Flipsy and is not sold.",
-    "It is used to provide the features you or server staff turn on, to prevent abuse and to fix problems. Server staff see their own server’s data. The operator has access to what Flipsy stores. Information may be disclosed if the law requires it or to protect people from serious harm."
+    "It is used to provide the features you or server staff turn on, to prevent abuse and to fix problems. Server staff see their own server’s data. The operator has access to what Flipsy stores. Information may be disclosed if the law requires it or to protect people from serious harm.",
+    "Where a law such as the GDPR applies, the reasons relied on are: providing the service you asked for, a legitimate interest in keeping Flipsy and its servers safe and working, meeting legal duties, and your consent where a feature depends on it."
   ],
   [
     "How long it is kept",
@@ -69,13 +140,15 @@ const SECTIONS = [
   [
     "Your choices and rights",
     "You can ask to see, correct or delete your data.",
-    "Ask on the support server from the account concerned, or as the owner of the server concerned. You may be asked to show that the account or server is yours. Depending on where you live, you may also have the right to a copy of your data, to object to its use or to complain to a data protection authority.",
-    "Some records, such as moderation history and blacklist entries, may be kept when needed to keep people safe."
+    "Ask on the [support server](https://discord.gg/S5FfT9NPe5) from the account concerned, or as the owner of the server concerned. You may be asked to show that the account or server is yours. Depending on where you live, you may also have the right to a copy of your data, to object to its use or to complain to a data protection authority.",
+    "Some records, such as moderation history and blacklist entries, may be kept when needed to keep people safe.",
+    "Signing out clears the sign-in cookie in that browser. You can also clear your browser’s site data to remove the saved preferences."
   ],
   [
     "Security and children",
     "Reasonable care is taken, but nothing is perfectly secure.",
-    "Website traffic is encrypted and dashboard actions check who you are. No system can promise that data will never be accessed without permission. Flipsy is not meant for anyone under 13 or under Discord’s minimum age where you live."
+    "Website traffic is encrypted and dashboard actions check who you are. No system can promise that data will never be accessed without permission. Flipsy is not meant for anyone under 13 or under Discord’s minimum age where you live.",
+    "If a breach is discovered that puts you at real risk, the operator will post a notice on the [support server](https://discord.gg/S5FfT9NPe5) and follow any notification the law requires."
   ],
   [
     "Changes",
@@ -85,5 +158,5 @@ const SECTIONS = [
 ];
 
 export default function Page() {
-  return <Legal path="/privacy" title={metadata.title} intro={"What the bot and website collect, why they need it and what you can ask for."} sections={SECTIONS} />;
+  return <Legal path="/privacy" title={metadata.title} intro={"What the bot and website collect, why they need it and what you can ask for."} sections={SECTIONS} highlights={HIGHLIGHTS} references={REFERENCES} />;
 }
