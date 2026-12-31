@@ -1,3 +1,4 @@
+import { SUPPORT } from '../lib/blocked';
 import Demo from '../components/Demo';
 import LiveStats from '../components/LiveStats';
 import NoodleLinks from '../components/NoodleLinks';
@@ -34,6 +35,7 @@ export default function Home() {
         <div className="actions">
           <a className="button" href={invite()}>Add to Discord</a>
           <a className="button ghost" href="/dashboard">Open dashboard</a>
+          <a className="button ghost" href={SUPPORT} target="_blank" rel="noreferrer">Support server</a>
         </div>
         </div>
         <Demo />

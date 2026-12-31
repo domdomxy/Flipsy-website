@@ -1,3 +1,4 @@
+import { SUPPORT } from '../lib/blocked';
 import { invite } from '../lib/invite';
 import { cookies } from 'next/headers';
 import './globals.css';
@@ -10,7 +11,7 @@ const initTheme = `try{var t=localStorage.getItem('theme');if(t)document.documen
 
 const FOOTER = [
   ['Product', [['Features', '/#features'], ['Commands list', '/commands'], ['Dashboard', '/dashboard'], ['Add to Discord', invite()]]],
-  ['Resources', [['About', '/about'], ['Status', '/status'], ['Bot source code', 'https://github.com/domdomxy/Flipsy'], ['Website source code', 'https://github.com/domdomxy/Flipsy-website'], ['Report a website problem', '/report-issue']]],
+  ['Resources', [['Support server', SUPPORT], ['About', '/about'], ['Status', '/status'], ['Bot source code', 'https://github.com/domdomxy/Flipsy'], ['Website source code', 'https://github.com/domdomxy/Flipsy-website'], ['Report a website problem', '/report-issue']]],
   ['Legal', [['Terms of use', '/terms'], ['Privacy', '/privacy'], ['Copyright', '/copyright']]],
 ];
 
