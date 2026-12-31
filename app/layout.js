@@ -1,6 +1,7 @@
 import { invite } from '../lib/invite';
 import { cookies } from 'next/headers';
 import './globals.css';
+import ExternalLinks from '../components/ExternalLinks';
 import ThemeToggle from '../components/ThemeToggle';
 
 export const metadata = { title: { default: 'Flipsy', template: '%s · Flipsy' }, description: 'One Discord bot for moderation, levels, music, games and tickets.' };
@@ -22,6 +23,7 @@ export default async function RootLayout({ children }) {
         <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
       </head>
       <body>
+        <ExternalLinks />
         <div className="bar">
           <nav>
             <a href="/" className="brand"><img src="/logo.png" alt="" className="avatar" /> Flipsy Bot</a>

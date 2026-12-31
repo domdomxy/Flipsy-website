@@ -8,7 +8,21 @@
   "examples": [
    "{prefix}warn @member Spamming"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Member to warn"
+   },
+   {
+    "name": "reason",
+    "required": true,
+    "type": "string",
+    "about": "What they did"
+   }
+  ]
  },
  {
   "name": "warnings",
@@ -30,7 +44,15 @@
   "examples": [
    "{prefix}warnings remove 4"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "number",
+    "required": true,
+    "type": "integer",
+    "about": ""
+   }
+  ]
  },
  {
   "name": "warnings clear",
@@ -41,7 +63,15 @@
   "examples": [
    "{prefix}warnings clear @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": ""
+   }
+  ]
  },
  {
   "name": "remind",
@@ -63,7 +93,8 @@
   "examples": [
    "{prefix}remind list"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "remind cancel",
@@ -74,7 +105,15 @@
   "examples": [
    "{prefix}remind cancel 3"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "number",
+    "required": true,
+    "type": "integer",
+    "about": ""
+   }
+  ]
  },
  {
   "name": "ban",
@@ -85,7 +124,21 @@
   "examples": [
    "{prefix}ban @member Severe rule violation"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Member to ban"
+   },
+   {
+    "name": "reason",
+    "required": false,
+    "type": "string",
+    "about": "Why they are being banned"
+   }
+  ]
  },
  {
   "name": "softban",
@@ -99,6 +152,26 @@
   ],
   "aliases": [
    "tempban"
+  ],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Member to ban"
+   },
+   {
+    "name": "duration",
+    "required": true,
+    "type": "string",
+    "about": "How long, e.g. 1h, 7d or 30d (max 365d)"
+   },
+   {
+    "name": "reason",
+    "required": false,
+    "type": "string",
+    "about": "Why they are being banned"
+   }
   ]
  },
  {
@@ -110,7 +183,21 @@
   "examples": [
    "{prefix}unban 123456789012345678 Appeal accepted"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "user",
+    "required": true,
+    "type": "user",
+    "about": "User ID of the banned person"
+   },
+   {
+    "name": "reason",
+    "required": false,
+    "type": "string",
+    "about": "Why they are being unbanned"
+   }
+  ]
  },
  {
   "name": "kick",
@@ -121,7 +208,21 @@
   "examples": [
    "{prefix}kick @member Rule violation"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Member to kick"
+   },
+   {
+    "name": "reason",
+    "required": false,
+    "type": "string",
+    "about": "Why they are being kicked"
+   }
+  ]
  },
  {
   "name": "timeout",
@@ -132,7 +233,27 @@
   "examples": [
    "{prefix}timeout @member 10m Spamming"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Member to time out"
+   },
+   {
+    "name": "duration",
+    "required": true,
+    "type": "string",
+    "about": "How long, e.g. 10m, 2h or 1d (max 28d)"
+   },
+   {
+    "name": "reason",
+    "required": false,
+    "type": "string",
+    "about": "Why they are being timed out"
+   }
+  ]
  },
  {
   "name": "untimeout",
@@ -144,7 +265,21 @@
    "{prefix}untimeout @member",
    "{prefix}untimeout @member Appeal accepted"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Member whose timeout you want to end"
+   },
+   {
+    "name": "reason",
+    "required": false,
+    "type": "string",
+    "about": "Why the timeout is being removed"
+   }
+  ]
  },
  {
   "name": "mute",
@@ -155,7 +290,27 @@
   "examples": [
    "{prefix}mute @member 10m Spamming"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Member to mute"
+   },
+   {
+    "name": "duration",
+    "required": false,
+    "type": "string",
+    "about": "Optional: how long, e.g. 10m or 2h"
+   },
+   {
+    "name": "reason",
+    "required": false,
+    "type": "string",
+    "about": "Why they are being muted"
+   }
+  ]
  },
  {
   "name": "unmute",
@@ -166,7 +321,21 @@
   "examples": [
    "{prefix}unmute @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Member to unmute"
+   },
+   {
+    "name": "reason",
+    "required": false,
+    "type": "string",
+    "about": "Why they are being unmuted"
+   }
+  ]
  },
  {
   "name": "role",
@@ -189,7 +358,21 @@
   "examples": [
    "{prefix}role a @member Veteran"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Member who gets the role"
+   },
+   {
+    "name": "role",
+    "required": true,
+    "type": "role",
+    "about": "Role to give"
+   }
+  ]
  },
  {
   "name": "role remove",
@@ -200,7 +383,21 @@
   "examples": [
    "{prefix}role r @member Veteran"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Member who loses the role"
+   },
+   {
+    "name": "role",
+    "required": true,
+    "type": "role",
+    "about": "Role to take"
+   }
+  ]
  },
  {
   "name": "restore",
@@ -211,7 +408,15 @@
   "examples": [
    "{prefix}restore @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Member who gets their old roles back"
+   }
+  ]
  },
  {
   "name": "modlog",
@@ -234,7 +439,8 @@
   "examples": [
    "{prefix}status"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "modlog status",
@@ -245,7 +451,8 @@
   "examples": [
    "{prefix}modlog status"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "modlog reset",
@@ -256,7 +463,8 @@
   "examples": [
    "{prefix}modlog reset"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "modlog enable",
@@ -267,7 +475,15 @@
   "examples": [
    "{prefix}modlog enable ban"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "kind",
+    "required": true,
+    "type": "string",
+    "about": "Which logs to turn on"
+   }
+  ]
  },
  {
   "name": "modlog disable",
@@ -278,7 +494,15 @@
   "examples": [
    "{prefix}modlog disable role"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "kind",
+    "required": true,
+    "type": "string",
+    "about": "Which logs to turn off"
+   }
+  ]
  },
  {
   "name": "clear",
@@ -292,6 +516,14 @@
   ],
   "aliases": [
    "purge"
+  ],
+  "slash": [
+   {
+    "name": "amount",
+    "required": true,
+    "type": "integer",
+    "about": "Number of messages to delete (1-100)"
+   }
   ]
  },
  {
@@ -304,7 +536,27 @@
    "{prefix}lock #general",
    "{prefix}lock #general @Members 5m"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "channel",
+    "required": false,
+    "type": "channel",
+    "about": "Channel to lock (defaults to this one)"
+   },
+   {
+    "name": "role",
+    "required": false,
+    "type": "role",
+    "about": "Who to lock it for (default: everyone)"
+   },
+   {
+    "name": "duration",
+    "required": false,
+    "type": "string",
+    "about": "Optional: how long, e.g. 10m or 2h"
+   }
+  ]
  },
  {
   "name": "unlock",
@@ -316,7 +568,27 @@
    "{prefix}unlock #general",
    "{prefix}unlock #general @Members"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "channel",
+    "required": false,
+    "type": "channel",
+    "about": "Channel to unlock (defaults to this one)"
+   },
+   {
+    "name": "role",
+    "required": false,
+    "type": "role",
+    "about": "Who to unlock it for (default: everyone)"
+   },
+   {
+    "name": "duration",
+    "required": false,
+    "type": "string",
+    "about": "Optional: how long, e.g. 10m or 2h"
+   }
+  ]
  },
  {
   "name": "cooldown",
@@ -332,6 +604,32 @@
   ],
   "aliases": [
    "slowmode"
+  ],
+  "slash": [
+   {
+    "name": "action",
+    "required": false,
+    "type": "string",
+    "about": "What to do with slowmode"
+   },
+   {
+    "name": "channel",
+    "required": false,
+    "type": "channel",
+    "about": "Channel to edit (defaults to this one)"
+   },
+   {
+    "name": "role",
+    "required": false,
+    "type": "role",
+    "about": "Role for bypass, or to remove its bypass"
+   },
+   {
+    "name": "duration",
+    "required": false,
+    "type": "string",
+    "about": "Slowmode duration for set, such as 30s or 5m"
+   }
   ]
  },
  {
@@ -344,7 +642,15 @@
    "{prefix}calc 12*14+(1512/4)",
    "{prefix}calc 4.5k*3"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "expression",
+    "required": true,
+    "type": "string",
+    "about": "Such as 12*14+(1512/4) or 4.5k*3"
+   }
+  ]
  },
  {
   "name": "prefix",
@@ -356,7 +662,21 @@
    "{prefix}prefix",
    "{prefix}prefix set ?"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "action",
+    "required": false,
+    "type": "string",
+    "about": "Choose set to change it; leave empty to view"
+   },
+   {
+    "name": "new_prefix",
+    "required": false,
+    "type": "string",
+    "about": "New prefix, 1-5 characters without spaces"
+   }
+  ]
  },
  {
   "name": "poll",
@@ -368,7 +688,27 @@
    "{prefix}poll Pizza tonight?",
    "{prefix}poll 2d multi Which days? | Friday | Saturday"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "duration",
+    "required": false,
+    "type": "string",
+    "about": "How long, from 1h to 32d (default 1d)"
+   },
+   {
+    "name": "choice",
+    "required": false,
+    "type": "string",
+    "about": "Let people pick one answer (default) or several"
+   },
+   {
+    "name": "text",
+    "required": false,
+    "type": "string",
+    "about": "Question | Answer 1 | Answer 2 (no answers means Yes or No)"
+   }
+  ]
  },
  {
   "name": "endpoll",
@@ -379,7 +719,15 @@
   "examples": [
    "{prefix}endpoll"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "message",
+    "required": false,
+    "type": "string",
+    "about": "Link or ID of the poll (or reply to it with the prefix command)"
+   }
+  ]
  },
  {
   "name": "translate",
@@ -393,7 +741,21 @@
    "{prefix}tr en>ar Hello",
    "Reply to a message with: {prefix}tr ar"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "to",
+    "required": false,
+    "type": "string",
+    "about": "Target language such as fr, or en>fr to set the source"
+   },
+   {
+    "name": "text",
+    "required": false,
+    "type": "string",
+    "about": "Text to translate (the source language is detected)"
+   }
+  ]
  },
  {
   "name": "snipe",
@@ -417,7 +779,8 @@
   "examples": [
    "{prefix}snipe list"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "snipe clear",
@@ -428,7 +791,8 @@
   "examples": [
    "{prefix}snipe clear"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "tz",
@@ -454,7 +818,15 @@
   "examples": [
    "{prefix}tz set Paris, France"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "location",
+    "required": true,
+    "type": "string",
+    "about": "City (e.g. Tunis or Paris, France) or zone (e.g. Africa/Tunis)"
+   }
+  ]
  },
  {
   "name": "tz remove",
@@ -465,7 +837,8 @@
   "examples": [
    "{prefix}tz remove"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "tz list",
@@ -476,7 +849,8 @@
   "examples": [
    "{prefix}tz list"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "tag",
@@ -498,7 +872,8 @@
   "examples": [
    "{prefix}tag list"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "trigger",
@@ -509,7 +884,8 @@
   "examples": [
    "{prefix}trigger"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "report",
@@ -520,7 +896,15 @@
   "examples": [
    "{prefix}report @someone"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "user",
+    "required": false,
+    "type": "user",
+    "about": ""
+   }
+  ]
  },
  {
   "name": "servers",
@@ -532,7 +916,15 @@
    "{prefix}servers",
    "{prefix}servers gaming"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "search",
+    "required": false,
+    "type": "string",
+    "about": "Part of a server name, or its ID"
+   }
+  ]
  },
  {
   "name": "blacklist",
@@ -554,7 +946,15 @@
   "examples": [
    "{prefix}blacklist list"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "search",
+    "required": false,
+    "type": "string",
+    "about": "Name, ID, reason, user or server"
+   }
+  ]
  },
  {
   "name": "blacklist user",
@@ -565,7 +965,21 @@
   "examples": [
    "{prefix}blacklist user 123456789012345678"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "user",
+    "required": true,
+    "type": "string",
+    "about": "User ID or mention"
+   },
+   {
+    "name": "reason",
+    "required": false,
+    "type": "string",
+    "about": "Shown to them in the blacklist notice"
+   }
+  ]
  },
  {
   "name": "blacklist server",
@@ -576,7 +990,21 @@
   "examples": [
    "{prefix}blacklist server 123456789012345678"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "server",
+    "required": true,
+    "type": "string",
+    "about": "Server ID"
+   },
+   {
+    "name": "reason",
+    "required": false,
+    "type": "string",
+    "about": "Shown to them in the blacklist notice"
+   }
+  ]
  },
  {
   "name": "blacklist remove",
@@ -587,7 +1015,21 @@
   "examples": [
    "{prefix}blacklist remove 123456789012345678"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "target",
+    "required": true,
+    "type": "string",
+    "about": "User or server ID"
+   },
+   {
+    "name": "reason",
+    "required": false,
+    "type": "string",
+    "about": "Why it's being lifted"
+   }
+  ]
  },
  {
   "name": "giveaway",
@@ -609,7 +1051,57 @@
   "examples": [
    "{prefix}giveaway start 1d 1 Discord Nitro donor: @member message: Good luck!"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "duration",
+    "required": true,
+    "type": "string",
+    "about": "How long it runs, such as 30m, 12h or 3d"
+   },
+   {
+    "name": "winners",
+    "required": true,
+    "type": "integer",
+    "about": "How many winners"
+   },
+   {
+    "name": "prize",
+    "required": true,
+    "type": "string",
+    "about": "What is being given away"
+   },
+   {
+    "name": "donor",
+    "required": false,
+    "type": "user",
+    "about": "Who donated the prize"
+   },
+   {
+    "name": "message",
+    "required": false,
+    "type": "string",
+    "about": "The donor's message, sent separately"
+   },
+   {
+    "name": "channel",
+    "required": false,
+    "type": "channel",
+    "about": "Where to post it"
+   },
+   {
+    "name": "role",
+    "required": false,
+    "type": "role",
+    "about": "Role needed to enter"
+   },
+   {
+    "name": "image",
+    "required": false,
+    "type": "string",
+    "about": "Image link for the embed"
+   }
+  ]
  },
  {
   "name": "giveaway end",
@@ -620,7 +1112,15 @@
   "examples": [
    "{prefix}giveaway end 123456789012345678"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "giveaway",
+    "required": true,
+    "type": "string",
+    "about": ""
+   }
+  ]
  },
  {
   "name": "giveaway reroll",
@@ -631,7 +1131,21 @@
   "examples": [
    "{prefix}giveaway reroll 123456789012345678"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "giveaway",
+    "required": true,
+    "type": "string",
+    "about": ""
+   },
+   {
+    "name": "winners",
+    "required": false,
+    "type": "integer",
+    "about": ""
+   }
+  ]
  },
  {
   "name": "giveaway cancel",
@@ -642,7 +1156,15 @@
   "examples": [
    "{prefix}giveaway cancel 123456789012345678"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "giveaway",
+    "required": true,
+    "type": "string",
+    "about": ""
+   }
+  ]
  },
  {
   "name": "daily",
@@ -653,7 +1175,8 @@
   "examples": [
    "{prefix}daily"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "pot",
@@ -678,7 +1201,8 @@
   "examples": [
    "{prefix}pot guide"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "pot pantry",
@@ -689,7 +1213,8 @@
   "examples": [
    "{prefix}pot pantry"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "pot book",
@@ -700,7 +1225,8 @@
   "examples": [
    "{prefix}pot book"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "cook",
@@ -711,7 +1237,8 @@
   "examples": [
    "{prefix}cook"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "balance",
@@ -722,7 +1249,15 @@
   "examples": [
    "{prefix}balance"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": false,
+    "type": "user",
+    "about": ""
+   }
+  ]
  },
  {
   "name": "inventory",
@@ -733,7 +1268,15 @@
   "examples": [
    "{prefix}inventory"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": false,
+    "type": "user",
+    "about": "Whose inventory (yours if empty)"
+   }
+  ]
  },
  {
   "name": "recipes",
@@ -744,7 +1287,8 @@
   "examples": [
    "{prefix}recipes"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "shop",
@@ -756,7 +1300,15 @@
    "{prefix}shop",
    "{prefix}shop backgrounds"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "category",
+    "required": false,
+    "type": "string",
+    "about": "Which shelf to open"
+   }
+  ]
  },
  {
   "name": "use",
@@ -768,7 +1320,15 @@
    "{prefix}use w2",
    "{prefix}use Sunset Glow"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "item",
+    "required": true,
+    "type": "string",
+    "about": "An item's ID or name"
+   }
+  ]
  },
  {
   "name": "item",
@@ -781,7 +1341,15 @@
    "{prefix}item Bow",
    "{prefix}item deer"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "item",
+    "required": true,
+    "type": "string",
+    "about": "An item's ID or name"
+   }
+  ]
  },
  {
   "name": "buy",
@@ -793,7 +1361,15 @@
    "{prefix}buy w2",
    "{prefix}buy Bigger pot"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "item",
+    "required": true,
+    "type": "string",
+    "about": "An item's ID or name"
+   }
+  ]
  },
  {
   "name": "give",
@@ -804,7 +1380,21 @@
   "examples": [
    "{prefix}give @member 100"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Who gets the noodles"
+   },
+   {
+    "name": "amount",
+    "required": true,
+    "type": "string",
+    "about": "How many"
+   }
+  ]
  },
  {
   "name": "economyrules",
@@ -815,7 +1405,8 @@
   "examples": [
    "{prefix}economyrules"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "cooldowns",
@@ -826,7 +1417,8 @@
   "examples": [
    "{prefix}cooldowns"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "tasks",
@@ -842,6 +1434,14 @@
    "t",
    "quests",
    "missions"
+  ],
+  "slash": [
+   {
+    "name": "period",
+    "required": false,
+    "type": "string",
+    "about": "Which task list to open"
+   }
   ]
  },
  {
@@ -858,6 +1458,20 @@
   "aliases": [
    "reminder",
    "rem"
+  ],
+  "slash": [
+   {
+    "name": "command",
+    "required": false,
+    "type": "string",
+    "about": "Which reminder to change (leave empty to open the menu)"
+   },
+   {
+    "name": "state",
+    "required": false,
+    "type": "string",
+    "about": "Turn the reminder on or off"
+   }
   ]
  },
  {
@@ -869,7 +1483,8 @@
   "examples": [
    "{prefix}deliver"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "coinflip",
@@ -880,7 +1495,21 @@
   "examples": [
    "{prefix}coinflip 100 tails"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "bet",
+    "required": true,
+    "type": "string",
+    "about": "How many noodles to bet"
+   },
+   {
+    "name": "guess",
+    "required": false,
+    "type": "string",
+    "about": "Heads or tails"
+   }
+  ]
  },
  {
   "name": "gift",
@@ -891,7 +1520,21 @@
   "examples": [
    "{prefix}gift @member 1000"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": ""
+   },
+   {
+    "name": "amount",
+    "required": true,
+    "type": "string",
+    "about": ""
+   }
+  ]
  },
  {
   "name": "take",
@@ -902,7 +1545,21 @@
   "examples": [
    "{prefix}take @member 1000"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": ""
+   },
+   {
+    "name": "amount",
+    "required": true,
+    "type": "string",
+    "about": ""
+   }
+  ]
  },
  {
   "name": "slots",
@@ -913,7 +1570,15 @@
   "examples": [
    "{prefix}slots 100"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "bet",
+    "required": true,
+    "type": "string",
+    "about": "How many noodles to bet"
+   }
+  ]
  },
  {
   "name": "blackjack",
@@ -924,7 +1589,15 @@
   "examples": [
    "{prefix}blackjack 100"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "bet",
+    "required": true,
+    "type": "string",
+    "about": "How many noodles to bet"
+   }
+  ]
  },
  {
   "name": "hunt",
@@ -935,7 +1608,8 @@
   "examples": [
    "{prefix}hunt"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "profile",
@@ -947,7 +1621,15 @@
    "{prefix}profile",
    "{prefix}profile @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": false,
+    "type": "user",
+    "about": "Whose profile (yours if empty)"
+   }
+  ]
  },
  {
   "name": "roulette",
@@ -958,7 +1640,21 @@
   "examples": [
    "{prefix}roulette 100 red"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "bet",
+    "required": true,
+    "type": "string",
+    "about": "How many noodles to bet"
+   },
+   {
+    "name": "pick",
+    "required": true,
+    "type": "string",
+    "about": "red, black, even, odd or a number from 0 to 36"
+   }
+  ]
  },
  {
   "name": "trade",
@@ -969,7 +1665,33 @@
   "examples": [
    "{prefix}trade @member deer 500 2"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Buyer"
+   },
+   {
+    "name": "item",
+    "required": true,
+    "type": "string",
+    "about": "What you're selling"
+   },
+   {
+    "name": "price",
+    "required": true,
+    "type": "string",
+    "about": "Total price in noodles"
+   },
+   {
+    "name": "amount",
+    "required": false,
+    "type": "string",
+    "about": "How many (trophies only)"
+   }
+  ]
  },
  {
   "name": "rich",
@@ -980,7 +1702,8 @@
   "examples": [
    "{prefix}rich"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "rank",
@@ -992,7 +1715,15 @@
    "{prefix}rank",
    "{prefix}rank @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": false,
+    "type": "user",
+    "about": "Member to look up (defaults to you)"
+   }
+  ]
  },
  {
   "name": "leaderboard",
@@ -1005,7 +1736,21 @@
    "{prefix}lb weekly",
    "{prefix}lb overall economy"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "period",
+    "required": false,
+    "type": "string",
+    "about": "Which ranking to open (defaults to overall)"
+   },
+   {
+    "name": "mode",
+    "required": false,
+    "type": "string",
+    "about": "Rank or economy leaderboard"
+   }
+  ]
  },
  {
   "name": "levels",
@@ -1027,7 +1772,8 @@
   "examples": [
    "{prefix}levels enable"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "levels disable",
@@ -1038,7 +1784,8 @@
   "examples": [
    "{prefix}levels disable"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "levelreward",
@@ -1060,7 +1807,21 @@
   "examples": [
    "{prefix}levelreward add 10 @Veteran"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "level",
+    "required": true,
+    "type": "integer",
+    "about": "Level that unlocks the role (1-10000)"
+   },
+   {
+    "name": "role",
+    "required": true,
+    "type": "role",
+    "about": "Role to give"
+   }
+  ]
  },
  {
   "name": "levelreward remove",
@@ -1071,7 +1832,21 @@
   "examples": [
    "{prefix}levelreward remove 10 @Veteran"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "level",
+    "required": true,
+    "type": "integer",
+    "about": "Level to remove rewards from"
+   },
+   {
+    "name": "role",
+    "required": false,
+    "type": "role",
+    "about": "Specific role (leave empty to remove all)"
+   }
+  ]
  },
  {
   "name": "levelreward list",
@@ -1082,7 +1857,8 @@
   "examples": [
    "{prefix}levelreward list"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "play",
@@ -1094,7 +1870,15 @@
    "{prefix}play lofi beats",
    "{prefix}play https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "query",
+    "required": true,
+    "type": "string",
+    "about": "Song name, or a YouTube / SoundCloud / Spotify link"
+   }
+  ]
  },
  {
   "name": "pause",
@@ -1105,7 +1889,8 @@
   "examples": [
    "{prefix}pause"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "resume",
@@ -1116,7 +1901,8 @@
   "examples": [
    "{prefix}resume"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "skip",
@@ -1127,7 +1913,8 @@
   "examples": [
    "{prefix}skip"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "stop",
@@ -1139,7 +1926,8 @@
    "{prefix}stop",
    "{prefix}leave"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "queue",
@@ -1151,7 +1939,8 @@
    "{prefix}queue",
    "{prefix}np"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "tts",
@@ -1173,7 +1962,8 @@
   "examples": [
    "{prefix}tts join"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "tts leave",
@@ -1184,7 +1974,8 @@
   "examples": [
    "{prefix}tts leave"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "tts skip",
@@ -1195,7 +1986,8 @@
   "examples": [
    "{prefix}tts skip"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "tts voice",
@@ -1206,7 +1998,15 @@
   "examples": [
    "{prefix}tts voice ar-TN-HediNeural"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "name",
+    "required": true,
+    "type": "string",
+    "about": "Voice name, such as ar-TN-HediNeural or fr-FR-DeniseNeural"
+   }
+  ]
  },
  {
   "name": "tts voices",
@@ -1217,7 +2017,15 @@
   "examples": [
    "{prefix}tts voices fr"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "language",
+    "required": false,
+    "type": "string",
+    "about": "Language code, such as en, fr, ar or ar-TN"
+   }
+  ]
  },
  {
   "name": "tts speed",
@@ -1228,7 +2036,15 @@
   "examples": [
    "{prefix}tts speed 20"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "percent",
+    "required": true,
+    "type": "integer",
+    "about": "-50 (slower) to 100 (faster), 0 is normal"
+   }
+  ]
  },
  {
   "name": "tts pitch",
@@ -1239,7 +2055,15 @@
   "examples": [
    "{prefix}tts pitch -10"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "hertz",
+    "required": true,
+    "type": "integer",
+    "about": "-50 (deeper) to 50 (higher), 0 is normal"
+   }
+  ]
  },
  {
   "name": "tts reset",
@@ -1250,7 +2074,8 @@
   "examples": [
    "{prefix}tts reset"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "tts settings",
@@ -1261,7 +2086,8 @@
   "examples": [
    "{prefix}tts settings"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "tts channel",
@@ -1272,7 +2098,15 @@
   "examples": [
    "{prefix}tts channel #voice-chat"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "channel",
+    "required": false,
+    "type": "channel",
+    "about": "Channel to read aloud (leave empty to turn off)"
+   }
+  ]
  },
  {
   "name": "tts maxlength",
@@ -1283,7 +2117,15 @@
   "examples": [
    "{prefix}tts maxlength 250"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "characters",
+    "required": true,
+    "type": "integer",
+    "about": "20 to 500"
+   }
+  ]
  },
  {
   "name": "tts names",
@@ -1294,7 +2136,15 @@
   "examples": [
    "{prefix}tts names off"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "enabled",
+    "required": true,
+    "type": "boolean",
+    "about": "Say who wrote each message read aloud"
+   }
+  ]
  },
  {
   "name": "tts toggle",
@@ -1305,7 +2155,15 @@
   "examples": [
    "{prefix}tts toggle off"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "enabled",
+    "required": true,
+    "type": "boolean",
+    "about": "Allow text to speech in this server"
+   }
+  ]
  },
  {
   "name": "tts defaultvoice",
@@ -1316,7 +2174,15 @@
   "examples": [
    "{prefix}tts defaultvoice en-US-GuyNeural"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "name",
+    "required": true,
+    "type": "string",
+    "about": "Voice for members who haven't chosen one"
+   }
+  ]
  },
  {
   "name": "vc",
@@ -1338,7 +2204,15 @@
   "examples": [
    "{prefix}vc name Study room"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "name",
+    "required": true,
+    "type": "string",
+    "about": "New channel name"
+   }
+  ]
  },
  {
   "name": "vc limit",
@@ -1349,7 +2223,15 @@
   "examples": [
    "{prefix}vc limit 4"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "members",
+    "required": true,
+    "type": "integer",
+    "about": "0 to 99, 0 means no limit"
+   }
+  ]
  },
  {
   "name": "vc lock",
@@ -1360,7 +2242,8 @@
   "examples": [
    "{prefix}vc lock"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "vc unlock",
@@ -1371,7 +2254,8 @@
   "examples": [
    "{prefix}vc unlock"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "vc hide",
@@ -1382,7 +2266,8 @@
   "examples": [
    "{prefix}vc hide"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "vc show",
@@ -1393,7 +2278,8 @@
   "examples": [
    "{prefix}vc show"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "vc permit",
@@ -1404,7 +2290,15 @@
   "examples": [
    "{prefix}vc permit @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "person",
+    "required": true,
+    "type": "user",
+    "about": "Who may join even when it is locked or hidden"
+   }
+  ]
  },
  {
   "name": "vc remove",
@@ -1415,7 +2309,15 @@
   "examples": [
    "{prefix}vc remove @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "person",
+    "required": true,
+    "type": "user",
+    "about": "Who to disconnect and block"
+   }
+  ]
  },
  {
   "name": "vc transfer",
@@ -1426,7 +2328,15 @@
   "examples": [
    "{prefix}vc transfer @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "person",
+    "required": true,
+    "type": "user",
+    "about": "The new owner"
+   }
+  ]
  },
  {
   "name": "vc claim",
@@ -1437,7 +2347,8 @@
   "examples": [
    "{prefix}vc claim"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "vc reset",
@@ -1448,7 +2359,8 @@
   "examples": [
    "{prefix}vc reset"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "vc setup",
@@ -1459,7 +2371,15 @@
   "examples": [
    "{prefix}vc setup"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "channel",
+    "required": false,
+    "type": "channel",
+    "about": "Existing voice channel to use (leave empty to create one)"
+   }
+  ]
  },
  {
   "name": "vc disable",
@@ -1470,7 +2390,8 @@
   "examples": [
    "{prefix}vc disable"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "modlog add",
@@ -1482,7 +2403,21 @@
    "{prefix}modlog add #punishments public",
    "{prefix}modlog add #staff-logs private"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "channel",
+    "required": false,
+    "type": "channel",
+    "about": "Log channel to add or change (defaults to this one)"
+   },
+   {
+    "name": "shows",
+    "required": false,
+    "type": "string",
+    "about": "public: bans, kicks, mutes. private: roles, locks, clears. Or all"
+   }
+  ]
  },
  {
   "name": "modlog remove",
@@ -1493,7 +2428,15 @@
   "examples": [
    "{prefix}modlog remove #mod-logs"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "channel",
+    "required": false,
+    "type": "channel",
+    "about": "Channel that should stop receiving logs (defaults to this one)"
+   }
+  ]
  },
  {
   "name": "command",
@@ -1516,7 +2459,15 @@
    "{prefix}command list",
    "{prefix}command list #general"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "channel",
+    "required": false,
+    "type": "channel",
+    "about": "Show the status in this channel (defaults to the current one)"
+   }
+  ]
  },
  {
   "name": "command disable",
@@ -1528,7 +2479,21 @@
    "{prefix}command disable music",
    "{prefix}command disable rank #general"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "target",
+    "required": true,
+    "type": "string",
+    "about": "Command or category"
+   },
+   {
+    "name": "channel",
+    "required": false,
+    "type": "channel",
+    "about": "Leave empty for the whole server"
+   }
+  ]
  },
  {
   "name": "command enable",
@@ -1539,7 +2504,21 @@
   "examples": [
    "{prefix}command enable music #music"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "target",
+    "required": true,
+    "type": "string",
+    "about": "Command or category"
+   },
+   {
+    "name": "channel",
+    "required": false,
+    "type": "channel",
+    "about": "Leave empty for the whole server"
+   }
+  ]
  },
  {
   "name": "command reset",
@@ -1550,7 +2529,8 @@
   "examples": [
    "{prefix}command reset"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "antiraid",
@@ -1573,7 +2553,15 @@
    "{prefix}antiraid on",
    "{prefix}antiraid on 30d"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "age",
+    "required": false,
+    "type": "string",
+    "about": "Minimum account age, such as 12h, 7d or 30d"
+   }
+  ]
  },
  {
   "name": "antiraid off",
@@ -1584,7 +2572,8 @@
   "examples": [
    "{prefix}antiraid off"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "antispam",
@@ -1606,7 +2595,8 @@
   "examples": [
    "{prefix}antispam on"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "antispam off",
@@ -1617,7 +2607,8 @@
   "examples": [
    "{prefix}antispam off"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "antispam limit",
@@ -1628,7 +2619,21 @@
   "examples": [
    "{prefix}antispam limit 6 5"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "messages",
+    "required": true,
+    "type": "integer",
+    "about": "Messages allowed before it counts as spam (3 to 20)"
+   },
+   {
+    "name": "seconds",
+    "required": true,
+    "type": "integer",
+    "about": "Time window in seconds (2 to 60)"
+   }
+  ]
  },
  {
   "name": "antispam timeout",
@@ -1639,7 +2644,15 @@
   "examples": [
    "{prefix}antispam timeout 10m"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "duration",
+    "required": true,
+    "type": "string",
+    "about": "How long spammers are timed out, such as 30s, 5m or 1h"
+   }
+  ]
  },
  {
   "name": "antispam ignore",
@@ -1651,7 +2664,21 @@
    "{prefix}antispam ignore #spam",
    "{prefix}antispam ignore @VIP"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "channel",
+    "required": false,
+    "type": "channel",
+    "about": "Channel to ignore or watch again"
+   },
+   {
+    "name": "role",
+    "required": false,
+    "type": "role",
+    "about": "Role to ignore or watch again"
+   }
+  ]
  },
  {
   "name": "lockdown",
@@ -1673,7 +2700,8 @@
   "examples": [
    "{prefix}lockdown end"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "lockdown ignore",
@@ -1685,7 +2713,15 @@
    "{prefix}lockdown ignore #support #tickets",
    "{prefix}lockdown ignore"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "channels",
+    "required": false,
+    "type": "string",
+    "about": "Channels or categories to leave unlocked, or to lock again"
+   }
+  ]
  },
  {
   "name": "ticket",
@@ -1707,7 +2743,8 @@
   "examples": [
    "{prefix}ticket claim"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "ticket unclaim",
@@ -1718,7 +2755,8 @@
   "examples": [
    "{prefix}ticket unclaim"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "ticket close",
@@ -1729,7 +2767,15 @@
   "examples": [
    "{prefix}ticket close Solved"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "reason",
+    "required": false,
+    "type": "string",
+    "about": ""
+   }
+  ]
  },
  {
   "name": "ticket reopen",
@@ -1740,7 +2786,8 @@
   "examples": [
    "{prefix}ticket reopen"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "ticket delete",
@@ -1751,7 +2798,8 @@
   "examples": [
    "{prefix}ticket delete"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "ticket add",
@@ -1762,7 +2810,15 @@
   "examples": [
    "{prefix}ticket add @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": ""
+   }
+  ]
  },
  {
   "name": "ticket remove",
@@ -1773,7 +2829,15 @@
   "examples": [
    "{prefix}ticket remove @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": ""
+   }
+  ]
  },
  {
   "name": "help",
@@ -1786,7 +2850,15 @@
    "{prefix}help moderation",
    "{prefix}help mute"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "topic",
+    "required": false,
+    "type": "string",
+    "about": "A category or a command (leave empty to see everything)"
+   }
+  ]
  },
  {
   "name": "ping",
@@ -1797,7 +2869,8 @@
   "examples": [
    "{prefix}ping"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "server",
@@ -1809,7 +2882,8 @@
    "{prefix}server",
    "{prefix}serverinfo"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "user",
@@ -1821,7 +2895,15 @@
    "{prefix}user",
    "{prefix}whois @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "user",
+    "required": false,
+    "type": "user",
+    "about": "User to look up (defaults to you)"
+   }
+  ]
  },
  {
   "name": "info",
@@ -1832,7 +2914,8 @@
   "examples": [
    "{prefix}info"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": []
  },
  {
   "name": "hug",
@@ -1843,7 +2926,15 @@
   "examples": [
    "{prefix}hug @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Who you want to hug"
+   }
+  ]
  },
  {
   "name": "slap",
@@ -1854,7 +2945,15 @@
   "examples": [
    "{prefix}slap @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Who you want to slap"
+   }
+  ]
  },
  {
   "name": "poke",
@@ -1865,7 +2964,15 @@
   "examples": [
    "{prefix}poke @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Who you want to poke"
+   }
+  ]
  },
  {
   "name": "pat",
@@ -1876,7 +2983,15 @@
   "examples": [
    "{prefix}pat @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Who you want to headpat"
+   }
+  ]
  },
  {
   "name": "bonk",
@@ -1887,7 +3002,15 @@
   "examples": [
    "{prefix}bonk @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Who you want to bonk"
+   }
+  ]
  },
  {
   "name": "highfive",
@@ -1901,6 +3024,14 @@
   ],
   "aliases": [
    "hi5"
+  ],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Who you want to high-five"
+   }
   ]
  },
  {
@@ -1912,7 +3043,15 @@
   "examples": [
    "{prefix}cuddle @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Who you want to cuddle"
+   }
+  ]
  },
  {
   "name": "roast",
@@ -1923,7 +3062,15 @@
   "examples": [
    "{prefix}roast @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Who you want to roast"
+   }
+  ]
  },
  {
   "name": "compliment",
@@ -1934,7 +3081,15 @@
   "examples": [
    "{prefix}compliment @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Who you want to compliment"
+   }
+  ]
  },
  {
   "name": "ship",
@@ -1946,7 +3101,21 @@
    "{prefix}ship @member",
    "{prefix}ship @a @b"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "First member"
+   },
+   {
+    "name": "member2",
+    "required": false,
+    "type": "user",
+    "about": "Second member (defaults to you)"
+   }
+  ]
  },
  {
   "name": "vibecheck",
@@ -1960,6 +3129,14 @@
   ],
   "aliases": [
    "vibe"
+  ],
+  "slash": [
+   {
+    "name": "member",
+    "required": false,
+    "type": "user",
+    "about": "Member to vibe-check (defaults to you)"
+   }
   ]
  },
  {
@@ -1971,7 +3148,15 @@
   "examples": [
    "{prefix}rps @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Who you want to challenge"
+   }
+  ]
  },
  {
   "name": "duel",
@@ -1982,6 +3167,14 @@
   "examples": [
    "{prefix}duel @member"
   ],
-  "aliases": []
+  "aliases": [],
+  "slash": [
+   {
+    "name": "member",
+    "required": true,
+    "type": "user",
+    "about": "Who you want to duel"
+   }
+  ]
  }
 ]

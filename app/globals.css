@@ -865,3 +865,7 @@ main.issue { max-width:none; min-height:70vh; padding:var(--s6) clamp(var(--s3),
 .lastnote span { color:var(--muted); font-size:.875rem; }
 /* Phones: the search sits under the top bar and the category chips stay on one line */
 @media (max-width:45rem) { .finder { top:3.75rem; } .finder .jump { flex-wrap:nowrap; overflow-x:auto; } .finder .jump a { white-space:nowrap; } .commandgroup { scroll-margin-top:12rem; } }
+
+/* Glass header, and public pages that use the whole width */
+.bar { background:color-mix(in srgb,var(--bg) 62%,transparent); -webkit-backdrop-filter:blur(16px) saturate(1.6); backdrop-filter:blur(16px) saturate(1.6); border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent); }
+.bar nav, body > main { max-width:none; padding-inline:clamp(1.25rem,5vw,6rem); }
