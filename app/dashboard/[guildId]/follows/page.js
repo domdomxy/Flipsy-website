@@ -1,4 +1,5 @@
-import { X } from 'lucide-react';
+import FollowActions from '../../../../components/FollowActions';
+import Mention from '../../../../components/Mention';
 import FollowPicker from '../../../../components/FollowPicker';
 import { PLATFORMS } from '../../../../lib/platforms';
 import InfoTip from '../../../../components/InfoTip';
@@ -51,7 +52,7 @@ export default async function Page({ params, searchParams }) {
             <p className="actions"><Submit className="button">Follow account</Submit></p>
           </form>
           <section className="followbox">
-            <h2><span className="withtip">Following<InfoTip text="Press × on an account to stop following it." /></span> <span>{follows.length} of 15</span></h2>
+            <h2><span className="withtip">Following<InfoTip text="Use the pencil to edit a follow, or × to stop following it." /></span> <span>{follows.length} of 15</span></h2>
             {follows.length === 0 ? <p className="quiet">Nothing yet. Accounts you follow show up here.</p> : (
               <ul className="followlist">
                 {follows.map((f) => {
@@ -61,14 +62,10 @@ export default async function Page({ params, searchParams }) {
                       <Icon size={20} aria-hidden="true" />
                       <span>
                         <a href={link[f.platform](f.account)} target="_blank" rel="noreferrer">{f.platform === 'youtube' ? `Channel ${f.account}` : f.account}</a>
-                        <small>{name} in #{nameOf(state.channels, f.channel) ?? 'deleted channel'}{f.role && `, mentions @${nameOf(state.roles, f.role) ?? 'deleted role'}`}</small>
+                        <small>{name} in {nameOf(state.channels, f.channel) ? <Mention name={nameOf(state.channels, f.channel)} /> : 'a deleted channel'}
+                          {f.role && <>, mentions {nameOf(state.roles, f.role) ? <Mention role name={nameOf(state.roles, f.role)} color={state.roles.find((r) => r.id === f.role).color} /> : 'a deleted role'}</>}</small>
                       </span>
-                      <form action={send}>
-                        <input type="hidden" name="guild" value={g} />
-                        <input type="hidden" name="type" value="follow_remove" />
-                        <input type="hidden" name="id" value={f.id} />
-                        <Submit className="unfollow" aria-label={`Stop following ${f.account}`} title="Stop following"><X size={16} aria-hidden="true" /></Submit>
-                      </form>
+                      <FollowActions guild={g} follow={f} channels={state.channels} roles={state.roles} />
                     </li>
                   );
                 })}

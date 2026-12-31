@@ -965,3 +965,12 @@ details[open] > summary:not(.menu summary, .rowmenu summary)::after { transform:
 .followgrid + .guide, p + .guide { margin-top:var(--s4); }
 
 .shell .followbox h2 .withtip { color:inherit; font-size:inherit; font-weight:inherit; }
+
+/* Discord-style mentions; a role passes its own colour in --mention */
+.mention { display:inline-block; padding:0 .25em; border-radius:.25rem; font-weight:500; line-height:1.4; overflow-wrap:anywhere;
+  background:color-mix(in srgb,var(--mention,#5865f2) 18%,transparent); color:color-mix(in srgb,var(--mention,#5865f2) 65%,var(--ink)); }
+
+.savebar { position:sticky; bottom:var(--s3); z-index:4; display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:var(--s2); margin-top:var(--s4); padding:var(--s2) var(--s3); background:var(--panel); border:1px solid var(--accent); border-radius:var(--r-card); }
+.savebar p { margin:0 auto 0 0; font-weight:600; }
+.reasonbox input, .reasonbox select { width:100%; min-height:2.75rem; padding:0 var(--s3); font:inherit; font-weight:400; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:var(--r-button); }
+.reasonbox label + label { margin-top:var(--s3); }

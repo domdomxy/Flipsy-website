@@ -2,7 +2,9 @@
 import Toast from './Toast';
 import InfoTip from './InfoTip';
 import { useEffect, useState } from 'react';
-import { toggleCommand } from '../lib/actions';
+import SaveBar from './SaveBar';
+import Mention from './Mention';
+import { saveToggles } from '../lib/actions';
 
 const CATEGORIES = ['moderation', 'utility', 'fun', 'economy', 'levels', 'music', 'voice', 'tickets', 'welcome', 'general'];
 // The bot never lets these be switched off
@@ -23,11 +25,13 @@ function enabled(scopes, { name, category }) {
 
 export default function CommandSwitches({ guild, prefix, commands, rules, readOnly, channels, channelRules }) {
   // Scope '' is the whole server, otherwise a channel ID
-  const [all, setAll] = useState(() => ({ ...channelRules, '': rules ?? {} }));
+  const [saved, setSaved] = useState(() => ({ ...channelRules, '': rules ?? {} }));
+  // Switches changed but not saved yet, keyed by scope and target
+  const [edits, setEdits] = useState({});
   const [channel, setChannel] = useState('');
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
-  const [saving, setSaving] = useState({});
+  const [busy, setBusy] = useState(false);
   // The loading screen shows first, so the browser and Next miss the #category in the link
   useEffect(() => {
     const target = document.getElementById(window.location.hash.slice(1));
@@ -35,6 +39,10 @@ export default function CommandSwitches({ guild, prefix, commands, rules, readOn
     const frame = requestAnimationFrame(() => target.scrollIntoView());
     return () => cancelAnimationFrame(frame);
   }, []);
+  const keyOf = (target) => (CATEGORIES.includes(target) ? `cat:${target}` : `cmd:${target}`);
+  const all = { ...saved };
+  for (const { scope, target, on } of Object.values(edits)) all[scope] = { ...all[scope], [keyOf(target)]: on };
+  const changes = Object.values(edits);
   const scopes = channel ? [all[channel] ?? {}, all['']] : [all['']];
   // A leading prefix or slash is ignored, so "!ban" and "/ban" both find ban
   let needle = query.trim().toLowerCase();
@@ -48,18 +56,30 @@ export default function CommandSwitches({ guild, prefix, commands, rules, readOn
     .map(([id, r]) => [id, Object.keys(r).filter((k) => r[k] === false)])
     .filter(([, keys]) => keys.length);
 
-  async function set(target, on, scope = channel) {
-    const key = CATEGORIES.includes(target) ? `cat:${target}` : `cmd:${target}`;
-    const before = all[scope] ?? {};
-    setError('');
-    setAll((a) => ({ ...a, [scope]: { ...a[scope], [key]: on } }));
-    setSaving((s) => ({ ...s, [target]: true }));
-    try { await toggleCommand(guild, target, on, scope); }
-    catch {
-      setAll((a) => ({ ...a, [scope]: before }));
-      setError(`Could not save ${target}. Try again.`);
-    }
-    setSaving((s) => ({ ...s, [target]: false }));
+  // What the switch showed before any unsaved change
+  function before(target, scope) {
+    const chain = scope ? [saved[scope] ?? {}, saved['']] : [saved['']];
+    const command = commands.find((c) => c.name === target);
+    if (command) return enabled(chain, command);
+    return chain.find((r) => keyOf(target) in r)?.[keyOf(target)] ?? true;
+  }
+
+  function set(target, on, scope = channel) {
+    setEdits((current) => {
+      const next = { ...current, [`${scope}|${target}`]: { scope, target, on } };
+      if (on === before(target, scope)) delete next[`${scope}|${target}`];
+      return next;
+    });
+  }
+
+  async function save() {
+    setBusy(true); setError('');
+    try {
+      await saveToggles(guild, changes.map(({ scope, target, on }) => ({ target, on, channel: scope })));
+      setSaved(all);
+      setEdits({});
+    } catch { setError('Could not save your changes. Try again.'); }
+    setBusy(false);
   }
 
   return (
@@ -81,7 +101,7 @@ export default function CommandSwitches({ guild, prefix, commands, rules, readOn
             {offByChannel.length === 0 && <p>Nothing is turned off in a specific channel.</p>}
             {offByChannel.map(([id, keys]) => (
               <div key={id} className="offrow">
-                <b>#{channelName(id)}</b>
+                <b><Mention name={channelName(id)} /></b>
                 {keys.map((k) => {
                   const target = k.slice(4);
                   const label = k.startsWith('cat:') ? `${title(target)} category` : prefix + target;
@@ -112,7 +132,7 @@ export default function CommandSwitches({ guild, prefix, commands, rules, readOn
                   <header>
                     <h3>{prefix}{c.name}</h3>
                     {readOnly ? off && <small>Turned off here</small> : locked ? <small>Always on</small> : (
-                      <input type="checkbox" role="switch" aria-label={`${c.name} command`} checked={on} disabled={!rules || saving[c.name]} aria-busy={!!saving[c.name]} onChange={(e) => set(c.name, e.target.checked)} />
+                      <input type="checkbox" role="switch" aria-label={`${c.name} command`} checked={on} disabled={!rules || busy} onChange={(e) => set(c.name, e.target.checked)} />
                     )}
                   </header>
                   <p>{c.description}</p>
@@ -128,6 +148,7 @@ export default function CommandSwitches({ guild, prefix, commands, rules, readOn
           </div>
         </section>
       ))}
+      {!readOnly && <SaveBar count={changes.length} busy={busy} onSave={save} onDiscard={() => setEdits({})} />}
     </>
   );
 }

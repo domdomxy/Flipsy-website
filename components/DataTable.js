@@ -33,7 +33,7 @@ export default function DataTable({ guild, noun, columns, rows, newHref, removeT
               <tr key={r.key}>
                 {r.cells.map((c, i) => (
                   <td key={i} data-label={columns[i]}>
-                    {c?.tone ? <span className={`badge ${c.tone}`}>{c.text}</span>
+                    {c?.tone ? <span className={c.tone === 'mention' ? 'mention' : `badge ${c.tone}`}>{c.text}</span>
                       : c?.text !== undefined ? <><span className="primary">{c.text}</span>{c.sub && <span className="secondary">{plain(c.sub)}</span>}</>
                       : <span>{c}</span>}
                   </td>

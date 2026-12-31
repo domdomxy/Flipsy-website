@@ -12,7 +12,9 @@
 .followlist { display:grid; gap:var(--s2); margin:0; padding:0; list-style:none; }
 .followlist li { display:flex; align-items:center; gap:var(--s3); padding:var(--s3); border:1px solid var(--line); border-radius:var(--r-button); }
 .followlist li > svg { flex:none; color:var(--accent); }
-.followlist span { display:grid; flex:1; min-width:0; overflow-wrap:anywhere; }
+.followlist li > span { display:grid; flex:1; min-width:0; overflow-wrap:anywhere; }
 .unfollow { display:grid; place-items:center; width:2.25rem; height:2.25rem; padding:0; border:1px solid var(--line); border-radius:50%; background:none; color:inherit; cursor:pointer; }
-.unfollow:hover { border-color:#d1434b; color:#d1434b; }
+.followactions { display:flex; gap:var(--s2); }
+.unfollow.edit:hover { border-color:var(--accent); color:var(--accent); }
+.unfollow.remove:hover { border-color:#d1434b; color:#d1434b; }
 @media (max-width:60rem) { .followgrid { grid-template-columns:minmax(0,1fr); } }

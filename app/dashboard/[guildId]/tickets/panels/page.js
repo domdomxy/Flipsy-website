@@ -14,7 +14,7 @@ export default async function Page({ params, searchParams }) {
   const channel = (id) => state.channels.find((c) => c.id === id)?.name;
   const rows = (state?.panels ?? []).map((p) => ({
     key: p.slot,
-    cells: [{ text: p.title || 'Need help?', sub: p.description }, p.posted ? `#${channel(p.posted) ?? 'unknown'}` : '—', p.button || 'Open a ticket', p.posted ? { text: 'Posted', tone: 'good' } : { text: 'Draft', tone: 'warn' }],
+    cells: [{ text: p.title || 'Need help?', sub: p.description }, p.posted ? { text: `#${channel(p.posted) ?? 'unknown'}`, tone: 'mention' } : '—', p.button || 'Open a ticket', p.posted ? { text: 'Posted', tone: 'good' } : { text: 'Draft', tone: 'warn' }],
     edit: `${base}/edit?slot=${p.slot}`,
     remove: { slot: p.slot },
   }));

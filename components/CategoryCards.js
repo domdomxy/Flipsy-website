@@ -3,7 +3,8 @@ import Toast from './Toast';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Shield, Wrench, PartyPopper, Coins, Trophy, Music, Mic, Ticket, Hand, Info } from 'lucide-react';
-import { toggleCategory } from '../lib/actions';
+import SaveBar from './SaveBar';
+import { saveToggles } from '../lib/actions';
 
 const CATEGORIES = [
   ['moderation', 'Moderation', Shield], ['utility', 'Utility', Wrench], ['fun', 'Fun', PartyPopper],
@@ -13,15 +14,22 @@ const CATEGORIES = [
 
 // off is null until the bot has published its command rules
 export default function CategoryCards({ guild, counts, off }) {
+  const [saved, setSaved] = useState(off ?? []);
   const [disabled, setDisabled] = useState(off ?? []);
   const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const changed = CATEGORIES.map(([key]) => key).filter((k) => saved.includes(k) !== disabled.includes(k));
 
-  async function set(key, enabled) {
-    const before = disabled;
-    setError('');
-    setDisabled(enabled ? before.filter((k) => k !== key) : [...before, key]);
-    try { await toggleCategory(guild, key, enabled); }
-    catch { setDisabled(before); setError('Could not save that change. Try again.'); }
+  const set = (key, enabled) => setDisabled((list) => (enabled ? list.filter((k) => k !== key) : [...list, key]));
+
+  async function save() {
+    const next = disabled;
+    setBusy(true); setError('');
+    try {
+      await saveToggles(guild, changed.map((k) => ({ target: k, category: true, on: !next.includes(k) })));
+      setSaved(next);
+    } catch { setError('Could not save your changes. Try again.'); }
+    setBusy(false);
   }
 
   return (
@@ -36,7 +44,7 @@ export default function CategoryCards({ guild, counts, off }) {
               <div>
                 <span className="pic"><Icon size={20} /></span>
                 <label>{off && (on ? 'On' : 'Off')}
-                  <input type="checkbox" role="switch" aria-label={`${name} commands`} checked={!!off && on} disabled={!off} onChange={(e) => set(key, e.target.checked)} />
+                  <input type="checkbox" role="switch" aria-label={`${name} commands`} checked={!!off && on} disabled={!off || busy} onChange={(e) => set(key, e.target.checked)} />
                 </label>
               </div>
               <h3><Link href={`/dashboard/${guild}/commands#${key}`}>{name}</Link></h3>
@@ -45,6 +53,7 @@ export default function CategoryCards({ guild, counts, off }) {
           );
         })}
       </div>
+      <SaveBar count={changed.length} busy={busy} onSave={save} onDiscard={() => setDisabled(saved)} />
     </>
   );
 }
