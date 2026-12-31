@@ -1,10 +1,11 @@
 import { adminGuild, discord, myGuilds } from '../../../lib/discord';
 import Blocked from '../../../components/Blocked';
+import QueueNotice from '../../../components/QueueNotice';
 import { blocked } from '../../../lib/blocked';
 
 export default async function ServerLayout({ children, params }) {
   const { guildId } = await params;
-  if (await adminGuild(guildId)) return children;
+  if (await adminGuild(guildId)) return <><QueueNotice guild={guildId} />{children}</>;
   const entry = await blocked(guildId);
   // the reason is only for people who were in that server
   const mine = entry && (await myGuilds())?.some((g) => g.id === guildId);

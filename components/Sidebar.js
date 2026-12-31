@@ -102,8 +102,8 @@ export default function Sidebar({ user, servers, owner, moderator }) {
 
       <div className="navscroll">
       <nav className="sidenav">
-        {[...links, ...(inServer ? [] : [{ heading: 'Help' }, ['/dashboard/report', 'Report', Flag]]), ...(inServer ? [] : owner ? [{ heading: 'Bot owner' }, ['/dashboard/owner', 'All servers', Globe], ['/dashboard/owner/reports', 'Reports', Flag], ['/dashboard/owner/issues', 'Website issues', Bug], ...blacklists]
-          : moderator ? [{ heading: 'Moderator' }, ['/dashboard/owner/reports', 'Reports', Flag], ...blacklists] : [])].map((item) => {
+        {[...links, ...(inServer ? [] : owner ? [{ heading: 'Bot owner' }, ['/dashboard/owner', 'All servers', Globe], ['/dashboard/owner/reports', 'Reports', Flag], ['/dashboard/owner/issues', 'Website issues', Bug], ...blacklists]
+          : moderator ? [{ heading: 'Moderator' }, ['/dashboard/owner/reports', 'Reports', Flag], ...blacklists] : []), ...(inServer ? [] : [{ heading: 'Help' }, ['/dashboard/report', 'Report', Flag]])].map((item) => {
           if (!Array.isArray(item)) return <p key={item.heading ?? item.sub} className={item.heading ? 'navhead' : 'navsub'}>{item.heading ?? item.sub}</p>;
           const [href, label, I, child] = item;
           return label === null ? (

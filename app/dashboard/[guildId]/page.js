@@ -1,6 +1,9 @@
 import Toast from '../../../components/Toast';
 import InfoTip from '../../../components/InfoTip';
 import Submit from '../../../components/Submit';
+import SetupList from '../../../components/SetupList';
+import { overlay } from '../../../lib/overlay';
+import { queued } from '../../../lib/queue';
 import { redirect } from 'next/navigation';
 import CategoryCards from '../../../components/CategoryCards';
 import { adminGuild } from '../../../lib/discord';
@@ -20,7 +23,7 @@ async function save(formData) {
   redirect(`${page}?status=saved&t=${Date.now()}`);
 }
 
-const MESSAGES = { saved: 'Saved. Flipsy picks it up within 30 seconds.', invalid: 'Use 1 to 5 characters, no spaces or backticks, not starting with / or <.' };
+const MESSAGES = { saved: 'Saved. Flipsy picks it up within 30 seconds, or when it’s back online.', invalid: 'Use 1 to 5 characters, no spaces or backticks, not starting with / or <.' };
 
 export const metadata = { title: 'Overview' };
 
@@ -30,7 +33,8 @@ export default async function Overview({ params, searchParams }) {
   const guild = await adminGuild(guildId);
   if (!guild) return null;
   const prefix = (await redis('HGET', 'prefixes', guildId)) ?? '!';
-  const state = JSON.parse((await redis('GET', `state:${guildId}`)) ?? '{}');
+  const published = JSON.parse((await redis('GET', `state:${guildId}`)) ?? 'null');
+  const state = overlay(published, await queued(guildId)) ?? {};
   const counts = {};
   for (const c of commands) counts[c.category] = (counts[c.category] ?? 0) + 1;
   const stats = [['Members', guild.approximate_member_count ?? 'Unknown'], ['Prefix', prefix], ['Prefix commands', commands.length], ['Slash commands', SLASH_COMMANDS]];
@@ -42,6 +46,7 @@ export default async function Overview({ params, searchParams }) {
         <div><h1>{guild.name}</h1><p>Manage Flipsy in this server. Most commands work with the prefix or a slash.</p></div>
         <dl>{stats.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </section>
+      {published && <SetupList guild={guildId} state={state} />}
       <h2>Command prefix<InfoTip text="What members type before a text command. Slash commands don’t need it." /></h2>
       <form action={save} className="card editor">
         <input type="hidden" name="guild" value={guildId} />

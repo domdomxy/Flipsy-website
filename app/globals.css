@@ -872,3 +872,29 @@ main.issue { max-width:none; min-height:70vh; padding:var(--s6) clamp(var(--s3),
 .commandgroup.three > div { grid-template-columns:repeat(3,minmax(0,1fr)); }
 @media (max-width:70rem) { .commandgroup.three > div { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:45rem) { .commandgroup.three > div { grid-template-columns:minmax(0,1fr); } }
+
+/* setup checklist and offline queue */
+.setup { border:1px solid var(--line); border-radius:var(--r-card); background:var(--card); margin:var(--s4) 0 var(--s5); overflow:hidden; }
+.setup header { display:flex; align-items:center; gap:var(--s3); padding:var(--s3) var(--s4); }
+.setup h2 { margin:0 auto 0 0; font-size:1.25rem; }
+.setup header span, .setup small, .setup li span { color:var(--muted); font-size:.875rem; }
+.setup progress { width:8rem; height:.5rem; appearance:none; border:0; border-radius:1rem; overflow:hidden; background:var(--line); }
+.setup progress::-webkit-progress-bar { background:var(--line); }
+.setup progress::-webkit-progress-value { background:var(--accent); }
+.setup progress::-moz-progress-bar { background:var(--accent); }
+.setup ul { list-style:none; margin:0; padding:0; }
+.setup li { border-top:1px solid var(--line); }
+.setup li > * { display:flex; align-items:center; gap:var(--s3); min-height:3.5rem; padding:var(--s2) var(--s4); color:var(--ink); text-decoration:none; }
+.setup li a:hover { background:color-mix(in srgb,var(--ink) 5%,transparent); }
+.setup li a:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+.setup li i { flex:none; display:grid; place-items:center; width:1.5rem; height:1.5rem; border:1px solid var(--muted); border-radius:50%; }
+.setup li b { font-weight:500; }
+.setup li a span { display:flex; align-items:center; gap:var(--s1); margin-left:auto; white-space:nowrap; }
+.setup li[data-done="true"] i { border-color:var(--accent); background:var(--accent); color:var(--on); }
+.setup li[data-done="true"] b { color:var(--muted); font-weight:400; }
+.setup .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); min-height:0; padding:0; }
+@media (max-width:30rem) { .setup progress, .setup small { display:none; } }
+.queued { border:1px solid #c98a12; border-radius:var(--r-card); padding:var(--s3) var(--s4); margin-bottom:var(--s4); }
+.queued h2 { margin:0; font-size:1rem; }
+.queued p { margin:var(--s1) 0 0; color:var(--muted); }
+.queued summary { cursor:pointer; margin-top:var(--s2); }

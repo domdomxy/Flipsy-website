@@ -57,7 +57,7 @@ export function Waiting({ sent, notice }) {
   return <div role="status">{message && (message === 'saving'
     ? <Flash kind="saving" text="Sending your change to Flipsy." />
     : message === 'silent'
-      ? <Flash kind="error" title="No reply from Flipsy" text="Refresh in a minute to check whether your change was saved." />
+      ? <Flash kind="success" title="Saved, waiting for Flipsy" text="Your change is queued and applies when Flipsy picks it up." />
       : <Flash kind={kindOf(message)} text={message === 'Done.' ? 'Flipsy applied your change.' : message} />)}</div>;
 }
 
