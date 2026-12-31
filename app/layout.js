@@ -7,6 +7,12 @@ export const metadata = { title: { default: 'Flipsy', template: '%s · Flipsy' }
 
 const initTheme = `try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}`;
 
+const FOOTER = [
+  ['Product', [['Features', '/#features'], ['Commands list', '/commands'], ['Dashboard', '/dashboard'], ['Add to Discord', invite()]]],
+  ['Resources', [['About', '/about'], ['Status', '/status'], ['Bot source code', 'https://github.com/domdomxy/Flipsy'], ['Website source code', 'https://github.com/domdomxy/Flipsy-website'], ['Report a website problem', '/report-issue']]],
+  ['Legal', [['Terms of use', '/terms'], ['Privacy', '/privacy'], ['Copyright', '/copyright']]],
+];
+
 export default async function RootLayout({ children }) {
   const signedIn = (await cookies()).has('token');
   return (
@@ -36,16 +42,18 @@ export default async function RootLayout({ children }) {
         </div>
         {children}
         <footer>
-          <strong>© {new Date().getFullYear()} Flipsy Bot</strong>
-          <a href="/about">About</a>
-          <a href="/commands">Commands list</a>
-          <a href="/status">Status</a>
-          <a href="/dashboard">Dashboard</a>
-          <a href="https://github.com/domdomxy/Flipsy">GitHub</a>
-          <a href="/terms">Terms of use</a>
-          <a href="/privacy">Privacy</a>
-          <a href="/copyright">Copyright</a>
-          <a href="/report-issue">Report a website problem</a>
+          <div className="about">
+            <a href="/" className="brand"><img src="/logo.png" alt="" className="avatar" /> Flipsy Bot</a>
+            <p className="slogan">One bot. Every corner of your server.</p>
+            <p>Moderation, levels, music, games and support tickets, set up from the web.</p>
+          </div>
+          {FOOTER.map(([title, links]) => (
+            <nav key={title} aria-label={title}>
+              <b>{title}</b>
+              {links.map(([name, href]) => <a key={name} href={href}>{name}</a>)}
+            </nav>
+          ))}
+          <p className="legalline">© {new Date().getFullYear()} Flipsy Bot. Open source under the MIT licence.</p>
         </footer>
       </body>
     </html>

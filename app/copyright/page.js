@@ -4,19 +4,24 @@ export const metadata = { title: "Copyright", description: "Who owns what on Fli
 
 const SECTIONS = [
   [
-    "Flipsy",
-    "The bot’s own code, design and text belong to its creator.",
-    "© 2026 domdomxy. All rights reserved unless a repository says otherwise. Seeing the source on GitHub does not by itself give permission to reuse it."
+    "Open source code",
+    "Anyone may reuse the code of the bot and the website.",
+    "© 2026 domdomxy. Both are released under the MIT licence. You may use, copy, modify, publish, share and even sell copies of the code, as long as the copyright and licence notice stay with it."
+  ],
+  [
+    "No responsibility for reuse",
+    "Whoever reuses the code answers for what they do with it.",
+    "The code is provided without warranty. The author is not responsible or liable for copies or modified versions, for what they are used for, for the data they collect or for any damage they cause. Reusing the code does not make your project official, and you must not suggest that the author runs or endorses it."
   ],
   [
     "NoodleCore",
-    "The characters and their artwork belong to NoodleCore.",
-    "Flipsy, Jade, Illie and related art come from the NoodleCore animated series. All rights in them remain with their creators. This bot is inspired by the show, and this page does not claim ownership of those characters."
+    "The characters and artwork are not covered by the licence.",
+    "Flipsy, Jade, Illie and related art come from the NoodleCore animated series. All rights remain with their creators. This bot is inspired by the show and claims no ownership. If you reuse the code, replace that art and the character’s name unless you have permission of your own."
   ],
   [
     "Pictures and other material",
-    "Backgrounds and tools belong to their respective authors.",
-    "Several card backgrounds are paintings in the public domain or space imagery from NASA and ESA, loaded from Wikimedia Commons, where each file lists its source and licence. Fonts and software libraries keep their own licences. Discord is a trademark of Discord Inc."
+    "Each keeps its own terms.",
+    "Several card backgrounds are public domain paintings or space imagery from NASA and ESA, loaded from Wikimedia Commons, where each file lists its source and licence. Fonts and software libraries keep their own licences. Discord is a trademark of Discord Inc."
   ],
   [
     "Your content",

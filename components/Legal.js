@@ -16,24 +16,25 @@ export default function Legal({ path, title, intro, sections }) {
         <p>{intro}</p>
         <small>Last updated 31 December 2026</small>
       </header>
-      <div className="legalbody">
-        <aside>
-          <b>On this page</b>
-          <ol>{sections.map(([name]) => <li key={name}><a href={`#${slug(name)}`}>{name}</a></li>)}</ol>
-        </aside>
-        <div>
-          {sections.map(([name, short, ...blocks], i) => (
-            <section key={name} id={slug(name)}>
-              <h2><span>{i + 1}.</span> {name}</h2>
-              <p className="short">{short}</p>
-              {blocks.map((block, n) => Array.isArray(block)
-                ? <ul key={n}>{block.map((item) => <li key={item}>{item}</li>)}</ul>
-                : <p key={n}>{block}</p>)}
-            </section>
-          ))}
-          <p className="contact">Questions or requests: <a href={SUPPORT}>ask on the Flipsy support server</a>.</p>
-        </div>
-      </div>
+      <ol className="toc" aria-label="On this page">
+        {sections.map(([name]) => <li key={name}><a href={`#${slug(name)}`}>{name}</a></li>)}
+      </ol>
+      {sections.map(([name, short, ...blocks], i) => (
+        <section key={name} id={slug(name)}>
+          {/* the heading stays in view while its text scrolls past */}
+          <div className="heading">
+            <span>{i + 1}</span>
+            <h2>{name}</h2>
+          </div>
+          <div>
+            <p className="short">{short}</p>
+            {blocks.map((block, n) => Array.isArray(block)
+              ? <ul key={n}>{block.map((item) => <li key={item}>{item}</li>)}</ul>
+              : <p key={n}>{block}</p>)}
+          </div>
+        </section>
+      ))}
+      <p className="contact">Questions or requests: <a href={SUPPORT}>ask on the Flipsy support server</a>.</p>
     </main>
   );
 }

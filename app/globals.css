@@ -65,8 +65,15 @@ details:not(.menu):not(.card) { padding:var(--s3) 0; border-bottom:1px solid var
 summary { cursor:pointer; font-weight:600; }
 .cta { margin-top:var(--s7); padding:var(--s6) var(--s4); text-align:center; border-radius:var(--r-card); background:color-mix(in srgb,var(--accent) 12%,var(--panel)); border:1px solid color-mix(in srgb,var(--accent) 28%,transparent); color:var(--ink); }
 .cta h2 { margin-top:0; } .cta p { margin-inline:auto; }
-footer { display:flex; flex-wrap:wrap; gap:var(--s4); padding-block:var(--s6); margin-top:var(--s6); border-top:1px solid var(--line); }
-footer strong { margin-right:auto; }
+footer { display:grid; grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)); gap:var(--s6) var(--s4); padding-block:4rem 2rem; margin-top:var(--s6); border-top:1px solid var(--line); }
+body > footer { max-width:none; padding-inline:clamp(1.25rem,8vw,10rem); background:var(--panel); }
+footer nav { display:flex; flex-direction:column; align-items:flex-start; gap:.875rem; max-width:none; margin:0; padding:0; }
+footer nav a { color:var(--muted); text-decoration:none; } footer nav a:hover { color:var(--ink); text-decoration:underline; }
+footer .about { max-width:22rem; color:var(--muted); }
+footer .about .brand { color:var(--ink); }
+footer .slogan { margin:1.5rem 0 .75rem; font-size:1.75rem; font-weight:600; line-height:1.25; color:var(--ink); }
+footer .legalline { grid-column:1 / -1; max-width:none; margin:0; padding-top:1.5rem; border-top:1px solid var(--line); color:var(--muted); font-size:.875rem; }
+@media (max-width:50rem) { footer { grid-template-columns:repeat(2,minmax(0,1fr)); } footer .about { grid-column:1 / -1; } }
 .command { padding:var(--s3) 0; margin:0; border-bottom:1px solid var(--line); }
 .command small { margin-left:var(--s2); color:var(--muted); }
 
