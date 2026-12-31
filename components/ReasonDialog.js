@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { Trash2, TriangleAlert } from 'lucide-react';
 import Submit from './Submit';
 
 // Confirmation window. It submits `action` with `fields`, or calls `onConfirm` instead.
@@ -11,7 +10,6 @@ export default function ReasonDialog({ title, text, askFor, hint, confirmLabel, 
   const id = useId();
   useEffect(() => { box.current?.showModal(); }, []);
   const simple = !askFor && !children;
-  const Icon = /delete|remove/i.test(confirmLabel) ? Trash2 : TriangleAlert;
 
   // drawn on the body so a closing row menu can't hide it
   return createPortal(
@@ -19,18 +17,15 @@ export default function ReasonDialog({ title, text, askFor, hint, confirmLabel, 
       <form action={action} onSubmit={(e) => { if (onConfirm) { e.preventDefault(); onConfirm(); } setTimeout(onClose); }}>
         {Object.entries(fields).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
         <div className="reasonbody">
-          {danger && <span className="reasonicon"><Icon size={20} aria-hidden="true" /></span>}
-          <div>
-            <h2 id={id}>{title}</h2>
-            {text && <p id={`${id}-text`}>{text}</p>}
-            {children}
-            {askFor && (
-              <label>{askFor.label}
-                <textarea name={askFor.name} rows={4} required minLength={3} maxLength={300} autoFocus />
-                {hint && <small>{hint}</small>}
-              </label>
-            )}
-          </div>
+          <h2 id={id}>{title}</h2>
+          {text && <p id={`${id}-text`}>{text}</p>}
+          {children}
+          {askFor && (
+            <label>{askFor.label}
+              <textarea name={askFor.name} rows={4} required minLength={3} maxLength={300} autoFocus />
+              {hint && <small>{hint}</small>}
+            </label>
+          )}
         </div>
         <div className="reasonfoot">
           <button type="button" className="button ghost" autoFocus={simple} onClick={() => box.current.close()}>{cancelLabel}</button>
