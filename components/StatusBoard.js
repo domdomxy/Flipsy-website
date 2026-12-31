@@ -1,4 +1,5 @@
 'use client';
+import InfoTip from './InfoTip';
 import { useEffect, useState } from 'react';
 import PingChart from './PingChart';
 
@@ -65,12 +66,12 @@ export default function StatusBoard() {
 
       <div className="statusgrid">
       <section className="panel">
-        <header><h2>Response time</h2>{values.length > 0 && <p>Last {values.length} checks</p>}</header>
+        <header><h2>Response time<InfoTip text="How quickly Discord answers Flipsy. Lower is better." /></h2>{values.length > 0 && <p>Last {values.length} checks</p>}</header>
         {values.length ? <PingChart pings={pings} /> : <p className="hint">Nothing to draw yet.</p>}
       </section>
 
       <section className="panel">
-        <header><h2>Services</h2></header>
+        <header><h2>Services<InfoTip text="Whether each part of Flipsy is working right now." /></h2></header>
         <ul className="services">
           {services.map(([name, label, tone]) => <li key={name}><span>{name}</span><b data-tone={tone}>{label}</b></li>)}
         </ul>

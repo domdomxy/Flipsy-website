@@ -1,3 +1,4 @@
+import InfoTip from '../../../../../components/InfoTip';
 import Link from 'next/link';
 import TagEditor from '../../../../../components/TagEditor';
 import { load } from '../../../../../lib/state';
@@ -15,7 +16,7 @@ export default async function Page({ params, searchParams }) {
   return (
     <>
       <p><Link href={`/dashboard/${g}/tags`}>Back to tags</Link></p>
-      <h1>{name ? 'Edit tag' : 'New tag'}</h1>
+      <h1>{name ? 'Edit tag' : 'New tag'}<InfoTip text="A saved message members call up by its name." /></h1>
       {name && !item ? <p>That tag no longer exists.</p> : <TagEditor key={JSON.stringify(item ?? null)} guild={g} tag={item} />}
     </>
   );

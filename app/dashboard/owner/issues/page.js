@@ -26,8 +26,7 @@ export default async function Page({ searchParams }) {
   return (
     <>
       {done && <Toast key={done} text="Issue deleted." clear={['done']} />}
-      <h1>Website issues<InfoTip text="Problems sent from the Report a website problem page." /></h1>
-      <p>Open an issue to see its details.</p>
+      <h1>Website issues<InfoTip text="Open an issue to see its details. Problems sent from the Report a website problem page." /></h1>
       <OwnerTable empty="No website problems reported." noun="issue" columns={['Issue', 'Page', 'Reporter', 'Status']} rows={rows}
         filters={[{ key: 'status', label: 'Status', options: [['open', 'Open'], ['review', 'In review'], ['fixed', 'Fixed'], ['dismissed', 'Dismissed']] }]} />
     </>

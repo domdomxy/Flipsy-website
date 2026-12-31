@@ -1,3 +1,4 @@
+import InfoTip from '../../../../../components/InfoTip';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Waiting } from '../../../../../components/Editor';
@@ -26,8 +27,7 @@ export default async function Page({ params, searchParams }) {
 
   return (
     <>
-      <h1>{title}</h1>
-      <p>{about} Channel-specific switches are on the <Link href={`/dashboard/${guildId}/commands#welcome`}>Commands page</Link>.</p>
+      <h1>{title}<InfoTip text={`${about} Channel switches are on the Commands page.`} /></h1>
       <Waiting sent={sent} notice={notice} />
       {!state?.greetings ? <p>Waiting for Flipsy. Update and restart the bot, then refresh.</p> : (
         <GreetingEditor key={kind + JSON.stringify(saved ?? null)} guild={guildId} kind={kind} command={command} saved={saved} channels={state.channels}

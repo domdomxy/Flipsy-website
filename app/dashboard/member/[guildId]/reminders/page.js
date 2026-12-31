@@ -30,7 +30,7 @@ export default async function Page({ params, searchParams }) {
 
   return (
     <>
-      <h1>Reminders</h1>
+      <h1>Reminders<InfoTip text="Personal reminders and game cooldown alerts." /></h1>
       <Waiting sent={sent} notice={notice} />
       <div className="remindgrid">
       <section>
@@ -49,7 +49,7 @@ export default async function Page({ params, searchParams }) {
       </form>
       </section>
       <section>
-      <h2>Your reminders</h2>
+      <h2>Your reminders<InfoTip text="Reminders still waiting to be sent." /></h2>
       {mine.personal.length === 0 && <p className="card">Nothing is waiting.</p>}
       {mine.personal.map((r) => (
         <form key={r.id} action={remind} className="card reminder">
@@ -61,8 +61,7 @@ export default async function Page({ params, searchParams }) {
       ))}
       </section>
       </div>
-      <h2>Game reminders<InfoTip text="Sent when a game command is ready to use again." /></h2>
-      <p>Flipsy tells you when a cooldown ends. These apply in every server.</p>
+      <h2>Game reminders<InfoTip text="Flipsy tells you when a cooldown ends. These apply in every server." /></h2>
       <div className="gamegrid">
       {GAMES.map(([key, name, how]) => {
         const on = !mine.off.includes(key);

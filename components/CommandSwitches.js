@@ -64,8 +64,8 @@ export default function CommandSwitches({ guild, prefix, commands, rules, readOn
 
   return (
     <>
-      <h1>Commands<InfoTip text="Channel settings take priority over server settings." /></h1>
-      <p>{readOnly ? 'Everything Flipsy can do in this server.' : (rules ? 'Changes reach Flipsy in about 10 seconds. Choose where the switches apply.' : 'Update and restart Flipsy to use the switches.')}</p>
+      <h1>Commands<InfoTip text={readOnly ? 'Everything Flipsy can do in this server.' : 'Choose where the switches apply. Channel settings take priority over server settings. Changes reach Flipsy in about 10 seconds.'} /></h1>
+      {!readOnly && !rules && <p>Update and restart Flipsy to use the switches.</p>}
       {error && <Toast kind="error" text={error} onDone={() => setError('')} />}
       {!readOnly && channels && (
         <>

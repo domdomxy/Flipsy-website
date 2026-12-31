@@ -1,3 +1,4 @@
+import InfoTip from '../../../../../components/InfoTip';
 import { notFound } from 'next/navigation';
 import { Waiting } from '../../../../../components/Editor';
 import OwnerTable from '../../../../../components/OwnerTable';
@@ -43,8 +44,7 @@ export default async function Page({ params, searchParams }) {
 
   return (
     <>
-      <h1>{title}</h1>
-      <p>{about}</p>
+      <h1>{title}<InfoTip text={about} /></h1>
       <Waiting sent={sent} notice={notice} />
       {staff.owner && (
         <form action={blacklistDo} className="addbar">

@@ -1,3 +1,4 @@
+import InfoTip from '../../../../../components/InfoTip';
 import Link from 'next/link';
 import TriggerEditor from '../../../../../components/TriggerEditor';
 import { load } from '../../../../../lib/state';
@@ -15,7 +16,7 @@ export default async function Page({ params, searchParams }) {
   return (
     <>
       <p><Link href={`/dashboard/${g}/triggers`}>Back to triggers</Link></p>
-      <h1>{phrase ? 'Edit trigger' : 'New trigger'}</h1>
+      <h1>{phrase ? 'Edit trigger' : 'New trigger'}<InfoTip text="Choose a phrase and what Flipsy does when someone says it." /></h1>
       {phrase && !item ? <p>That trigger no longer exists.</p> : <TriggerEditor key={JSON.stringify(item ?? null)} guild={g} trigger={item} tags={state.tags} />}
     </>
   );

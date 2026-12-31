@@ -963,3 +963,5 @@ details[open] > summary:not(.menu summary, .rowmenu summary)::after { transform:
 .addchannel { display:flex; align-items:center; justify-content:center; gap:var(--s2); min-height:3rem; border:1px dashed var(--muted); border-radius:var(--r-card); background:none; color:inherit; font:inherit; cursor:pointer; }
 .addchannel:hover { border-color:var(--accent); color:var(--accent); }
 .followgrid + .guide, p + .guide { margin-top:var(--s4); }
+
+.shell .followbox h2 .withtip { color:inherit; font-size:inherit; font-weight:inherit; }

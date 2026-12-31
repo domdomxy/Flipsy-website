@@ -1,4 +1,6 @@
-import { AtSign, Cloud, Gamepad2, Radio, Github, Rss, Twitch, Youtube, X } from 'lucide-react';
+import { X } from 'lucide-react';
+import FollowPicker from '../../../../components/FollowPicker';
+import { PLATFORMS } from '../../../../lib/platforms';
 import InfoTip from '../../../../components/InfoTip';
 import Guide from '../../../../components/Guide';
 import Submit from '../../../../components/Submit';
@@ -9,9 +11,6 @@ import './follows.css';
 
 export const metadata = { title: 'Follows' };
 
-const PLATFORMS = [['youtube', 'YouTube', Youtube, 'New videos'], ['twitch', 'Twitch', Twitch, 'Going live'],
-  ['github', 'GitHub', Github, 'Public activity'], ['rss', 'RSS feed', Rss, 'Blogs, news and more'],
-  ['kick', 'Kick', Radio, 'Going live'], ['bluesky', 'Bluesky', Cloud, 'New posts'], ['mastodon', 'Mastodon', AtSign, 'New posts'], ['steam', 'Steam news', Gamepad2, 'Game updates']];
 const GUIDE = [
   ['How it works', ['Flipsy checks each account every 5 minutes.', 'Only posts made after you follow are announced.', 'A server can follow up to 15 accounts.']],
   ['What to enter', ['YouTube: the @handle or channel ID.', 'Twitch, Kick and GitHub: the username. Bluesky: the handle.', 'Mastodon: @name@server. Steam: the game’s store link or app ID.', 'RSS: the full https address of the feed.']],
@@ -29,27 +28,14 @@ export default async function Page({ params, searchParams }) {
   const nameOf = (list, id) => list?.find((x) => x.id === id)?.name;
   return (
     <>
-      <h1>Follows<InfoTip text="Flipsy checks every 5 minutes. Posts that already exist are not announced." /></h1>
-      <p>Announce new videos, streams and posts in your server.</p>
+      <h1>Follows<InfoTip text="Announce new videos, streams and posts. Flipsy checks every 5 minutes, and posts that already exist are not announced." /></h1>
       <Waiting sent={sent} notice={notice} />
       {!follows ? <p>Waiting for Flipsy. Make sure the bot is up to date and running, then refresh.</p> : (
         <div className="followgrid">
           <form action={send} className="editor followbox">
             <input type="hidden" name="guild" value={g} />
             <input type="hidden" name="type" value="follow_add" />
-            <fieldset className="platforms">
-              <legend>Platform</legend>
-              {PLATFORMS.map(([key, name, Icon, what], i) => (
-                <label key={key}>
-                  <input type="radio" name="platform" value={key} defaultChecked={i === 0} />
-                  <Icon size={20} aria-hidden="true" /><b>{name}</b><small>{what}</small>
-                </label>
-              ))}
-            </fieldset>
-            <label>Account
-              <input name="account" required maxLength={300} placeholder="@handle, username or feed address" />
-              <small>For RSS, paste the full https address of the feed.</small>
-            </label>
+            <FollowPicker />
             <label>Post in
               <select name="channel" required defaultValue="">
                 <option value="" disabled>Choose a channel</option>
@@ -65,7 +51,7 @@ export default async function Page({ params, searchParams }) {
             <p className="actions"><Submit className="button">Follow account</Submit></p>
           </form>
           <section className="followbox">
-            <h2>Following <span>{follows.length} of 15</span></h2>
+            <h2><span className="withtip">Following<InfoTip text="Press × on an account to stop following it." /></span> <span>{follows.length} of 15</span></h2>
             {follows.length === 0 ? <p className="quiet">Nothing yet. Accounts you follow show up here.</p> : (
               <ul className="followlist">
                 {follows.map((f) => {

@@ -1,3 +1,4 @@
+import InfoTip from '../../../../components/InfoTip';
 import Link from 'next/link';
 import Screenshots from '../../../../components/Screenshots';
 import { sendReport } from '../../../../lib/actions';
@@ -13,7 +14,7 @@ export default async function Page({ searchParams }) {
   return (
     <div className="reportpage">
       <Link href="/dashboard/report" className="backlink">Back to my reports</Link>
-      <h1>New report</h1>
+      <h1>New report<InfoTip text="Say who you are reporting and what happened." /></h1>
       <p>The bot owner and support moderators see your name and ID. The person you report doesn’t.</p>
       <form action={sendReport} className="reportform">
         <div className="reportfields">

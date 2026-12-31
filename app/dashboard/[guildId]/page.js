@@ -58,7 +58,7 @@ export default async function Overview({ params, searchParams }) {
         </p>
         {MESSAGES[status] && <Toast key={t} kind={status === 'saved' ? 'success' : 'error'} text={MESSAGES[status]} clear={['status', 't']} />}
       </form>
-      <h2>Command categories<InfoTip text="Turning a category off disables all of its commands." /></h2>
+      <h2>Command categories<InfoTip text="Turning a category off disables all of its commands. Changes reach Flipsy in about 10 seconds." /></h2>
       <CategoryCards key={guildId} guild={guildId} counts={counts} off={state.off ?? null} />
     </>
   );

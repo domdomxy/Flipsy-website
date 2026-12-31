@@ -1,3 +1,4 @@
+import InfoTip from '../../../../../components/InfoTip';
 import LogChannels from '../../../../../components/LogChannels';
 import Guide from '../../../../../components/Guide';
 import Submit from '../../../../../components/Submit';
@@ -45,8 +46,7 @@ export default async function Page({ params, searchParams }) {
 
   return (
     <>
-      <h1>{title}</h1>
-      <p>{about}</p>
+      <h1>{title}<InfoTip text={about} /></h1>
       <Waiting sent={sent} notice={notice} />
       {!saved ? <p>Waiting for Flipsy. Make sure the bot is running, then refresh.</p> : (
         <div className={section === 'logs' ? 'guided stacked' : 'guided'}>

@@ -1,3 +1,4 @@
+import InfoTip from '../../../../../../components/InfoTip';
 import Link from 'next/link';
 import { PanelEditor } from '../../../../../../components/TicketEditors';
 import { load } from '../../../../../../lib/state';
@@ -15,7 +16,7 @@ export default async function Page({ params, searchParams }) {
   return (
     <>
       <p><Link href={`/dashboard/${g}/tickets/panels`}>Back to panels</Link></p>
-      <h1>{slot ? 'Edit panel' : 'New panel'}</h1>
+      <h1>{slot ? 'Edit panel' : 'New panel'}<InfoTip text="The message with the button members press to get help." /></h1>
       {slot && !item ? <p>That panel no longer exists.</p> : !slot && state.panels.length >= 3 ? <p>You already have three panels.</p> : <PanelEditor key={JSON.stringify(item ?? null)} guild={g} panel={item} channels={state.channels} />}
     </>
   );

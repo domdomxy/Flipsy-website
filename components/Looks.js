@@ -1,3 +1,4 @@
+import InfoTip from './InfoTip';
 import { Waiting } from './Editor';
 import Fitting from './Fitting';
 import { coins } from './Coins';
@@ -16,7 +17,7 @@ export default async function Looks({ guildId, sent, title, kinds }) {
   return (
     <>
       <div className="lookhead">
-        <h1>{title}</h1>
+        <h1>{title}<InfoTip text="Buy a look with your coins, or switch to one you own." /></h1>
         <p className="balance">Your balance {coins(mine.balance)}</p>
       </div>
       <Waiting sent={sent} notice={notice} />

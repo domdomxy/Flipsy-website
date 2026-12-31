@@ -1,3 +1,4 @@
+import InfoTip from '../../../components/InfoTip';
 import Toast from '../../../components/Toast';
 import { Waiting } from '../../../components/Editor';
 import { redirect } from 'next/navigation';
@@ -36,8 +37,7 @@ export default async function Page({ searchParams }) {
   const filters = FILTERS.map((f) => ({ ...f, options: [...f.options, extra[f.key]] }));
   return (
     <>
-      <h1>My reports</h1>
-      <p>Track what you’ve sent to Flipsy’s moderators.</p>
+      <h1>My reports<InfoTip text="Track what you’ve sent to Flipsy’s moderators." /></h1>
       <Waiting sent={sent} notice={notice} />
       {wait && <Toast key={t} kind="error" text="Please wait a minute between reports." clear={['wait', 't']} />}
       <OwnerTable noun="report" columns={['Report', 'Reported', 'Status']} rows={mine} filters={filters}

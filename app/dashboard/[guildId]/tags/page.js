@@ -20,8 +20,7 @@ export default async function Page({ params, searchParams }) {
   }));
   return (
     <>
-      <h1>Tags<InfoTip text="Saved texts that members can call up by name." /></h1>
-      <p>Saved replies members can call in this server.</p>
+      <h1>Tags<InfoTip text="Saved replies members can call in this server. Saved texts that members can call up by name." /></h1>
       <Waiting sent={sent} notice={notice} />
       {state ? <DataTable guild={g} noun="tag" columns={['Tag', 'Format', 'Who can use it', 'Author', 'Last edited']} rows={rows} newHref={`${base}/edit`} removeType="tag_delete" /> : <p>Waiting for Flipsy. Make sure the bot is running, then refresh.</p>}
     </>

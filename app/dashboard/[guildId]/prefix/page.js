@@ -1,3 +1,4 @@
+import InfoTip from '../../../../components/InfoTip';
 import Toast from '../../../../components/Toast';
 import Submit from '../../../../components/Submit';
 import { redirect } from 'next/navigation';
@@ -29,8 +30,7 @@ export default async function Prefix({ params, searchParams }) {
 
   return (
     <>
-        <h2>Command prefix</h2>
-        <p>The characters that start Flipsy’s text commands in this server.</p>
+        <h2>Command prefix<InfoTip text="The characters that start Flipsy’s text commands in this server." /></h2>
         <form action={save} className="card">
           <input type="hidden" name="guild" value={guildId} />
           <label htmlFor="prefix">Prefix</label>

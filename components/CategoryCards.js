@@ -26,7 +26,7 @@ export default function CategoryCards({ guild, counts, off }) {
 
   return (
     <>
-      <p>{off ? 'Changes reach Flipsy in about 10 seconds.' : 'Update and restart Flipsy to use the switches.'}</p>
+      {!off && <p>Update and restart Flipsy to use the switches.</p>}
       {error && <Toast kind="error" text={error} onDone={() => setError('')} />}
       <div className="categories">
         {CATEGORIES.map(([key, name, Icon]) => {

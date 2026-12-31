@@ -1,3 +1,4 @@
+import InfoTip from '../../../../../components/InfoTip';
 import { Waiting } from '../../../../../components/Editor';
 import Guide from '../../../../../components/Guide';
 import Submit from '../../../../../components/Submit';
@@ -22,7 +23,7 @@ export default async function Page({ params, searchParams }) {
 
   return (
     <>
-      <h1>Ticket setup</h1>
+      <h1>Ticket setup<InfoTip text="Choose who answers tickets and where transcripts are saved." /></h1>
       <Waiting sent={sent} notice={notice} />
       {!desk ? <p>Waiting for Flipsy. Update and restart the bot, then refresh.</p> : (
         <div className="guided">
