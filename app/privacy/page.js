@@ -74,6 +74,7 @@ const SECTIONS = [
       "User, server, channel and role IDs.",
       "Levels, XP, coins, items, tasks and cosmetic choices.",
       "Reminders, time zone and other preferences you set.",
+      "Your browser’s time zone, if you sign in on the website. It is kept privately, apart from the time zone you share with !timezone set, and is used when you look up your own time zone without having set one. That card shows it where you run the command. !timezone remove deletes it and stops it being saved again.",
       "Warnings, mutes, temporary bans and moderation settings.",
       "The roles a member had when they left, so they can be restored.",
       "Voice room ownership and ticket records.",
@@ -104,10 +105,12 @@ const SECTIONS = [
   ],
   [
     "Cookies and browser storage",
-    "Two cookies and two preferences, none for advertising.",
+    "A few cookies and two preferences, none for advertising.",
     [
       "token (cookie): keeps you signed in until the Discord token expires.",
       "state (cookie): protects the sign-in step and lasts ten minutes.",
+      "tz (cookie): your browser’s time zone, such as Africa/Tunis, kept for a year.",
+      "tz_sent (cookie): notes that the time zone was passed to the bot, for a week.",
       "theme (browser storage): remembers light or dark.",
       "sidebar (browser storage): remembers whether the menu is folded."
     ],

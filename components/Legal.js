@@ -43,7 +43,7 @@ export default function Legal({ path, title, intro, sections, highlights, refere
         </nav>
         <h1>{title}</h1>
         <p>{intro}</p>
-        <small>Last updated 31 December 2026 · about {Math.max(1, Math.round(words / 220))} minutes to read</small>
+        <small>Last updated 1 January 2027 · about {Math.max(1, Math.round(words / 220))} minutes to read</small>
         <dl>
           {highlights.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
         </dl>

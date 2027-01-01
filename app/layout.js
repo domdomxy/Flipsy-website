@@ -3,6 +3,7 @@ import { invite } from '../lib/invite';
 import { cookies } from 'next/headers';
 import './globals.css';
 import ExternalLinks from '../components/ExternalLinks';
+import TimeZone from '../components/TimeZone';
 import ThemeToggle from '../components/ThemeToggle';
 
 export const metadata = { title: { default: 'Flipsy', template: '%s · Flipsy' }, description: 'One Discord bot for moderation, levels, music, games and tickets.' };
@@ -25,6 +26,7 @@ export default async function RootLayout({ children }) {
       </head>
       <body>
         <ExternalLinks />
+        <TimeZone signedIn={signedIn} />
         <div className="bar">
           <nav>
             <a href="/" className="brand"><img src="/logo.png" alt="" className="avatar" /> Flipsy Bot</a>

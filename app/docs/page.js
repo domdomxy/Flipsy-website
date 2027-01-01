@@ -75,7 +75,7 @@ const SECTIONS = [
       '{=(a):{range:1-6}}{=(b):{range:1-6}}🎲 {user} rolled **{a}** and **{b}**: {math:{a}+{b}}{if({a}=={b}): (doubles!)}', [say('!tag dice')]],
     ['{5050:…} {rangef:1-2} {#:4|a,b}', 'A coin flip that shows the text or nothing, a number with one decimal, and a weighted pick.',
       '🎣 {user} caught a **{#:6|sardine,3|salmon,1|golden koi}** weighing {rangef:1-9} kg.{5050:\n✨ Bonus: a pearl was inside!}', [say('!tag fish')]],
-    ['{date} {timestamp(now)}', 'A Discord timestamp that each reader sees in their own timezone (this preview uses UTC). Add a style, t T d D f F or R, and a date or unix time: {date(R):2030-01-01}. Use it in descriptions, fields and messages; titles and footers show the raw code, so use {strf} there. {unix} and {currenttime} give the plain number of seconds.',
+    ['{date} {timestamp(now)}', 'A Discord timestamp that each reader sees in their own timezone (the preview shows yours). Add a style, t T d D f F or R, and a date or unix time: {date(R):2030-01-01}. Use it in descriptions, fields and messages; titles and footers show the raw code, so use {strf} there. {unix} and {currenttime} give the plain number of seconds.',
       lines('🕒 Posted {timestamp(now)}', '📅 Today is {date(D)}', '⏳ New Year 2030 is {date(R):2030-01-01}', '-# Unix time: {unix}'), [say('!tag time')]],
     ['{td:date}', 'Time between now and a UTC date written as yyyy-mm-dd HH:MM:SS.',
       lines('{=(date):2030-01-01 00:00:00}', '🎆 **{td:{date}}** to go', '-# {strf({date}):%A, %d %B %Y} at {strf({date}):%H:%M} UTC'), [say('!tag countdown')]],
