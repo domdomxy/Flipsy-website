@@ -486,8 +486,9 @@ body, .shell { min-height:calc(100vh / .9); }
 /* commands page */
 .jump { display:flex; flex-wrap:wrap; gap:var(--s2); margin:0; padding:0; max-width:none; }
 .jump a { padding:var(--s1) var(--s3); border:1px solid var(--line); border-radius:999px; font-size:.875rem; text-decoration:none; }
-.finder { display:grid; gap:var(--s2); position:sticky; top:0; z-index:1; padding:var(--s2) 0; background:var(--bg); }
-.finder .search { max-width:32rem; }
+.finder { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2); position:sticky; top:0; z-index:1; padding:var(--s2) 0; background:var(--bg); }
+/* the search box sits after the category pills and shares their size */
+.finder input.search { flex:1 1 14rem; max-width:22rem; min-height:0; margin:0 0 0 auto; padding:var(--s1) var(--s3); font-size:.875rem; line-height:inherit; border-radius:999px; }
 .commandgroup { scroll-margin-top:8rem; }
 .commandgroup > div { display:grid; grid-template-columns:repeat(auto-fill,minmax(20rem,1fr)); gap:var(--s3); }
 .shell .commandgroup .card { margin:0; max-width:none; min-width:0; padding:var(--s4); }
@@ -871,7 +872,7 @@ main.issue { max-width:none; min-height:70vh; padding:var(--s6) clamp(var(--s3),
 .lastnote { display:grid; gap:var(--s1); margin:0 0 var(--s3); overflow-wrap:anywhere; white-space:pre-line; }
 .lastnote span { color:var(--muted); font-size:.875rem; }
 /* Phones: the search sits under the top bar and the category chips stay on one line */
-@media (max-width:45rem) { .finder { top:3.75rem; } .finder .jump { flex-wrap:nowrap; overflow-x:auto; } .finder .jump a { white-space:nowrap; } .commandgroup { scroll-margin-top:12rem; } }
+@media (max-width:45rem) { .finder { top:3.75rem; } .finder .jump { flex:0 1 100%; min-width:0; flex-wrap:nowrap; overflow-x:auto; } .finder input.search { flex-basis:100%; max-width:none; } .finder .jump a { white-space:nowrap; } .commandgroup { scroll-margin-top:12rem; } }
 
 /* Glass header, and public pages that use the whole width */
 .bar { background:color-mix(in srgb,var(--bg) 62%,transparent); -webkit-backdrop-filter:blur(16px) saturate(1.6); backdrop-filter:blur(16px) saturate(1.6); border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent); }

@@ -113,10 +113,10 @@ export default function CommandSwitches({ guild, prefix, commands, rules, readOn
         </>
       )}
       <div className="finder">
-        <input type="search" className="search" aria-label="Search commands" placeholder="Search by name, alias or what it does" value={query} onChange={(e) => setQuery(e.target.value)} />
         <nav className="jump" aria-label="Categories">
           {shown.map((c) => <a key={c} href={`#${c}`}>{title(c)}</a>)}
         </nav>
+        <input type="search" className="search" aria-label="Search commands" placeholder="Search by name, alias or what it does" value={query} onChange={(e) => setQuery(e.target.value)} />
       </div>
       <p role="status">{needle && (found.length ? `${found.length} ${found.length === 1 ? 'command' : 'commands'} found` : 'No command matches. Try another word.')}</p>
       {shown.map((category) => (

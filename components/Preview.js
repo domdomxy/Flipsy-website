@@ -20,12 +20,12 @@ export function Message({ name = 'Flipsy', bot = true, children }) {
   );
 }
 
-export function TagBody({ tag, embed = !!tag.title || Object.keys(tag.options ?? {}).some((k) => !['staff', 'buttons'].includes(k)), only }) {
+export function TagBody({ tag, embed = !!tag.title || Object.keys(tag.options ?? {}).some((k) => !['staff', 'buttons'].includes(k)), only, vars = undefined }) {
   const o = { ...tag.options };
   o.footericon ??= o.footer_icon;
   // Same order as the bot: description first, so what it saves works everywhere else
-  const run = sample(only);
-  const content = run(tag.content);
+  const run = sample(only, vars);
+  const content = run(tag.content).trim(); // Discord trims messages
   const above = embed ? run(o.above) : '';
   const made = { author: run(o.author), title: run(tag.title), fields: (o.fields ?? []).map((f) => ({ ...f, name: run(f.name), value: run(f.value) })), footer: run(o.footer) };
   for (const key of ['url', 'authoricon', 'footericon', 'image', 'thumbnail']) made[key] = run(o[key]);
