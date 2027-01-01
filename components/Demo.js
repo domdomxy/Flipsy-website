@@ -2,21 +2,27 @@
 import { useState } from 'react';
 import { Chat, Message } from './Preview';
 
-// channel: [who, command, reply, detail rows]
+// Each reply mirrors what the bot really sends: its wording, colors, buttons and the rank card it draws
+const COIN = <img className="coin" src="https://cdn.discordapp.com/emojis/1586467132043034774.png" alt="🪙" />;
+const Box = ({ color = '#5865f2', children }) => <div className="reply-embed" style={{ borderLeftColor: color }}>{children}</div>;
+const At = ({ children }) => <span className="mention">{children}</span>;
+const GREEN = '#2ecc71';
+
+// channel: [who, command, reply]
 const SCENES = {
-  levels: ['lina', '!rank', 'Here’s where you are, lina.', [['Level', '5'], ['Total XP', '800'], ['Next level', '6']]],
-  music: ['sam', '!play lofi beats', 'Added to the queue.', [['Song', 'lofi beats'], ['Requested by', 'sam']]],
-  moderation: ['mod', '!timeout @spammer 10m Spamming', 'spammer is timed out.', [['Length', '10 minutes'], ['Reason', 'Spamming']]],
-  tickets: ['nour', '!ticket', 'Here are your open tickets.', [['Open', 'Ticket 12'], ['Need help?', 'Press Open a ticket']]],
-  utility: ['adam', '!remind 2h Check the oven', 'Reminder saved.', [['In', '2 hours'], ['About', 'Check the oven']]],
-  economy: ['lina', '!daily', 'You claimed your daily noodles.', [['Streak', '3 days'], ['Next claim', 'Tomorrow']]],
-  voice: ['sam', '!vc lock', 'Your voice channel is locked.', [['Channel', 'sam’s room'], ['New joins', 'Blocked']]],
-  fun: ['adam', '!hug @lina', 'adam gives lina a warm hug. 🤗', []],
+  levels: ['lina', '!rank', <img key="r" className="rankcard" src="/demo-rank.png" alt="Rank card for lina: level 5, server rank 3" />],
+  music: ['sam', '!play lofi beats', <Box key="m" color={GREEN}><p>✅ Added to the queue: <a>lofi beats to study to</a> <code>3:12</code></p></Box>],
+  moderation: ['mod', '!timeout @spammer 10m Spamming', <Box key="t" color={GREEN}><b>Member timed out</b><p><strong>Member:</strong> <At>@spammer</At><br /><strong>Duration:</strong> 10m<br /><strong>Expires:</strong> <span className="stamp">January 1, 2027 at 12:10 PM</span><br /><strong>Reason:</strong> Spamming</p></Box>],
+  tickets: ['nour', '!ticket', <Box key="k" color="#3498db"><p>Need help? Press the button on the ticket panel.</p></Box>],
+  utility: ['adam', '!remind 2h Check the oven', <div key="u"><p>I’ll remind you in 2h (<span className="stamp">January 1, 2027 at 2:00 PM</span>). Number: <strong>#1</strong>.<br />Where should I send it?</p><div className="reply-buttons"><span className="go">Send here</span><span>Send in DM</span></div></div>],
+  economy: ['lina', '!daily', <Box key="d"><b>Daily bowl</b><p>You claimed {COIN} <strong>250</strong>.</p><dl><div><dt>Streak</dt><dd>3 day(s), weekly bonus in 4</dd></div><div><dt>Balance</dt><dd>{COIN} <strong>1,250</strong></dd></div></dl></Box>],
+  voice: ['sam', '!vc lock', <Box key="v" color={GREEN}><p>✅ Locked. Use <code>/vc permit</code> to let someone in.</p></Box>],
+  fun: ['adam', '!hug @lina', <div key="h"><Box><span className="face" aria-hidden="true">L</span><p><At>@adam</At> wraps <At>@lina</At> in a giant, warm hug!</p><small>Hugged each other 3 times</small></Box><div className="reply-buttons"><span className="primary">🤗 Hug back</span></div></div>],
 };
 
 export default function Demo() {
   const [tab, setTab] = useState('levels');
-  const [user, command, reply, rows] = SCENES[tab];
+  const [user, command, reply] = SCENES[tab];
   return (
     <div className="window">
       <div className="channels" role="group" aria-label="Pick a feature">
@@ -27,10 +33,7 @@ export default function Demo() {
       </div>
       <Chat channel={tab}>
         <Message name={user} bot={false}><p>{command}</p></Message>
-        <Message>
-          <p>{reply}</p>
-          {rows.length > 0 && <dl className="card-reply">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
-        </Message>
+        <Message>{reply}</Message>
         <p className="composer" aria-hidden="true">Message #{tab}</p>
       </Chat>
     </div>
