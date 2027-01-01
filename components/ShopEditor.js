@@ -43,9 +43,10 @@ function Dialog({ open, onClose, look, card }) {
   const { item, editing } = open;
   const now = Date.now() / 1000;
   const [form, setForm] = useState(() => ({
+    shots: item.stats?.[0] ?? 3, accuracy: item.stats?.[1] ?? 60, spread: item.stats?.[2] ?? 0, lasts: item.stats?.[3] ?? 10, level: item.stats?.[4] ?? 0,
     ...item,
     pattern: item.pattern === 'image' ? 'none' : item.pattern,
-    look: item.picture ? 'image' : item.kind === 'backgrounds' ? 'colors' : 'none',
+    look: item.picture || item.kind === 'weapons' ? 'image' : item.kind === 'backgrounds' ? 'colors' : 'none',
     sale: item.until != null && item.until <= now ? 'removed' : item.until != null ? 'limited' : 'permanent',
     release: item.starts > now ? 'later' : 'now',
     begin: local(item.starts > now ? item.starts : now + 86400),
@@ -61,7 +62,7 @@ function Dialog({ open, onClose, look, card }) {
   useEffect(() => { ref.current.showModal(); }, []);
   const painted = form.kind === 'backgrounds';
   const pictured = form.look === 'image';
-  const missing = editing && painted && pictured && !upload && !item.picture;
+  const missing = editing && (painted || form.kind === 'weapons') && pictured && !upload && !item.picture;
   const epoch = (value) => (value ? Math.floor(new Date(value).getTime() / 1000) : '');
   const later = form.sale !== 'removed' && form.release === 'later';
   const starts = later ? epoch(form.begin) : '';
@@ -114,10 +115,23 @@ function Dialog({ open, onClose, look, card }) {
         <div className="dialogfields">
         {editing && (
           <>
-            {!item.id && <label>Type<select value={form.kind} onChange={(e) => { setUpload(''); put({ kind: e.target.value, look: e.target.value === 'backgrounds' ? 'colors' : 'none' }); }}><option value="backgrounds">Rank card background</option><option value="collectibles">Collectible</option></select></label>}
-            <label>Name<input name="name" value={form.name} onChange={set('name')} minLength={2} maxLength={40} required /></label>
+            {!item.id && <label>Type<select value={form.kind} onChange={(e) => { setUpload(''); put({ kind: e.target.value, look: { backgrounds: 'colors', weapons: 'image' }[e.target.value] ?? 'none' }); }}><option value="backgrounds">Rank card background</option><option value="collectibles">Collectible</option><option value="weapons">Hunting weapon</option></select></label>}
+            <label>Name<input name="name" value={form.name} onChange={set('name')} readOnly={form.kind === 'weapons' && !!item.id} minLength={2} maxLength={40} required /></label>
             <label>Description<input name="about" value={form.about} onChange={set('about')} maxLength={100} required /></label>
             <label>Price in noodles<input name="price" type="number" min="1" max="10000000" value={form.price} onChange={set('price')} required /></label>
+            {form.kind === 'weapons' && (
+              <>
+                <div className="pair">
+                  {[['shots', 'Shots', 1, 6], ['accuracy', 'Hit chance %', 10, 95], ['lasts', 'Lasts (hunts)', 1, 500], ['level', 'Level needed', 0, 100]].map(([key, text, min, max]) => (
+                    <label key={key}>{text}<input type="number" name={key} min={min} max={max} value={form[key]} onChange={set(key)} required /></label>
+                  ))}
+                  <label>Reach<select name="spread" value={form.spread} onChange={set('spread')}><option value={0}>Aimed square only</option><option value={1}>Neighbouring squares too</option></select></label>
+                </div>
+                <span>Level card</span>
+                {item.thumb && !upload && <img src={item.thumb} alt="Current level card" />}
+                <PictureField width={800} height={340} onChange={setUpload} />
+              </>
+            )}
             {painted && (
               <fieldset className="choice two">
                 <legend>Background</legend>
