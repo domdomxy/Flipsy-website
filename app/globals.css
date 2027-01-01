@@ -1090,3 +1090,15 @@ li[data-state=scheduled] .badge { background:color-mix(in srgb,var(--accent) 16%
 .collectpicture > .button { justify-self:start; }
 .shoptable .who .thumb { flex:none; width:4.5rem; }
 .shoptable .who .thumb.art { width:4.5rem; }
+/* item dialog: preview panel beside the settings */
+.shopdialog header { padding-bottom:var(--s3); border-bottom:1px solid var(--line); }
+.dialogbody { display:grid; gap:var(--s4); align-items:start; }
+.dialogfields { display:grid; gap:var(--s3); min-width:0; }
+.dialogpreview { padding:var(--s3); border:1px solid var(--line); border-radius:var(--r-card); background:color-mix(in srgb,var(--ink) 3%,transparent); }
+.shell .shopdialog .choice label { display:flex; }
+.shell .shopdialog .savebar { border-top:1px solid var(--line); }
+@media (min-width:56rem) {
+  .shopdialog:has(.dialogpreview) { width:min(54rem,calc(100% - 2rem)); }
+  .shopdialog:has(.dialogpreview) .dialogbody { grid-template-columns:20rem minmax(0,1fr); }
+  .dialogpreview { position:sticky; top:0; }
+}

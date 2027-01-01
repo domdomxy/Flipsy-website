@@ -55,9 +55,13 @@ export default function Sidebar({ user, servers, owner, moderator }) {
       { sub: 'Welcome' }, [`/dashboard/${id}/welcome/join`, 'Welcome', Hand], [`/dashboard/${id}/welcome/leave`, 'Farewell', DoorOpen], [`/dashboard/${id}/welcome/dm`, 'Welcome DM', Mail],
       { sub: 'Moderation' }, [`/dashboard/${id}/moderation/logs`, 'Mod logs', ScrollText], [`/dashboard/${id}/moderation/antispam`, 'Anti-spam', ShieldAlert], [`/dashboard/${id}/moderation/antiraid`, 'Anti-raid', UserX], ['Tickets', null, Ticket], [`/dashboard/${id}/tickets/setup`, 'Setup', null, true], [`/dashboard/${id}/tickets/panels`, 'Panels', null, true], [`/dashboard/${id}/tickets/categories`, 'Categories', null, true]]
     : member ? [[`/dashboard/member/${id}`, 'Overview', LayoutGrid], [`/dashboard/member/${id}/commands`, 'Commands', Terminal], ...personal]
-    : [['/dashboard', 'Servers', Server]];
+    : [['/dashboard', 'My servers', Server]];
 
-  const blacklists = [{ sub: 'Blacklist' }, ['/dashboard/owner/blacklist/users', 'Users', UserX], ['/dashboard/owner/blacklist/servers', 'Servers', Server]];
+  const moderation = [{ heading: 'Moderation' }, ['/dashboard/owner/reports', 'Reports', Flag],
+    ['/dashboard/owner/blacklist/users', 'Blacklisted users', UserX], ['/dashboard/owner/blacklist/servers', 'Blacklisted servers', ShieldAlert]];
+  const shop = ['/dashboard/owner/shop', 'Shop items', Store];
+  const staffLinks = owner ? [{ heading: 'Bot' }, ['/dashboard/owner', 'All servers', Globe], shop, ...moderation, { heading: 'Website' }, ['/dashboard/owner/issues', 'Website issues', Bug]]
+    : moderator ? [...moderation, { heading: 'Bot' }, shop] : [];
 
   // close open menus on an outside click, a link click or Escape
   useEffect(() => {
@@ -110,8 +114,7 @@ export default function Sidebar({ user, servers, owner, moderator }) {
 
       <div className="navscroll">
       <nav className="sidenav">
-        {[...links, ...(inServer ? [] : owner ? [{ heading: 'Bot owner' }, ['/dashboard/owner', 'All servers', Globe], ['/dashboard/owner/reports', 'Reports', Flag], ['/dashboard/owner/shop', 'Shop items', Store], ['/dashboard/owner/issues', 'Website issues', Bug], ...blacklists]
-          : moderator ? [{ heading: 'Moderator' }, ['/dashboard/owner/reports', 'Reports', Flag], ['/dashboard/owner/shop', 'Shop items', Store], ...blacklists] : []), ...(inServer ? [] : [{ heading: 'Help' }, ['/dashboard/report', 'Report', Flag]])].map((item) => {
+        {[...links, ...(inServer ? [] : [...staffLinks, { heading: 'Help' }, ['/dashboard/report', 'Report a problem', Flag]])].map((item) => {
           if (!Array.isArray(item)) return <p key={item.heading ?? item.sub} className={item.heading ? 'navhead' : 'navsub'}>{item.heading ?? item.sub}</p>;
           const [href, label, I, child] = item;
           return label === null ? (

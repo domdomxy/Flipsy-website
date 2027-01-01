@@ -109,7 +109,9 @@ function Dialog({ open, onClose, look, card }) {
         <input type="hidden" name="release" value={form.release} />
         <input type="hidden" name="look" value={form.look} />
         <input type="hidden" name="image" value={pictured ? upload : ''} />
-        {!editing && preview}
+        <div className="dialogbody">
+        {preview && <div className="dialogpreview">{preview}</div>}
+        <div className="dialogfields">
         {editing && (
           <>
             {!item.id && <label>Type<select value={form.kind} onChange={(e) => { setUpload(''); put({ kind: e.target.value, look: e.target.value === 'backgrounds' ? 'colors' : 'none' }); }}><option value="backgrounds">Rank card background</option><option value="collectibles">Collectible</option></select></label>}
@@ -144,7 +146,6 @@ function Dialog({ open, onClose, look, card }) {
                 {pictured && <button type="button" className="button ghost" onClick={() => { setUpload(''); setCleared(cleared + 1); put({ look: 'none' }); }}>Remove picture</button>}
               </div>
             )}
-            {preview}
           </>
         )}
         <fieldset className="choice">
@@ -171,6 +172,8 @@ function Dialog({ open, onClose, look, card }) {
           </div>
         )}
         <p className="summary" role="status">{summary}</p>
+        </div>
+        </div>
         <div className="savebar">
           {editing && item.id && <button type="button" className="button ghost danger remove" aria-haspopup="dialog" onClick={() => setSure(true)}>Delete item</button>}
           {missing && <small>Choose a picture to save.</small>}
