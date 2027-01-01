@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { worldDo } from '../lib/actions';
 import PictureField from './PictureField';
+import OwnerTable from './OwnerTable';
 
 const FIELDS = [['weight', 'How often it appears (1 to 100)', 1, 100, 20], ['pay', 'Pay in noodles', 1, 10000, 100], ['moves', 'Chance it moves, %', 0, 80, 25]];
 
@@ -46,26 +47,19 @@ function Dialog({ animal, areas, onClose }) {
 export default function AnimalEditor({ animals, areas }) {
   const [open, setOpen] = useState(null);
   if (!animals.length) return <div className="blank"><p>Waiting for Flipsy to send the animals. Make sure the bot is running, then refresh.</p></div>;
+  const rows = animals.map((a) => ({
+    key: a.name,
+    find: a.name,
+    tags: { area: a.areas, source: a.added ? 'staff' : 'built' },
+    cells: [{ text: a.name.replace(/\b\w/g, (c) => c.toUpperCase()), sub: a.added ? 'Added by staff' : 'Built in', thumb: a.thumb ?? '' },
+      { text: String(a.weight) }, { text: a.pay.toLocaleString('en-US') }, { text: `${a.moves}%` }, { text: a.areas.join(', ') || 'None', wrap: true }],
+    actions: [],
+    onOpen: () => setOpen(a),
+  }));
   return (
     <>
-      <div className="toolbar"><button type="button" className="button" onClick={() => setOpen({})}>New animal</button></div>
-      <div className="card table shoptable">
-        <table>
-          <thead><tr><th>Animal</th><th>Appears</th><th>Pay</th><th>Moves</th><th>Areas</th><th>Actions</th></tr></thead>
-          <tbody>
-            {animals.map((a) => (
-              <tr key={a.name}>
-                <td data-label="Animal"><span className="primary" style={{ textTransform: 'capitalize' }}>{a.name}</span></td>
-                <td data-label="Appears">{a.weight}</td>
-                <td data-label="Pay">{a.pay.toLocaleString('en-US')}</td>
-                <td data-label="Moves">{a.moves}%</td>
-                <td data-label="Areas">{a.areas.join(', ') || 'None'}</td>
-                <td><div className="rowactions"><button type="button" className="button ghost edit" onClick={() => setOpen(a)}>Open</button></div></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <OwnerTable noun="animal" find="Search animals by name…" columns={['Animal', 'Appears', 'Pay', 'Moves', 'Areas']} rows={rows} newLabel="New animal" onNew={() => setOpen({})}
+        filters={[{ key: 'area', label: 'Area', options: areas.map((a) => [a, a]) }, { key: 'source', label: 'Source', options: [['built', 'Built in'], ['staff', 'Added by staff']] }]} />
       {open && <Dialog animal={open} areas={areas} onClose={() => setOpen(null)} />}
     </>
   );

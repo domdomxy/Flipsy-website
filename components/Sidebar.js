@@ -45,8 +45,8 @@ export default function Sidebar({ user, servers, owner, moderator, shop: canShop
   const current = servers.find((s) => s.id === id);
   const name = user.global_name || user.username;
   const avatar = user.avatar && `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`;
-  const personal = [{ heading: 'Personal' }, [`/dashboard/member/${id}/reminders`, 'Reminders', Bell],
-    [`/dashboard/member/${id}/backgrounds/rank`, 'Rank background', Image], [`/dashboard/member/${id}/backgrounds/leaderboard`, 'Leaderboard background', Trophy]];
+  const personal = [{ heading: 'Personal' }, [`/dashboard/member/${id}/reminders`, 'Reminders', Bell], { sub: 'Backgrounds' },
+    [`/dashboard/member/${id}/backgrounds/rank`, 'Rank card', Image], [`/dashboard/member/${id}/backgrounds/leaderboard`, 'Leaderboard', Trophy]];
   const links = current?.admin
     ? [[`/dashboard/${id}`, 'Overview', LayoutGrid], [`/dashboard/${id}/commands`, 'Commands', Terminal],
       personal[0], [`/dashboard/member/${id}`, 'My profile', CircleUser], ...personal.slice(1),

@@ -14,16 +14,16 @@ const ICONS = { Invite: UserPlus, Leave: LogOut, Blacklist: Ban, 'Remove from bl
 // same look as DataTable. rows: { key, cells, find, actions: [{ run, label, fields, confirm, askFor, hint, danger }], href, tags }
 // a cell can also be { time } for a date, or { text, time } for a date under the text
 // filters: [{ key, label, options: [[value, text]] }] matched against row.tags
-export default function OwnerTable({ noun, columns, rows, filters = [], newHref, newLabel, empty, initial = '' }) {
+export default function OwnerTable({ noun, columns, rows, filters = [], newHref, newLabel, empty, initial = '', onNew, find: prompt }) {
   const [chosen, setChosen] = useState({});
   const [search, setSearch] = useState(initial);
   const [page, setPage] = useState(0);
   const [asking, setAsking] = useState(null);
   const q = search.trim().toLowerCase();
-  const found = rows.filter((r) => r.find.toLowerCase().includes(q) && filters.every((f) => !chosen[f.key] || r.tags[f.key] === chosen[f.key]));
+  const found = rows.filter((r) => r.find.toLowerCase().includes(q) && filters.every((f) => !chosen[f.key] || [r.tags[f.key]].flat().includes(chosen[f.key])));
   const pages = Math.max(1, Math.ceil(found.length / SIZE));
   const current = Math.min(page, pages - 1);
-  const create = newHref && <Link href={newHref} className="button">{newLabel}</Link>;
+  const create = onNew ? <button type="button" className="button" onClick={onNew}>{newLabel}</button> : newHref && <Link href={newHref} className="button">{newLabel}</Link>;
   const filtered = q || Object.values(chosen).some(Boolean);
 
   const forms = (r) => r.actions.map((a) => {
@@ -42,7 +42,7 @@ export default function OwnerTable({ noun, columns, rows, filters = [], newHref,
   return (
     <>
       <div className="toolbar">
-        <input type="search" className="search" placeholder={`Search ${noun}s by name or ID…`} aria-label={`Search ${noun}s`} value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} />
+        <input type="search" className="search" placeholder={prompt ?? `Search ${noun}s by name or ID…`} aria-label={`Search ${noun}s`} value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} />
         {filters.map((f) => (
           <select key={f.key} aria-label={f.label} value={chosen[f.key] ?? ''} onChange={(e) => { setChosen({ ...chosen, [f.key]: e.target.value }); setPage(0); }}>
             <option value="">{f.label}: all</option>
@@ -61,7 +61,12 @@ export default function OwnerTable({ noun, columns, rows, filters = [], newHref,
                 {r.cells.map((c, i) => (
                   <td key={i} data-label={columns[i]}>
                     {c.tone ? <span className={`badge ${c.tone}`}>{c.text}</span>
-                      : c.avatar !== undefined ? (
+                      : c.thumb !== undefined ? (
+                        <div className="who">
+                          {c.thumb && <span className="thumb"><img src={c.thumb} alt="" /></span>}
+                          <div><span className="primary">{c.text}</span><span className="secondary">{c.sub}</span></div>
+                        </div>
+                      ) : c.avatar !== undefined ? (
                         <div className="who">
                           {c.avatar ? <img src={c.avatar} alt="" /> : <i aria-hidden="true">{c.text[0].toUpperCase()}</i>}
                           <div><span className="primary">{c.text}</span><span className="secondary">{c.sub}</span></div>
@@ -72,6 +77,7 @@ export default function OwnerTable({ noun, columns, rows, filters = [], newHref,
                 ))}
                 <td>
                   <div className="rowactions">
+                    {r.onOpen && <button type="button" className="button ghost edit" onClick={r.onOpen}>Open</button>}
                     {r.href && <Link href={r.href} className="button ghost edit">Open</Link>}
                     {r.menu ? <RowMenu label={`Actions for ${r.cells[0].text}`} links={r.menu}>{forms(r)}</RowMenu> : forms(r)}
                   </div>

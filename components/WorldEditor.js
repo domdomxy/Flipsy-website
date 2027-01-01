@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { worldDo } from '../lib/actions';
 import PictureField from './PictureField';
+import OwnerTable from './OwnerTable';
 
 const KINDS = { kitchen: 'Kitchen', place: 'Delivery place', area: 'Hunting area', gear: 'Weapon stand' };
 
@@ -51,33 +52,21 @@ function Dialog({ open, onClose, animals }) {
 }
 
 export default function WorldEditor({ scenes, animals }) {
-  const [kind, setKind] = useState('');
   const [open, setOpen] = useState(null);
   if (!scenes.length) return <div className="blank"><p>Waiting for Flipsy to send the scenes. Make sure the bot is running, then refresh.</p></div>;
+  const rows = scenes.map((s) => ({
+    key: `${s.kind}:${s.name}`,
+    find: s.name,
+    tags: { type: s.kind, source: s.added ? 'staff' : 'built', picture: s.pictured ? 'uploaded' : 'original' },
+    cells: [{ text: s.name, sub: s.added ? 'Added by staff' : 'Built in', thumb: s.thumb ?? '' }, { text: KINDS[s.kind] }, { text: s.pictured ? 'Uploaded' : 'Original drawing' }],
+    actions: [],
+    onOpen: () => setOpen(s),
+  }));
   return (
     <>
-      <div className="toolbar">
-        <select aria-label="Type" value={kind} onChange={(e) => setKind(e.target.value)}>
-          <option value="">Type: all</option>
-          {Object.entries(KINDS).map(([k, name]) => <option key={k} value={k}>{name}</option>)}
-        </select>
-        <button type="button" className="button" onClick={() => setOpen({ kind: 'kitchen' })}>New scene</button>
-      </div>
-      <div className="card table shoptable">
-        <table>
-          <thead><tr><th>Scene</th><th>Type</th><th>Background</th><th>Actions</th></tr></thead>
-          <tbody>
-            {scenes.filter((s) => !kind || s.kind === kind).map((s) => (
-              <tr key={`${s.kind}:${s.name}`}>
-                <td data-label="Scene"><div className="who">{s.thumb && <span className="thumb"><img src={s.thumb} alt="" /></span>}<div><span className="primary">{s.name}</span><span className="secondary">{s.added ? 'Added by staff' : 'Built in'}</span></div></div></td>
-                <td data-label="Type">{KINDS[s.kind]}</td>
-                <td data-label="Background">{s.pictured ? 'Uploaded' : 'Original drawing'}</td>
-                <td><div className="rowactions"><button type="button" className="button ghost edit" onClick={() => setOpen(s)}>Open</button></div></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <OwnerTable noun="scene" find="Search scenes by name…" columns={['Scene', 'Type', 'Background']} rows={rows} newLabel="New scene" onNew={() => setOpen({ kind: 'kitchen' })}
+        filters={[{ key: 'type', label: 'Type', options: Object.entries(KINDS) }, { key: 'source', label: 'Source', options: [['built', 'Built in'], ['staff', 'Added by staff']] },
+          { key: 'picture', label: 'Background', options: [['original', 'Original drawing'], ['uploaded', 'Uploaded']] }]} />
       {open && <Dialog animals={animals} open={open} onClose={() => setOpen(null)} />}
     </>
   );
