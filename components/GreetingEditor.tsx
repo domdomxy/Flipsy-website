@@ -83,7 +83,7 @@ export default function GreetingEditor({ guild, kind, command, saved, channels, 
                 <textarea name="content" value={content} maxLength={2000} required={!embed} onChange={(e) => setContent(e.target.value)} />
               </label>
               <small>{content.length} / 2000</small>
-              <Variables only={['user', 'username', 'server', 'membercount']} />
+              <Variables only={['user', 'username', 'server', 'membercount', 'channel']} />
             </>
           );
           return embed ? <EmbedFields value={look} onChange={setLook}>{body}</EmbedFields> : body;

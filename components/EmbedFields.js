@@ -19,8 +19,8 @@ export default function EmbedFields({ value, onChange, children }) {
   const setField = (i, next) => set({ fields: value.fields.map((f, j) => (j === i ? { ...f, ...next } : f)) });
   const text = (key, label, max = 256) => (
     <label key={key}>{label}
-      <input name={key} value={value[key] ?? ''} maxLength={isLink(key) ? 500 : max} type={isLink(key) ? 'url' : 'text'}
-        pattern={isLink(key) ? 'https://.*' : undefined} placeholder={isLink(key) ? 'https://' : ''} onChange={(e) => set({ [key]: e.target.value })} />
+      <input name={key} value={value[key] ?? ''} maxLength={isLink(key) ? 500 : max} type="text" inputMode={isLink(key) ? 'url' : undefined}
+        pattern={isLink(key) ? '(https://|\\{).*' : undefined} placeholder={isLink(key) ? 'https://' : ''} onChange={(e) => set({ [key]: e.target.value })} />
     </label>
   );
   const part = (title, children) => (

@@ -308,6 +308,9 @@ input[role="switch"]:disabled { opacity:.5; cursor:not-allowed; }
 .variables { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s1); font-size:.875rem; }
 .variables span { margin-right:var(--s1); color:var(--muted); }
 .variables a { margin-left:auto; color:var(--muted); }
+.variables details { flex-basis:100%; }
+.variables summary { color:var(--muted); cursor:pointer; }
+.variables details button { margin:var(--s1) var(--s1) 0 0; }
 .variables button { padding:.125rem .5rem; border:1px solid var(--line); border-radius:var(--r-button); background:var(--bg); color:var(--ink); font:500 .8125rem ui-monospace,monospace; cursor:pointer; }
 .variables button:hover { border-color:var(--accent); }
 .editorform, .previewpane { display:grid; gap:var(--s3); align-content:start; min-width:0; }

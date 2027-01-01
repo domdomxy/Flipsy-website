@@ -6,7 +6,7 @@ import Variables from './Variables';
 import EmbedFields, { AboveField, embedState } from './EmbedFields';
 import { askPost, getPost, send } from '../lib/actions';
 
-const VARIABLES = ['server', 'membercount'];
+const VARIABLES = ['server', 'membercount', 'channel'];
 
 export default function PostEditor({ guild, channels }) {
   const [channel, setChannel] = useState('');
