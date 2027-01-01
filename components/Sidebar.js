@@ -49,16 +49,16 @@ export default function Sidebar({ user, servers, owner, moderator }) {
     [`/dashboard/member/${id}/backgrounds/rank`, 'Rank background', Image], [`/dashboard/member/${id}/backgrounds/leaderboard`, 'Leaderboard background', Trophy]];
   const links = current?.admin
     ? [[`/dashboard/${id}`, 'Overview', LayoutGrid], [`/dashboard/${id}/commands`, 'Commands', Terminal],
+      personal[0], [`/dashboard/member/${id}`, 'My profile', CircleUser], ...personal.slice(1),
       { heading: 'Moderation' }, [`/dashboard/${id}/moderation/logs`, 'Mod logs', ScrollText], [`/dashboard/${id}/moderation/antispam`, 'Anti-spam', ShieldAlert], [`/dashboard/${id}/moderation/antiraid`, 'Anti-raid', UserX], ['Tickets', null, Ticket], [`/dashboard/${id}/tickets/setup`, 'Setup', null, true], [`/dashboard/${id}/tickets/panels`, 'Panels', null, true], [`/dashboard/${id}/tickets/categories`, 'Categories', null, true],
       { heading: 'Welcome' }, [`/dashboard/${id}/welcome/join`, 'Welcome', Hand], [`/dashboard/${id}/welcome/leave`, 'Farewell', DoorOpen], [`/dashboard/${id}/welcome/dm`, 'Welcome DM', Mail],
-      { heading: 'Messages' }, [`/dashboard/${id}/embeds`, 'Send a message', Send], [`/dashboard/${id}/tags`, 'Tags', Tag], [`/dashboard/${id}/triggers`, 'Triggers', Zap], [`/dashboard/${id}/follows`, 'Follows', Rss],
-      personal[0], [`/dashboard/member/${id}`, 'My profile', CircleUser], ...personal.slice(1)]
+      { heading: 'Messages' }, [`/dashboard/${id}/embeds`, 'Send a message', Send], [`/dashboard/${id}/tags`, 'Tags', Tag], [`/dashboard/${id}/triggers`, 'Triggers', Zap], [`/dashboard/${id}/follows`, 'Follows', Rss]]
     : member ? [[`/dashboard/member/${id}`, 'Overview', LayoutGrid], [`/dashboard/member/${id}/commands`, 'Commands', Terminal], ...personal]
     : [['/dashboard', 'My servers', Server]];
 
   const moderation = [{ heading: 'Moderation' }, ['/dashboard/owner/reports', 'Reports', Flag],
     ['/dashboard/owner/blacklist/users', 'Blacklisted users', UserX], ['/dashboard/owner/blacklist/servers', 'Blacklisted servers', ShieldAlert]];
-  const shop = [{ heading: 'Shop' }, ['/dashboard/owner/shop/gear', 'Economy gear', Crosshair], ['/dashboard/owner/shop', 'Cosmetics', Store]];
+  const shop = [{ heading: 'Shop' }, ['/dashboard/owner/shop/gear', 'Economy gear', Crosshair], ['/dashboard/owner/shop', 'Cosmetics', Store], ['/dashboard/owner/world', 'Scenes', Image]];
   const staffLinks = owner ? [{ heading: 'Bot' }, ['/dashboard/owner', 'All servers', Globe], ...shop, ...moderation, { heading: 'Website' }, ['/dashboard/owner/issues', 'Website issues', Bug]]
     : moderator ? [...moderation, ...shop] : [];
 
