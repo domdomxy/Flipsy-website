@@ -64,6 +64,11 @@ export default function WorldEditor({ scenes, animals }) {
   }));
   return (
     <>
+      <dl className="summary">
+        <div><dt>Scenes</dt><dd>{scenes.length}</dd></div>
+        <div><dt>Added by staff</dt><dd>{scenes.filter((x) => x.added).length}</dd></div>
+        <div><dt>Uploaded backgrounds</dt><dd>{scenes.filter((x) => x.pictured).length}</dd></div>
+      </dl>
       <OwnerTable noun="scene" find="Search scenes by name…" columns={['Scene', 'Type', 'Background']} rows={rows} newLabel="New scene" onNew={() => setOpen({ kind: 'kitchen' })}
         filters={[{ key: 'type', label: 'Type', options: Object.entries(KINDS) }, { key: 'source', label: 'Source', options: [['built', 'Built in'], ['staff', 'Added by staff']] },
           { key: 'picture', label: 'Background', options: [['original', 'Original drawing'], ['uploaded', 'Uploaded']] }]} />

@@ -58,6 +58,11 @@ export default function AnimalEditor({ animals, areas }) {
   }));
   return (
     <>
+      <dl className="summary">
+        <div><dt>Animals</dt><dd>{animals.length}</dd></div>
+        <div><dt>Added by staff</dt><dd>{animals.filter((x) => x.added).length}</dd></div>
+        <div><dt>With artwork</dt><dd>{animals.filter((x) => x.thumb).length}</dd></div>
+      </dl>
       <OwnerTable noun="animal" find="Search animals by name…" columns={['Animal', 'Appears', 'Pay', 'Moves', 'Areas']} rows={rows} newLabel="New animal" onNew={() => setOpen({})}
         filters={[{ key: 'area', label: 'Area', options: areas.map((a) => [a, a]) }, { key: 'source', label: 'Source', options: [['built', 'Built in'], ['staff', 'Added by staff']] }]} />
       {open && <Dialog animal={open} areas={areas} onClose={() => setOpen(null)} />}
