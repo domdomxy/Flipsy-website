@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutGrid, Bell, CircleUser, Globe, Flag, ScrollText, ShieldAlert, UserX, Image, Trophy, Terminal, Server, ChevronsUpDown, Bug, Hand, DoorOpen, Mail, Tag, Zap, Ticket, LogOut, Menu, X, Rss, Send, Store, Crosshair } from 'lucide-react';
+import { LayoutGrid, Bell, CircleUser, Globe, Flag, ScrollText, ShieldAlert, UserX, Image, Trophy, Terminal, Server, ChevronsUpDown, Bug, Hand, DoorOpen, Mail, Tag, Zap, Ticket, LogOut, Menu, X, Rss, Send, Store, Crosshair, PawPrint } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 function Icon({ src, name }) {
@@ -10,7 +10,7 @@ function Icon({ src, name }) {
 }
 const guildIcon = (g) => g.icon && `https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=64`;
 
-export default function Sidebar({ user, servers, owner, moderator }) {
+export default function Sidebar({ user, servers, owner, moderator, shop: canShop }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
@@ -58,9 +58,9 @@ export default function Sidebar({ user, servers, owner, moderator }) {
 
   const moderation = [{ heading: 'Moderation' }, ['/dashboard/owner/reports', 'Reports', Flag],
     ['/dashboard/owner/blacklist/users', 'Blacklisted users', UserX], ['/dashboard/owner/blacklist/servers', 'Blacklisted servers', ShieldAlert]];
-  const shop = [{ heading: 'Shop' }, ['/dashboard/owner/shop/gear', 'Economy gear', Crosshair], ['/dashboard/owner/shop', 'Cosmetics', Store], ['/dashboard/owner/world', 'Scenes', Image]];
+  const shop = [{ heading: 'Shop' }, ['/dashboard/owner/shop/gear', 'Economy gear', Crosshair], ['/dashboard/owner/shop', 'Cosmetics', Store], ['/dashboard/owner/world', 'Scenes', Image], ['/dashboard/owner/animals', 'Animals', PawPrint]];
   const staffLinks = owner ? [{ heading: 'Bot' }, ['/dashboard/owner', 'All servers', Globe], ...shop, ...moderation, { heading: 'Website' }, ['/dashboard/owner/issues', 'Website issues', Bug]]
-    : moderator ? [...moderation, ...shop] : [];
+    : moderator ? [...moderation, ...(canShop ? shop : [])] : canShop ? shop : [];
 
   // close open menus on an outside click, a link click or Escape
   useEffect(() => {

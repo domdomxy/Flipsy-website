@@ -5,7 +5,7 @@ import PictureField from './PictureField';
 
 const KINDS = { kitchen: 'Kitchen', place: 'Delivery place', area: 'Hunting area', gear: 'Weapon stand' };
 
-function Dialog({ open, onClose }) {
+function Dialog({ open, onClose, animals }) {
   const ref = useRef(null);
   const [kind, setKind] = useState(open.kind);
   const [upload, setUpload] = useState('');
@@ -31,7 +31,11 @@ function Dialog({ open, onClose }) {
               <>
                 <label>Player level needed<input name="level" type="number" min="0" max="100" defaultValue={open.level ?? 0} required /></label>
                 <label>{kind === 'place' ? 'Lowest pay in noodles' : 'Pay, as a percentage (100 is normal)'}<input name="pay" type="number" min="1" max="10000" defaultValue={open.pay ?? 100} required /></label>
-                {kind === 'area' && <label>Animals, separated by commas<input name="animals" defaultValue={open.animals} placeholder="rabbit, deer" required /></label>}
+                {kind === 'area' && (
+                  <fieldset className="checks"><legend>Animals living here</legend>
+                    {animals.map((a) => <label key={a.name}><input type="checkbox" name="animals" value={a.name} defaultChecked={open.animals?.split(',').includes(a.name)} />{a.name}</label>)}
+                  </fieldset>
+                )}
               </>
             )}
           </div>
@@ -46,7 +50,7 @@ function Dialog({ open, onClose }) {
   );
 }
 
-export default function WorldEditor({ scenes }) {
+export default function WorldEditor({ scenes, animals }) {
   const [kind, setKind] = useState('');
   const [open, setOpen] = useState(null);
   if (!scenes.length) return <div className="blank"><p>Waiting for Flipsy to send the scenes. Make sure the bot is running, then refresh.</p></div>;
@@ -74,7 +78,7 @@ export default function WorldEditor({ scenes }) {
           </tbody>
         </table>
       </div>
-      {open && <Dialog open={open} onClose={() => setOpen(null)} />}
+      {open && <Dialog animals={animals} open={open} onClose={() => setOpen(null)} />}
     </>
   );
 }

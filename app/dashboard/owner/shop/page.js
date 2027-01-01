@@ -2,13 +2,13 @@ import { redirect } from 'next/navigation';
 import InfoTip from '../../../../components/InfoTip';
 import ShopEditor from '../../../../components/ShopEditor';
 import { Waiting } from '../../../../components/Editor';
-import { reviewer } from '../../../../lib/owner';
+import { shopStaff } from '../../../../lib/owner';
 import { redis } from '../../../../lib/redis';
 
 export const metadata = { title: 'Cosmetics' };
 
 export default async function Page({ searchParams }) {
-  const user = await reviewer();
+  const user = await shopStaff();
   if (!user) redirect('/dashboard');
   const { sent } = await searchParams;
   const [items, looks, art, notice] = await Promise.all([redis('GET', 'shop:items'), redis('GET', 'cosmetics'), redis('GET', 'cardart'), redis('GET', `ownernotice:${user.id}`)]);

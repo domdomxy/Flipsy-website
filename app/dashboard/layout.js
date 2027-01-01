@@ -2,7 +2,7 @@ import Sidebar from '../../components/Sidebar';
 import Blocked from '../../components/Blocked';
 import { blocked } from '../../lib/blocked';
 import { discord } from '../../lib/discord';
-import { reviewer } from '../../lib/owner';
+import { reviewer, shopStaff } from '../../lib/owner';
 import { servers } from '../../lib/servers';
 
 export default async function DashboardLayout({ children }) {
@@ -22,10 +22,11 @@ export default async function DashboardLayout({ children }) {
   if (!list) return children;
 
   const staff = await reviewer();
+  const shop = !!(await shopStaff());
 
   return (
     <div className="shell">
-      <Sidebar owner={!!staff?.owner} moderator={!!staff} user={user} servers={list.filter((s) => s.hasBot)} />
+      <Sidebar shop={shop} owner={!!staff?.owner} moderator={!!staff} user={user} servers={list.filter((s) => s.hasBot)} />
       <main>{children}</main>
     </div>
   );
