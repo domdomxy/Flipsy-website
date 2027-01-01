@@ -9,10 +9,20 @@ import { servers } from '../lib/servers';
 export default async function Looks({ guildId, sent, title, kinds }) {
   const user = await discord('/users/@me');
   if (!user || !(await servers())?.some((s) => s.id === guildId && s.hasBot)) return <p>You need to be in this server.</p>;
-  const [catalog, wallets, notice] = await Promise.all([redis('GET', 'cosmetics'), redis('GET', `wallets:${guildId}`), redis('GET', `notice:${guildId}:${user.id}`)]);
+  const [catalog, art, wallets, notice] = await Promise.all([redis('GET', 'cosmetics'), redis('GET', 'cardart'), redis('GET', `wallets:${guildId}`), redis('GET', `notice:${guildId}:${user.id}`)]);
   const mine = JSON.parse(wallets ?? '{}')[user.id];
   if (!catalog || !mine) return <><h1>{title}</h1><p>Waiting for Flipsy. Make sure the bot is running, then refresh.</p></>;
-  const items = Object.fromEntries(Object.entries(JSON.parse(catalog)).map(([kind, list]) => [kind, list.filter((i) => !i.hidden || mine[kind]?.owned.includes(i.key))]));
+  const now = Date.now() / 1000;
+  const cards = JSON.parse(art ?? '{}');
+  // unreleased and ended items only show to members who own them
+  const items = Object.fromEntries(Object.entries(JSON.parse(catalog)).map(([kind, list]) => [kind, list
+    .filter((i) => mine[kind]?.owned.includes(i.key) || ((!i.starts || i.starts <= now) && (i.until == null || i.until > now)))
+    .map((i) => ({
+      ...i,
+      card: kind === 'backgrounds' ? cards[i.key] : undefined,
+      fresh: !!i.starts && i.starts <= now && now - i.starts < 7 * 86400,
+      ends: i.until > now ? (i.until - now >= 86400 ? `${Math.ceil((i.until - now) / 86400)}d` : `${Math.ceil((i.until - now) / 3600)}h`) : null,
+    }))]));
 
   return (
     <>

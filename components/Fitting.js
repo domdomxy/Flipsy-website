@@ -6,6 +6,7 @@ import { coins } from './Coins';
 
 const paint = (item) => {
   if (!item) return undefined;
+  if (item.card) return { background: `url("${item.card}") center/contain no-repeat` };
   const gradient = item.colors && `linear-gradient(135deg,${item.colors.map((c) => `rgb(${c.join(',')})`).join(',')})`;
   // a dark veil keeps the text readable over pictures, the colours show if a picture fails
   return { background: item.image ? `linear-gradient(#0006,#0006), url("${item.image}") center/cover, ${gradient || '#222327'}` : gradient || '#222327' };
@@ -88,6 +89,9 @@ export default function Fitting({ guildId, items, mine, kinds }) {
                     {kind === 'frames' && item.image && <img src={item.image} alt="" />}
                   </button>
                   <b>{item.name}</b>
+                  {(item.fresh || item.ends) && (
+                    <span className="tags">{item.fresh && <span className="tag new">New</span>}{item.ends && <span className="tag limited">Limited · {item.ends} left</span>}</span>
+                  )}
                   <small>{item.about}</small>
                   <button type="button" className="button ghost" onClick={() => tryOn(kind, item.key)}>Try it</button>
                   {owned ? <Submit className="button ghost" disabled={active}>{active ? 'Equipped' : 'Equip'}</Submit>
