@@ -1,5 +1,4 @@
 import Reading from '../../components/Reading';
-import { SUPPORT } from '../../lib/blocked';
 import '../../components/legal.css';
 import CopyCode from '../../components/CopyCode';
 import { Chat, Message, TagBody } from '../../components/Preview';
@@ -91,11 +90,6 @@ export default function Page() {
           <p>Cooldown, role restriction, redirect and debug blocks aren’t supported.</p>
         </div>
       </section>
-      <div className="contact">
-        <div><b>Stuck on a script?</b><p>Ask on the Flipsy support server.</p></div>
-        <a className="button" href={SUPPORT} target="_blank" rel="noreferrer">Open support server</a>
-        <a className="button ghost" href="#">Back to top</a>
-      </div>
     </main>
   );
 }

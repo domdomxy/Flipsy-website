@@ -96,7 +96,6 @@ export default async function Page({ params, searchParams }) {
           )}
         </div>
       )}
-      <p><Link href="/commands">Commands list</Link></p>
     </>
   );
 }

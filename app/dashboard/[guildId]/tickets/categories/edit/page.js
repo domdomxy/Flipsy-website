@@ -1,5 +1,4 @@
 import InfoTip from '../../../../../../components/InfoTip';
-import Link from 'next/link';
 import { TopicEditor } from '../../../../../../components/TicketEditors';
 import { load } from '../../../../../../lib/state';
 
@@ -15,7 +14,6 @@ export default async function Page({ params, searchParams }) {
 
   return (
     <>
-      <p><Link href={`/dashboard/${g}/tickets/categories`}>Back to categories</Link></p>
       <h1>{id ? 'Edit category' : 'New category'}<InfoTip text="A topic members can pick from a ticket panel." /></h1>
       {id && !item ? <p>That category no longer exists.</p> : <TopicEditor key={JSON.stringify(item ?? null)} guild={g} topic={item} />}
     </>

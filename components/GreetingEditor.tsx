@@ -75,13 +75,19 @@ export default function GreetingEditor({ guild, kind, command, saved, channels, 
             <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}>{m === 'text' ? 'Plain text' : 'Embed'}</button>
           ))}
         </div>
-        <Variables only={['user', 'username', 'server', 'membercount']} />
         {embed && <AboveField value={look} onChange={setLook} />}
-        <label>{embed ? 'Embed description' : 'Message'}
-          <textarea name="content" value={content} maxLength={2000} required={!embed} onChange={(e) => setContent(e.target.value)} />
-        </label>
-        <small>{content.length} / 2000</small>
-        {embed && <EmbedFields value={look} onChange={setLook} />}
+        {(() => {
+          const body = (
+            <>
+              <label>{embed ? 'Embed description' : 'Message'}
+                <textarea name="content" value={content} maxLength={2000} required={!embed} onChange={(e) => setContent(e.target.value)} />
+              </label>
+              <small>{content.length} / 2000</small>
+              <Variables only={['user', 'username', 'server', 'membercount']} />
+            </>
+          );
+          return embed ? <EmbedFields value={look} onChange={setLook}>{body}</EmbedFields> : body;
+        })()}
         {kind === 'dm' && <LinkButtons value={buttons} onChange={setButtons} />}
       </div>
       <div className="previewpane">

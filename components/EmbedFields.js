@@ -13,7 +13,8 @@ export function AboveField({ value, onChange }) {
   );
 }
 
-export default function EmbedFields({ value, onChange }) {
+// children is the description box, so it sits right above the fields
+export default function EmbedFields({ value, onChange, children }) {
   const set = (next) => onChange({ ...value, ...next });
   const setField = (i, next) => set({ fields: value.fields.map((f, j) => (j === i ? { ...f, ...next } : f)) });
   const text = (key, label, max = 256) => (
@@ -30,6 +31,7 @@ export default function EmbedFields({ value, onChange }) {
     <div className="embedfields" onInvalidCapture={(e) => { const d = e.target.closest('details'); if (d) d.open = true; }}>
       <input type="hidden" name="fields" value={JSON.stringify(value.fields)} />
       {part('Header', <>{text('author', 'Small title above')}{text('authoricon', 'Title image URL')}{text('title', 'Title')}{text('url', 'Title link')}</>)}
+      {children && <div className="describe">{children}</div>}
       <details className="group" open><summary>Fields ({value.fields.length})</summary><div>
         {value.fields.map((f, i) => (
           <fieldset key={i}>

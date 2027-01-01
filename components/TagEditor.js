@@ -21,18 +21,24 @@ export default function TagEditor({ guild, tag = BLANK }) {
       <input type="hidden" name="guild" value={guild} />
       <input type="hidden" name="type" value="tag_save" />
       <div className="editorform">
-      <Variables />
       <label>Name<input {...field('name', 32)} placeholder="rules" pattern="[A-Za-z0-9_\-]+" readOnly={!!tag.name} required /></label>
-      {embed && <AboveField value={look} onChange={setLook} />}
-      <label>{embed ? 'Embed description' : 'Content'}<textarea {...field('content', 2000)} placeholder="Read the rules before posting." required /></label>
-      <small>{(value.content ?? '').length} / 2000</small>
       <label>Who can use it
         <select name="access" defaultValue={tag.options?.staff ? 'staff' : 'everyone'}>
           <option value="everyone">Everyone</option><option value="staff">Staff only</option>
         </select>
       </label>
       <label className="toggle">Send as embed<input type="checkbox" role="switch" name="embed" checked={embed} onChange={(e) => setEmbed(e.target.checked)} /></label>
-      {embed && <EmbedFields value={look} onChange={setLook} />}
+      {embed && <AboveField value={look} onChange={setLook} />}
+      {(() => {
+        const body = (
+          <>
+            <label>{embed ? 'Embed description' : 'Content'}<textarea {...field('content', 2000)} placeholder="Read the rules before posting." required /></label>
+            <small>{(value.content ?? '').length} / 2000</small>
+            <Variables />
+          </>
+        );
+        return embed ? <EmbedFields value={look} onChange={setLook}>{body}</EmbedFields> : body;
+      })()}
       <LinkButtons value={buttons} onChange={setButtons} />
 
       </div>

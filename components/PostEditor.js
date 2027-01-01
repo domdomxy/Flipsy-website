@@ -79,20 +79,26 @@ export default function PostEditor({ guild, channels }) {
             <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}>{m === 'text' ? 'Plain text' : 'Embed'}</button>
           ))}
         </div>
-        <Variables only={VARIABLES} />
         {embed && <AboveField value={look} onChange={setLook} />}
-        <label>{embed ? 'Embed description' : 'Message'}
-          <textarea name="content" value={content} maxLength={embed ? 4096 : 2000} required={!embed} onChange={(e) => setContent(e.target.value)} />
-        </label>
-        <small>{content.length} / {embed ? 4096 : 2000}</small>
-        {embed && <EmbedFields value={look} onChange={setLook} />}
+        {(() => {
+          const body = (
+            <>
+              <label>{embed ? 'Embed description' : 'Message'}
+                <textarea name="content" value={content} maxLength={embed ? 4096 : 2000} required={!embed} onChange={(e) => setContent(e.target.value)} />
+              </label>
+              <small>{content.length} / {embed ? 4096 : 2000}</small>
+              <Variables only={VARIABLES} />
+            </>
+          );
+          return embed ? <EmbedFields value={look} onChange={setLook}>{body}</EmbedFields> : body;
+        })()}
       </div>
       <div className="previewpane">
         <span>Preview</span>
         <Chat channel={channels.find((c) => c.id === channel)?.name ?? 'channel'}>
           <Message><TagBody embed={embed} only={VARIABLES} tag={{ title: look.title, content, options: look }} /></Message>
         </Chat>
-        <small>Mentions ping only from plain text, never from inside an embed, and only if you could ping them yourself. Edits don’t notify anyone.</small>
+        <small>Mentions ping only from plain text, never from inside an embed, and only if you could ping them yourself. Edits don’t notify anyone.<br />In Discord, <code>!message</code> does this too.</small>
       </div>
       <p className="actions end">
         <Submit className="button" disabled={!ready}>{editing ? 'Save changes' : 'Send message'}</Submit>

@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { Waiting } from '../../../../components/Editor';
 import PostEditor from '../../../../components/PostEditor';
 import { load } from '../../../../lib/state';
@@ -14,7 +13,7 @@ export default async function Page({ params, searchParams }) {
   return (
     <>
       <h1>Send a message</h1>
-      <p>Post an embed or plain text as Flipsy, or edit one Flipsy already sent. In Discord, <Link href="/commands#utility">the message commands</Link> do the same.</p>
+      <p>Post an embed or plain text as Flipsy, or edit one Flipsy already sent.</p>
       <Waiting sent={sent} notice={notice} />
       {!state?.channels ? <p>Waiting for Flipsy. Update and restart the bot, then refresh.</p>
         : <PostEditor guild={guildId} channels={state.channels} />}

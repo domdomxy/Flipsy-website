@@ -20,7 +20,6 @@ export function PanelEditor({ guild, panel = {}, channels }) {
       <Hidden guild={guild} type="panel_save" />
       <input type="hidden" name="slot" value={panel.slot ?? ''} />
       <div className="editorform">
-      <Variables only={PANEL} />
       <div className="pair">
         <label>Channel
           <select name="channel" defaultValue={panel.posted ?? ''}>
@@ -31,8 +30,10 @@ export function PanelEditor({ guild, panel = {}, channels }) {
         <label>Button text<input name="button" value={button} maxLength={80} placeholder="Open a ticket" onChange={(e) => setButton(e.target.value)} /></label>
       </div>
       <AboveField value={embed} onChange={setEmbed} />
-      <label>Message<textarea name="description" value={description} maxLength={2000} placeholder="Open a private ticket to talk with our staff." onChange={(e) => setDescription(e.target.value)} /></label>
-      <EmbedFields value={embed} onChange={setEmbed} />
+      <EmbedFields value={embed} onChange={setEmbed}>
+        <label>Message<textarea name="description" value={description} maxLength={2000} placeholder="Open a private ticket to talk with our staff." onChange={(e) => setDescription(e.target.value)} /></label>
+        <Variables only={PANEL} />
+      </EmbedFields>
       </div>
       <div className="previewpane">
       <span>Preview</span>
@@ -64,15 +65,16 @@ export function TopicEditor({ guild, topic }) {
       {/* renamed to id in send(); an input named id would swallow the Delete button's value */}
       <input type="hidden" name="topicId" value={topic?.id ?? ''} />
       <div className="editorform">
-      <Variables />
       <div className="pair">
       <label>Name<input name="name" value={name} required maxLength={80} onChange={(e) => setName(e.target.value)} /></label>
       <label>Short description<input name="summary" defaultValue={topic?.summary} maxLength={100} /></label>
       </div>
       <AboveField value={embed} onChange={setEmbed} />
-      <label>Information shown when picked<textarea name="answer" value={answer} required={!tickets} maxLength={4000} onChange={(e) => setAnswer(e.target.value)} /></label>
       <label className="toggle">Members can open a ticket<input type="checkbox" role="switch" name="tickets" checked={tickets} onChange={(e) => setTickets(e.target.checked)} /></label>
-      <EmbedFields value={embed} onChange={setEmbed} />
+      <EmbedFields value={embed} onChange={setEmbed}>
+        <label>Information shown when picked<textarea name="answer" value={answer} required={!tickets} maxLength={4000} onChange={(e) => setAnswer(e.target.value)} /></label>
+        <Variables />
+      </EmbedFields>
       </div>
       <div className="previewpane">
       <span>Preview</span>

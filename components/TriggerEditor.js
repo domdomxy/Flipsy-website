@@ -24,7 +24,6 @@ export default function TriggerEditor({ guild, trigger, tags, emojis }) {
       <input type="hidden" name="guild" value={guild} />
       <input type="hidden" name="type" value="trigger_save" />
       <div className="editorform">
-      {!react && <Variables />}
       <label>Phrase<input name="phrase" value={t.phrase} onChange={(e) => change({ phrase: e.target.value })} placeholder="good morning" readOnly={!!trigger} required minLength={2} maxLength={100} /></label>
       {trigger && <input type="hidden" name="action" value={t.action} />}
       <label>Type
@@ -51,14 +50,20 @@ export default function TriggerEditor({ guild, trigger, tags, emojis }) {
             {tags.map((x) => <option key={x.name}>{x.name}</option>)}
           </select>
         </label>
-      ) : (
-        <>
-        {t.kind === 'embed' && <AboveField value={look} onChange={setLook} />}
-        <label>{t.kind === 'embed' ? 'Embed description' : 'Reply text'}<textarea name="value" value={t.value} onChange={(e) => change({ value: e.target.value })} placeholder="Good morning!" required maxLength={2000} /></label>
-        </>
-      )}
-
-      {t.kind === 'embed' && <EmbedFields value={look} onChange={setLook} />}
+      ) : (() => {
+        const body = (
+          <>
+            <label>{t.kind === 'embed' ? 'Embed description' : 'Reply text'}<textarea name="value" value={t.value} onChange={(e) => change({ value: e.target.value })} placeholder="Good morning!" required maxLength={2000} /></label>
+            <Variables />
+          </>
+        );
+        return t.kind !== 'embed' ? body : (
+          <>
+            <AboveField value={look} onChange={setLook} />
+            <EmbedFields value={look} onChange={setLook}>{body}</EmbedFields>
+          </>
+        );
+      })()}
 
       </div>
       <div className="previewpane">

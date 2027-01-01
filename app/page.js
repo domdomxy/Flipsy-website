@@ -1,4 +1,3 @@
-import { SUPPORT } from '../lib/blocked';
 import Demo from '../components/Demo';
 import LiveStats from '../components/LiveStats';
 import NoodleLinks from '../components/NoodleLinks';
@@ -35,7 +34,6 @@ export default function Home() {
         <div className="actions">
           <a className="button" href={invite()}>Add to Discord</a>
           <a className="button ghost" href="/dashboard">Open dashboard</a>
-          <a className="button ghost" href={SUPPORT} target="_blank" rel="noreferrer">Support server</a>
         </div>
         </div>
         <Demo />
@@ -67,7 +65,7 @@ export default function Home() {
       <div>
       <details><summary>What prefix does Flipsy use?</summary><p>The examples use !, and administrators can change it.</p></details>
       <details><summary>Who can use the dashboard?</summary><p>Administrators manage a server’s settings. Members can see their own profile, backgrounds and the command list.</p></details>
-      <details><summary>Where are all the commands?</summary><p>See the <a href="/commands">commands list</a> for all {commands.length}.</p></details>
+      <details><summary>Where are all the commands?</summary><p>The commands list shows all {commands.length}.</p></details>
       </div>
       </section>
       <section className="cta">
