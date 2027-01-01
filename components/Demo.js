@@ -49,7 +49,7 @@ const SCENES = {
   music: ['sam', '!play lofi beats', <Box key="m" color={GREEN}><p>✅ Added to the queue: <a>lofi beats to study to</a> <code>3:12</code></p></Box>],
   moderation: ['mod', '!timeout @spammer 10m Spamming', <Box key="t" color={GREEN}><b>Member timed out</b><p><strong>Member:</strong> <At>@spammer</At><br /><strong>Duration:</strong> 10m<br /><strong>Expires:</strong> <span className="stamp">January 1, 2027 at 12:10 PM</span><br /><strong>Reason:</strong> Spamming</p></Box>],
   tickets: ['nour', '!ticket', <Box key="k" color="#3498db"><p>Need help? Press the button on the ticket panel.</p></Box>],
-  utility: ['adam', '!remind 2h Check the oven', <div key="u"><p>I’ll remind you in 2h (<span className="stamp">January 1, 2027 at 2:00 PM</span>). Number: <strong>#1</strong>.<br />Where should I send it?</p><div className="reply-buttons"><span className="go">Send here</span><span>Send in DM</span></div></div>],
+  utility: ['adam', '!remind 2h Check the oven', <div key="u"><p>⏰ Reminder was set for <span className="stamp">January 1, 2027 at 2:00 PM</span> (<span className="stamp">in 2 hours</span>). Number: <strong>#1</strong>.<br />Where should I send it?</p><div className="reply-buttons"><span className="go">Send here</span><span>Send in DM</span></div></div>],
   economy: ['lina', '!daily', <Box key="d"><b>Daily bowl</b><p>You claimed {COIN} <strong>250</strong>.</p><dl><div><dt>Streak</dt><dd>3 day(s), weekly bonus in 4</dd></div><div><dt>Balance</dt><dd>{COIN} <strong>1,250</strong></dd></div></dl></Box>],
   voice: ['sam', '!vc lock', <Box key="v" color={GREEN}><p>✅ Locked. Use <code>/vc permit</code> to let someone in.</p></Box>],
   fun: ['adam', '!hug @lina', <HugReply key="h" />],
