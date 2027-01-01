@@ -70,3 +70,6 @@ main.home .faq details[open] { border-color:color-mix(in srgb,var(--accent) 45%,
 
 .bento .full { grid-column:1 / -1; }
 .bento code { overflow-wrap:anywhere; }
+
+/* card text uses the whole card, wide ones included */
+.home .bento p { max-width:none; }
