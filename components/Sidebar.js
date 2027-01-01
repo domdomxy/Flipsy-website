@@ -46,14 +46,13 @@ export default function Sidebar({ user, servers, owner, moderator }) {
   const name = user.global_name || user.username;
   const avatar = user.avatar && `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`;
   const personal = [{ heading: 'Personal' }, [`/dashboard/member/${id}/reminders`, 'Reminders', Bell],
-    { sub: 'Backgrounds' }, [`/dashboard/member/${id}/backgrounds/rank`, 'Rank', Image], [`/dashboard/member/${id}/backgrounds/leaderboard`, 'Leaderboard', Trophy]];
+    [`/dashboard/member/${id}/backgrounds/rank`, 'Rank background', Image], [`/dashboard/member/${id}/backgrounds/leaderboard`, 'Leaderboard background', Trophy]];
   const links = current?.admin
     ? [[`/dashboard/${id}`, 'Overview', LayoutGrid], [`/dashboard/${id}/commands`, 'Commands', Terminal],
-      { heading: 'Personal' }, [`/dashboard/member/${id}`, 'My profile', CircleUser], ...personal.slice(1),
-      { heading: 'Management' }, { sub: 'General' }, [`/dashboard/${id}/tags`, 'Tags', Tag], [`/dashboard/${id}/triggers`, 'Triggers', Zap], [`/dashboard/${id}/follows`, 'Follows', Rss],
-      { sub: 'Embeds' }, [`/dashboard/${id}/embeds`, 'Send a message', Send],
-      { sub: 'Welcome' }, [`/dashboard/${id}/welcome/join`, 'Welcome', Hand], [`/dashboard/${id}/welcome/leave`, 'Farewell', DoorOpen], [`/dashboard/${id}/welcome/dm`, 'Welcome DM', Mail],
-      { sub: 'Moderation' }, [`/dashboard/${id}/moderation/logs`, 'Mod logs', ScrollText], [`/dashboard/${id}/moderation/antispam`, 'Anti-spam', ShieldAlert], [`/dashboard/${id}/moderation/antiraid`, 'Anti-raid', UserX], ['Tickets', null, Ticket], [`/dashboard/${id}/tickets/setup`, 'Setup', null, true], [`/dashboard/${id}/tickets/panels`, 'Panels', null, true], [`/dashboard/${id}/tickets/categories`, 'Categories', null, true]]
+      { heading: 'Moderation' }, [`/dashboard/${id}/moderation/logs`, 'Mod logs', ScrollText], [`/dashboard/${id}/moderation/antispam`, 'Anti-spam', ShieldAlert], [`/dashboard/${id}/moderation/antiraid`, 'Anti-raid', UserX], ['Tickets', null, Ticket], [`/dashboard/${id}/tickets/setup`, 'Setup', null, true], [`/dashboard/${id}/tickets/panels`, 'Panels', null, true], [`/dashboard/${id}/tickets/categories`, 'Categories', null, true],
+      { heading: 'Welcome' }, [`/dashboard/${id}/welcome/join`, 'Welcome', Hand], [`/dashboard/${id}/welcome/leave`, 'Farewell', DoorOpen], [`/dashboard/${id}/welcome/dm`, 'Welcome DM', Mail],
+      { heading: 'Messages' }, [`/dashboard/${id}/embeds`, 'Send a message', Send], [`/dashboard/${id}/tags`, 'Tags', Tag], [`/dashboard/${id}/triggers`, 'Triggers', Zap], [`/dashboard/${id}/follows`, 'Follows', Rss],
+      personal[0], [`/dashboard/member/${id}`, 'My profile', CircleUser], ...personal.slice(1)]
     : member ? [[`/dashboard/member/${id}`, 'Overview', LayoutGrid], [`/dashboard/member/${id}/commands`, 'Commands', Terminal], ...personal]
     : [['/dashboard', 'My servers', Server]];
 

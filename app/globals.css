@@ -1104,3 +1104,9 @@ li[data-state=scheduled] .badge { background:color-mix(in srgb,var(--accent) 16%
 }
 .gearcard { display:grid; gap:var(--s2); text-align:center; }
 .gearcard small { color:var(--muted); }
+/* scroll without showing a bar */
+.shopdialog, .navscroll { scrollbar-width:none; }
+.shopdialog::-webkit-scrollbar, .navscroll::-webkit-scrollbar { display:none; }
+.shoptable td[data-label=Price] .primary, .shoptable td[data-label=Price] .primary > * { display:inline-flex; align-items:center; gap:.35rem; }
+.shoptable td[data-label=Price] img { margin:0; vertical-align:middle; }
+.shoptable .coins { display:inline-flex; align-items:center; margin:0; line-height:1; } .shoptable .coins img { position:static; margin:0; }
