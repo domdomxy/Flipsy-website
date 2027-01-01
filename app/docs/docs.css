@@ -12,3 +12,9 @@
 .legal.docs section { grid-template-columns:14rem minmax(0,1fr); }
 .legal.docs .script pre { border:0; border-radius:0; background:none; }
 @media (max-width:50rem) { .legal.docs section { grid-template-columns:minmax(0,1fr); } }
+
+.steps { display:grid; gap:1rem; align-content:start; }
+.step { margin:0; display:grid; gap:.375rem; }
+.step figcaption { font-size:.8125rem; font-weight:600; color:var(--muted); }
+.steps .chat, .steps .preview { min-height:0; }
+.demo:has(.steps) > .script { align-self:start; }

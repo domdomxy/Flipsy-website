@@ -93,9 +93,53 @@ const SECTIONS = [
     ['{delete}', 'Removes the member’s message. Flipsy needs Manage Messages.', '{delete}📢 **Announcement:** {args}', [say('!tag announce Events move to Sundays.', { removed: true })]],
   ]],
 ];
+// Mockups for blocks that act on Discord: the chat shows what happens, not only the reply
+const Sam = ({ children }) => <Message name="Sam" bot={false}>{children}</Message>;
+const Bot = ({ children }) => <Message>{children}</Message>;
+const Card = ({ title, color = '#a6e3a1', children }) => <div className="embed" style={{ borderColor: color }}><b>{title}</b><p>{children}</p></div>;
+const Step = ({ label, channel = 'general', children }) => <figure className="step"><figcaption>{label}</figcaption><Chat channel={channel}>{children}</Chat></figure>;
+
+const CONTROL = [
+  ['{command:name arguments}', 'Runs a Flipsy command as the member, up to 3 per tag. {c:…} and {cmd:…} work too. It runs only if both the member and whoever saved the tag may use it.',
+    '🔨 Reporting {target}…\n{command:warn {target(id)} Spamming}',
+    <>
+      <Step label="A moderator uses it"><Sam><p>!tag strike @Mia</p></Sam><Bot><p>🔨 Reporting <span className="mention">@Mia</span>…</p></Bot><Bot><Card title="⚠️ Warning issued" color="#f9e2af">Mia was warned. Reason: Spamming</Card></Bot></Step>
+      <Step label="A regular member tries"><Sam><p>!tag strike @Mia</p></Sam><Bot><p>🔨 Reporting <span className="mention">@Mia</span>…</p></Bot><Bot><Card title="Missing permission" color="#f38ba8">You can’t use that command.</Card></Bot></Step>
+    </>],
+  ['{override}', 'Lets members run the tag’s commands without having the permission themselves. The person who saved the tag must have it.',
+    '{override}{command:slowmode 10}🐢 Slowmode is on, thanks {user}.',
+    <Step label="Saved by an admin, used by anyone"><Sam><p>!tag calm</p></Sam><Bot><p>🐢 Slowmode is on, thanks <span className="mention">@Sam</span>.</p></Bot><Bot><Card title="⏱️ Slowmode">Members can send one message every 10 seconds.</Card></Bot></Step>],
+  ['{require(role,#channel):message}', 'Only members with one of the listed roles, or in one of the listed channels, get the tag. Others get your message.',
+    '{require(VIP,Moderator):🔒 This one is for VIPs.}✨ Your secret code is **FLIP-42**.',
+    <>
+      <Step label="With the VIP role"><Sam><p>!tag code</p></Sam><Bot><p>✨ Your secret code is <b>FLIP-42</b>.</p></Bot></Step>
+      <Step label="Without it"><Sam><p>!tag code</p></Sam><Bot><p>🔒 This one is for VIPs.</p></Bot></Step>
+    </>],
+  ['{blacklist(role,#channel):message}', 'The opposite: members with a listed role, or in a listed channel, are turned away.',
+    '{blacklist(#general):🎮 Use this in #games.}🎲 Let’s play!',
+    <>
+      <Step label="In #general" channel="general"><Sam><p>!tag play</p></Sam><Bot><p>🎮 Use this in #games.</p></Bot></Step>
+      <Step label="In #games" channel="games"><Sam><p>!tag play</p></Sam><Bot><p>🎲 Let’s play!</p></Bot></Step>
+    </>],
+  ['{dm}', 'Sends the answer to the member’s direct messages instead of the channel.',
+    '{dm}{delete}🔑 The Wi-Fi password for the meetup is **paper-lantern**.',
+    <>
+      <Step label="In the channel"><Sam><p><s>!tag wifi</s></p><small>Removed by Flipsy</small></Sam></Step>
+      <Step label="In your direct messages" channel="Flipsy"><Bot><p>🔑 The Wi-Fi password for the meetup is <b>paper-lantern</b>.</p></Bot></Step>
+    </>],
+  ['{redirect(#channel)}', 'Posts the answer in another channel. Whoever saved the tag must be able to send messages there.',
+    '{redirect(#suggestions)}💡 **Idea from {user}:** {args}{react:✅}',
+    <>
+      <Step label="Typed in #general"><Sam><p>!tag idea Movie night</p><p>✅ 1</p></Sam></Step>
+      <Step label="Appears in #suggestions" channel="suggestions"><Bot><p>💡 <b>Idea from <span className="mention">@Sam</span>:</b> Movie night</p></Bot></Step>
+    </>],
+  ['{uses}', 'How many times this tag has been used, counting this one.',
+    '🍪 The cookie jar has been raided **{uses}** times.',
+    <Step label="Two uses in a row"><Sam><p>!tag cookie</p></Sam><Bot><p>🍪 The cookie jar has been raided <b>41</b> times.</p></Bot><Sam><p>!tag cookie</p></Sam><Bot><p>🍪 The cookie jar has been raided <b>42</b> times.</p></Bot></Step>],
+];
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
-const NAMES = [...SECTIONS.map(([name]) => name), 'Limits'];
+const NAMES = [...SECTIONS.map(([name]) => name), 'Commands and control', 'Limits'];
 const HIGHLIGHTS = [
   ['Braces are blocks', 'Flipsy swaps them out before sending. Everything else is sent as written.'],
   ['Try it by copying', 'Every block has a script you can copy, next to what Flipsy would answer.'],
@@ -139,13 +183,25 @@ export default function Page() {
           </div>
         </section>
       ))}
-      <section id="limits" data-n={SECTIONS.length}>
+      <section id="commands-and-control" data-n={SECTIONS.length}>
+        <div className="heading"><span>{SECTIONS.length + 1}</span><h2>Commands and control</h2></div>
+        <div>
+          <p className="short">Decide who gets a tag, where it goes and what it runs. These work in tags and trigger replies.</p>
+          {CONTROL.map(([block, about, script, shown]) => (
+            <article className="entry" key={block}>
+              <h3><code>{block}</code></h3>
+              <p>{about}</p>
+              <div className="demo"><CopyCode text={script} /><div className="steps">{shown}</div></div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section id="limits" data-n={SECTIONS.length + 1}>
         <div className="heading"><span>{NAMES.length}</span><h2>Limits</h2></div>
         <div>
           <p className="short">Scripts are kept small and safe.</p>
           <p>A run stops after about 500 blocks or 6,000 characters, and text replies are cut to 2,000 characters. Tags and triggers never ping anyone.</p>
           <p>Tickets, panels and dashboard posts have no typed words, and some have no member, so a variable with no value there stays as typed.</p>
-          <p>Command, require, blacklist, dm, redirect, override and uses blocks aren’t supported.</p>
         </div>
       </section>
     </main>
