@@ -14,6 +14,7 @@ const BLANK = { kind: 'backgrounds', name: '', about: '', price: 1000, color1: '
 const STATES = { all: 'All', permanent: 'Permanent', limited: 'Limited time', scheduled: 'Scheduled', removed: 'Removed' };
 const SIZE = 10;
 const GEAR = ['weapons', 'kitchen'];
+const NEW = { kitchen: 'New kitchen tool', weapons: 'New weapon' };
 const EFFECTS = { pot: '+15% cooking pay', stove: '13% shorter cooldown', chopsticks: 'Better chance of rare dishes', wok: '+20% cooking XP', knife: '+10% cooking pay', bag: '+10% delivery pay', charm: '+4% chance of double cooking pay' };
 
 // The three level cards, sent as one tall picture
@@ -25,7 +26,11 @@ function LevelCards({ onChange }) {
     Promise.all(cards.current.map((src) => new Promise((done) => { const img = new window.Image(); img.onload = () => done(img); img.src = src; }))).then((images) => {
       const canvas = Object.assign(document.createElement('canvas'), { width: 800, height: 1020 });
       images.forEach((img, i) => canvas.getContext('2d').drawImage(img, 0, i * 340, 800, 340));
-      onChange(canvas.toDataURL('image/jpeg', 0.8));
+      // the bot refuses more than 400,000 characters, so detailed art is compressed harder
+      let quality = 0.8;
+      let data = canvas.toDataURL('image/jpeg', quality);
+      while (data.length > 400_000 && quality > 0.3) data = canvas.toDataURL('image/jpeg', (quality -= 0.1));
+      onChange(data);
     });
   }, [onChange]);
   const pickers = useRef([0, 1, 2].map((i) => (data) => pickRef.current(i, data)));
@@ -117,7 +122,7 @@ function Dialog({ open, onClose, look, card }) {
       <form action={shopDo} onSubmit={() => ref.current.close()}>
         <header>
                     <div>
-            <h2 id="shopdialog-title">{editing ? (item.id ? `Edit ${item.name}` : 'New item') : item.name}</h2>
+            <h2 id="shopdialog-title">{editing ? (item.id ? `Edit ${item.name}` : NEW[item.kind] ?? 'New item') : item.name}</h2>
             {!editing && <p>{coins(item.price)} · {item.about}</p>}
           </div>
           <button type="button" className="iconbutton" aria-label="Close" onClick={() => ref.current.close()}><X size={20} /></button>
@@ -157,10 +162,10 @@ function Dialog({ open, onClose, look, card }) {
         )}
         {editing && (
           <>
-            {!item.id && <label>Type<select value={form.kind} onChange={(e) => { setUpload(''); put({ kind: e.target.value, look: { backgrounds: 'colors', weapons: 'image', kitchen: 'image' }[e.target.value] ?? 'none' }); }}>{GEAR.includes(item.kind) ? <><option value="weapons">Hunting weapon</option><option value="kitchen">Cooking or delivery tool</option></> : <><option value="backgrounds">Rank card background</option><option value="collectibles">Collectible</option></>}</select></label>}
+            {!item.id && !GEAR.includes(item.kind) && <label>Type<select value={form.kind} onChange={(e) => { setUpload(''); put({ kind: e.target.value, look: { backgrounds: 'colors', weapons: 'image', kitchen: 'image' }[e.target.value] ?? 'none' }); }}><option value="backgrounds">Rank card background</option><option value="collectibles">Collectible</option></select></label>}
             <label>Name<input name="name" value={form.name} onChange={set('name')} readOnly={form.kind === 'weapons' && !!item.id} minLength={2} maxLength={40} required /></label>
             {form.kind !== 'kitchen' && <label>Description<input name="about" value={form.about} onChange={set('about')} maxLength={100} required /></label>}
-            <label>Price in noodles<input name="price" type="number" min="1" max="10000000" value={form.price} onChange={set('price')} required /></label>
+            <label>{form.kind === 'kitchen' ? 'Level 1 price in noodles' : 'Price in noodles'}<input name="price" type="number" min="1" max="10000000" value={form.price} onChange={set('price')} required /></label>
             {form.kind === 'weapons' && (
               <>
                 <div className="pair">
@@ -176,8 +181,8 @@ function Dialog({ open, onClose, look, card }) {
                 <input type="hidden" name="about" value={EFFECTS[form.effect ?? 'pot']} />
                 <label>Effect per level<select name="effect" value={form.effect ?? 'pot'} onChange={set('effect')}>{Object.entries(EFFECTS).map(([k, text]) => <option key={k} value={k}>{text}</option>)}</select></label>
                 <div className="pair">
-                  {[['price2', 'Level 2 price'], ['price3', 'Level 3 price'], ['uses', 'Level 1 uses'], ['level', 'Player level needed']].map(([key, text]) => (
-                    <label key={key}>{text}<input type="number" name={key} min={key === 'level' ? 0 : 1} value={form[key] ?? ''} onChange={set(key)} required /></label>
+                  {[['price2', 'Level 2 price', 1, 10000000], ['price3', 'Level 3 price', 1, 10000000], ['uses', 'Level 1 uses', 1, 1000], ['level', 'Player level needed', 0, 100]].map(([key, text, min, max]) => (
+                    <label key={key}>{text}<input type="number" name={key} min={min} max={max} value={form[key] ?? ''} onChange={set(key)} required /></label>
                   ))}
                 </div>
               </>
@@ -240,7 +245,7 @@ function Dialog({ open, onClose, look, card }) {
         </div>
         <div className="savebar">
           {editing && item.id && <button type="button" className="button ghost danger remove" aria-haspopup="dialog" onClick={() => setSure(true)}>Delete item</button>}
-          {missing && <small>Choose a picture to save.</small>}
+          {missing && <small>{form.kind === 'kitchen' ? 'Add all three level cards to save.' : 'Choose a picture to save.'}</small>}
           <button className="button" disabled={missing}>{editing && !item.id ? 'Add to shop' : 'Save'}</button>
           <button type="button" className="button ghost" onClick={() => ref.current.close()}>Cancel</button>
         </div>
@@ -300,7 +305,9 @@ export default function ShopEditor({ items: everything, looks, art, section }) {
             </select>
             <select aria-label="Sort by" value={sort} onChange={change(setSort)}>{Object.entries(SORTS).map(([k, name]) => <option key={k} value={k}>{name}</option>)}</select>
             {filtered && <button type="button" className="button ghost" onClick={clear}>Clear filters</button>}
-            <button type="button" className="button" onClick={() => setOpen({ item: section === 'gear' ? { ...BLANK, kind: 'weapons' } : BLANK, editing: true })}><Plus size={18} aria-hidden="true" /> New item</button>
+            {(section === 'gear' ? ['kitchen', 'weapons'] : ['backgrounds']).map((kind, n) => (
+              <button key={kind} type="button" className={n ? 'button ghost' : 'button'} aria-haspopup="dialog" onClick={() => setOpen({ item: { ...BLANK, kind }, editing: true })}><Plus size={18} aria-hidden="true" /> {NEW[kind] ?? 'New item'}</button>
+            ))}
           </div>
           <div className="card table shoptable">
             <table>
