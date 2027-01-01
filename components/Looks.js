@@ -12,7 +12,7 @@ export default async function Looks({ guildId, sent, title, kinds }) {
   const [catalog, wallets, notice] = await Promise.all([redis('GET', 'cosmetics'), redis('GET', `wallets:${guildId}`), redis('GET', `notice:${guildId}:${user.id}`)]);
   const mine = JSON.parse(wallets ?? '{}')[user.id];
   if (!catalog || !mine) return <><h1>{title}</h1><p>Waiting for Flipsy. Make sure the bot is running, then refresh.</p></>;
-  const items = JSON.parse(catalog);
+  const items = Object.fromEntries(Object.entries(JSON.parse(catalog)).map(([kind, list]) => [kind, list.filter((i) => !i.hidden || mine[kind]?.owned.includes(i.key))]));
 
   return (
     <>

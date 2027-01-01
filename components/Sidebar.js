@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutGrid, Bell, CircleUser, Globe, Flag, ScrollText, ShieldAlert, UserX, Image, Trophy, Terminal, Server, ChevronsUpDown, Bug, Hand, DoorOpen, Mail, Tag, Zap, Ticket, LogOut, Menu, X, Rss, Send } from 'lucide-react';
+import { LayoutGrid, Bell, CircleUser, Globe, Flag, ScrollText, ShieldAlert, UserX, Image, Trophy, Terminal, Server, ChevronsUpDown, Bug, Hand, DoorOpen, Mail, Tag, Zap, Ticket, LogOut, Menu, X, Rss, Send, Store } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 function Icon({ src, name }) {
@@ -110,8 +110,8 @@ export default function Sidebar({ user, servers, owner, moderator }) {
 
       <div className="navscroll">
       <nav className="sidenav">
-        {[...links, ...(inServer ? [] : owner ? [{ heading: 'Bot owner' }, ['/dashboard/owner', 'All servers', Globe], ['/dashboard/owner/reports', 'Reports', Flag], ['/dashboard/owner/issues', 'Website issues', Bug], ...blacklists]
-          : moderator ? [{ heading: 'Moderator' }, ['/dashboard/owner/reports', 'Reports', Flag], ...blacklists] : []), ...(inServer ? [] : [{ heading: 'Help' }, ['/dashboard/report', 'Report', Flag]])].map((item) => {
+        {[...links, ...(inServer ? [] : owner ? [{ heading: 'Bot owner' }, ['/dashboard/owner', 'All servers', Globe], ['/dashboard/owner/reports', 'Reports', Flag], ['/dashboard/owner/shop', 'Shop items', Store], ['/dashboard/owner/issues', 'Website issues', Bug], ...blacklists]
+          : moderator ? [{ heading: 'Moderator' }, ['/dashboard/owner/reports', 'Reports', Flag], ['/dashboard/owner/shop', 'Shop items', Store], ...blacklists] : []), ...(inServer ? [] : [{ heading: 'Help' }, ['/dashboard/report', 'Report', Flag]])].map((item) => {
           if (!Array.isArray(item)) return <p key={item.heading ?? item.sub} className={item.heading ? 'navhead' : 'navsub'}>{item.heading ?? item.sub}</p>;
           const [href, label, I, child] = item;
           return label === null ? (
