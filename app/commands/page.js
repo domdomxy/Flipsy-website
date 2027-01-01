@@ -9,6 +9,10 @@ const CATEGORIES = ['moderation', 'utility', 'fun', 'economy', 'levels', 'music'
 const PREFIX = '!';
 const title = (s) => s[0].toUpperCase() + s.slice(1);
 const slug = (name) => name.replace(/ /g, '-');
+// "message send" belongs to "message"; families get a little room around them
+const family = (command) => command?.name.split(' ')[0];
+const starts = (list, i) => i > 0 && family(list[i]) !== family(list[i - 1])
+  && (family(list[i]) === family(list[i + 1]) || family(list[i - 1]) === family(list[i - 2]));
 
 // "<@member> [reason]" becomes the boxes to fill in; other words are typed as they are
 const parts = (usage) => (usage?.match(/<[^>]*>|\[[^\]]*\]|[^\s<\[]+/g) ?? []).map((token) => ({
@@ -87,16 +91,18 @@ function Detail({ command }) {
       {command.slash?.length > 0 && (
         <>
           <h2>Slash options</h2>
-          <div className="scroll">
-            <table>
-              <thead><tr><th>Name</th><th>Type</th><th>Needed</th><th>Description</th></tr></thead>
-              <tbody>
-                {command.slash.map((p) => (
-                  <tr key={p.name}><td><code>{p.name}</code></td><td>{title(p.type)}</td><td>{p.required ? 'Required' : 'Optional'}</td><td>{p.about || '–'}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ul className="options">
+            {command.slash.map((p) => (
+              <li key={p.name}>
+                <div>
+                  <code>{p.name}</code>
+                  <span className="tag">{title(p.type)}</span>
+                  <i data-required={p.required}>{p.required ? 'Required' : 'Optional'}</i>
+                </div>
+                {p.about && <p>{p.about}</p>}
+              </li>
+            ))}
+          </ul>
         </>
       )}
     </article>
@@ -142,7 +148,7 @@ export default function Commands() {
           {groups.map(([key, list]) => (
             <section key={key}>
               <h3>{title(key)}<small>{list.length}</small></h3>
-              {list.map((c) => <button key={c.name} type="button" aria-current={c === selected} onClick={() => pick(c)}><span aria-hidden="true">/</span>{c.name}</button>)}
+              {list.map((c, i) => <button key={c.name} className={starts(list, i) ? 'family' : undefined} type="button" aria-current={c === selected} onClick={() => pick(c)}><span aria-hidden="true">/</span>{c.name}</button>)}
             </section>
           ))}
         </div>
