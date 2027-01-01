@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CookingPot, Crosshair, EyeOff, Frame, Gem, Hourglass, Image, Infinity as Forever, PackageSearch, Plus, Search, Trophy, X } from 'lucide-react';
+import { CookingPot, Crosshair, EyeOff, Frame, Gem, Hourglass, Image, Infinity as Forever, Plus, Trophy, X } from 'lucide-react';
 import { shopDo } from '../lib/actions';
 import InfoTip from './InfoTip';
 import PictureField from './PictureField';
@@ -11,7 +11,8 @@ const KINDS = { weapons: ['Hunting', Crosshair], kitchen: ['Cooking and delivery
 const PATTERNS = ['none', 'dots', 'grid', 'waves', 'noodles', 'naruto', 'bowls', 'stars'];
 const BLANK = { kind: 'backgrounds', name: '', about: '', price: 1000, color1: '#5865f2', color2: '#23244a', pattern: 'dots', until: null };
 const STATES = { all: 'All', permanent: 'Permanent', limited: 'Limited time', scheduled: 'Scheduled', removed: 'Removed' };
-const GEAR = ['weapons', 'kitchen']; // no artwork: listed as rows
+const SIZE = 10;
+const TONES = { permanent: 'good', limited: 'warn', scheduled: 'plain', removed: 'plain' };
 const SORTS = { cheap: 'Lowest price', dear: 'Highest price', name: 'Name' };
 const LOOKS = ['backgrounds', 'boards', 'frames', 'collectibles']; // what members can be shown a picture of
 const ORDER = { name: (a, b) => a.name.localeCompare(b.name), cheap: (a, b) => a.price - b.price || a.name.localeCompare(b.name), dear: (a, b) => b.price - a.price };
@@ -193,83 +194,82 @@ export default function ShopEditor({ items, looks, art }) {
   const [status, setStatus] = useState('all');
   const [sort, setSort] = useState('cheap');
   const [find, setFind] = useState('');
+  const [page, setPage] = useState(0);
   const [open, setOpen] = useState(null);
   // the clock starts after loading, so server and browser render the same first page
   const [now, setNow] = useState(0);
   useEffect(() => { const tick = () => setNow(Date.now() / 1000); tick(); const timer = setInterval(tick, 30000); return () => clearInterval(timer); }, []);
 
-  const found = items.filter((i) => (tab === 'all' || i.kind === tab) && i.name.toLowerCase().includes(find.trim().toLowerCase()));
-  const shown = found.filter((i) => status === 'all' || stateOf(i, now) === status);
-  shown.sort(ORDER[sort]);
-  const groups = Object.keys(KINDS).map((kind) => [kind, shown.filter((i) => i.kind === kind)]).filter(([, list]) => list.length);
-  const clear = () => { setTab('all'); setStatus('all'); setFind(''); };
-
-  const entry = (i) => {
-    const state = stateOf(i, now);
-    const body = (
-      <>
-        {!GEAR.includes(i.kind) && <Thumb item={i} look={looks[i.kind]?.find((l) => l.key === i.key)} card={i.kind === 'backgrounds' ? art[i.key] : undefined} />}
-        <span className="what">
-          <b>{i.name}</b>
-          <small>{i.price ? `${i.kind === 'kitchen' ? 'From ' : ''}${i.price.toLocaleString('en')} noodles` : 'Free'}{i.id ? ' · Added by staff' : ''}{i.starter ? ' · Everyone has it' : ''}</small>
-        </span>
-        {state !== 'permanent' && <span className="badge">{state === 'limited' && now ? `Ends in ${left(i.until - now)}` : state === 'scheduled' ? `Out ${when(i.starts)}` : STATES[state]}</span>}
-      </>
-    );
-    return (
-      <li key={i.key} data-state={state}>
-        {i.starter ? <div className="item">{body}</div> : <button type="button" className="item" aria-haspopup="dialog" onClick={() => setOpen({ item: i, editing: !!i.id })}>{body}</button>}
-      </li>
-    );
-  };
+  const q = find.trim().toLowerCase();
+  const found = items.filter((i) => (tab === 'all' || i.kind === tab) && `${i.name} ${i.key}`.toLowerCase().includes(q));
+  const shown = found.filter((i) => status === 'all' || stateOf(i, now) === status).sort(ORDER[sort]);
+  const pages = Math.max(1, Math.ceil(shown.length / SIZE));
+  const current = Math.min(page, pages - 1);
+  const filtered = q || tab !== 'all' || status !== 'all';
+  const change = (setter) => (e) => { setter(e.target.value); setPage(0); };
+  const clear = () => { setTab('all'); setStatus('all'); setFind(''); setPage(0); };
+  const count = (state) => items.filter((i) => stateOf(i, now) === state).length;
 
   return (
-    <div className="shopadmin">
-      <div className="shopbar">
-        <label className="find"><Search size={18} aria-hidden="true" /><input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Search items" aria-label="Search items" /></label>
-        <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort by">{Object.entries(SORTS).map(([k, name]) => <option key={k} value={k}>{name}</option>)}</select>
-        <button type="button" className="button" onClick={() => setOpen({ item: BLANK, editing: true })}><Plus size={18} aria-hidden="true" /> New item</button>
-      </div>
-      <div className="shoptabs" role="group" aria-label="Category">
-        {[['all', 'Everything'], ...Object.entries(KINDS).map(([k, [name]]) => [k, name])].map(([key, name]) => (
-          <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)}>{name}</button>
-        ))}
-      </div>
-      <div className="shopstatus" role="group" aria-label="Status">
-        {Object.entries(STATES).map(([key, name]) => (
-          <button key={key} type="button" aria-pressed={status === key} onClick={() => setStatus(key)}>{name} <span>{found.filter((i) => key === 'all' || stateOf(i, now) === key).length}</span></button>
-        ))}
-      </div>
-      {!items.length && <p>Waiting for Flipsy to send the shop. Make sure the bot is running, then refresh.</p>}
-      {items.length > 0 && !shown.length && (() => {
-        const where = tab === 'all' ? 'the shop' : KINDS[tab][0];
-        const [Icon, title, text] = find.trim() ? [Search, `Nothing called “${find.trim()}”`, 'Check the spelling, or search the whole shop.']
-          : status === 'limited' ? [Hourglass, `No limited-time items in ${where}`, 'Open any item and choose Limited time to give it an end date.']
-            : status === 'scheduled' ? [Hourglass, `Nothing scheduled in ${where}`, 'Open any item and schedule its release.']
-              : status === 'removed' ? [EyeOff, `Nothing removed from ${where}`, 'Removed items are listed here, ready to bring back.']
-                : [PackageSearch, `No items in ${where} yet`, 'Items you add appear here.'];
-        return (
-          <div className="emptyshop" role="status">
-            <span><Icon size={28} aria-hidden="true" /></span>
-            <h2>{title}</h2>
-            <p>{text}</p>
-            <div>
-              {status !== 'all' && found.length > 0 && <button type="button" className="button" onClick={() => setStatus('all')}>Show all {found.length} items</button>}
-              <button type="button" className="button ghost" onClick={clear}>Clear filters</button>
-            </div>
+    <>
+      <dl className="summary">
+        <div><dt>Items</dt><dd>{items.length}</dd></div>
+        <div><dt>Limited time</dt><dd>{count('limited')}</dd></div>
+        <div><dt>Scheduled</dt><dd>{count('scheduled')}</dd></div>
+      </dl>
+      {!items.length ? <div className="blank"><p>Waiting for Flipsy to send the shop. Make sure the bot is running, then refresh.</p></div> : (
+        <>
+          <div className="toolbar">
+            <input type="search" className="search" placeholder="Search items by name…" aria-label="Search items" value={find} onChange={change(setFind)} />
+            <select aria-label="Category" value={tab} onChange={change(setTab)}>
+              <option value="all">Category: all</option>
+              {Object.entries(KINDS).map(([k, [name]]) => <option key={k} value={k}>{name}</option>)}
+            </select>
+            <select aria-label="Status" value={status} onChange={change(setStatus)}>
+              <option value="all">Status: all</option>
+              {Object.entries(STATES).filter(([k]) => k !== 'all').map(([k, name]) => <option key={k} value={k}>{name}</option>)}
+            </select>
+            <select aria-label="Sort by" value={sort} onChange={change(setSort)}>{Object.entries(SORTS).map(([k, name]) => <option key={k} value={k}>{name}</option>)}</select>
+            {filtered && <button type="button" className="button ghost" onClick={clear}>Clear filters</button>}
+            <button type="button" className="button" onClick={() => setOpen({ item: BLANK, editing: true })}><Plus size={18} aria-hidden="true" /> New item</button>
           </div>
-        );
-      })()}
-      {groups.map(([kind, list]) => {
-        const Icon = KINDS[kind][1];
-        return (
-          <section key={kind}>
-            <h2><Icon size={18} aria-hidden="true" />{KINDS[kind][0]} <span>{list.length}</span></h2>
-            <ul className={GEAR.includes(kind) ? 'rows' : 'tiles'}>{list.map(entry)}</ul>
-          </section>
-        );
-      })}
+          <div className="card table shoptable">
+            <table>
+              <thead><tr><th>Item</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                {shown.slice(current * SIZE, (current + 1) * SIZE).map((i) => {
+                  const state = stateOf(i, now);
+                  return (
+                    <tr key={`${i.kind}:${i.key}`} data-state={state}>
+                      <td data-label="Item">
+                        <div className="who">
+                          <Thumb item={i} look={looks[i.kind]?.find((l) => l.key === i.key)} card={i.kind === 'backgrounds' ? art[i.key] : undefined} />
+                          <div><span className="primary">{i.name}</span><span className="secondary">{i.starter ? 'Everyone has it' : i.id ? 'Added by staff' : 'Built in'}</span></div>
+                        </div>
+                      </td>
+                      <td data-label="Category"><span className="primary">{KINDS[i.kind][0]}</span></td>
+                      <td data-label="Price"><span className="primary">{i.price ? `${i.kind === 'kitchen' ? 'From ' : ''}${i.price.toLocaleString('en')} noodles` : 'Free'}</span></td>
+                      <td data-label="Status"><span className={`badge ${TONES[state]}`}>{state === 'limited' && now ? `Ends in ${left(i.until - now)}` : state === 'scheduled' ? `Out ${when(i.starts)}` : STATES[state]}</span></td>
+                      <td>
+                        <div className="rowactions">
+                          {!i.starter && <button type="button" className="button ghost edit" aria-haspopup="dialog" aria-label={`Open ${i.name}`} onClick={() => setOpen({ item: i, editing: !!i.id })}>Open</button>}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+                {!shown.length && <tr><td colSpan={5}>No items match.</td></tr>}
+              </tbody>
+            </table>
+          </div>
+          <div className="pager">
+            <span>Page {current + 1} of {pages}, {shown.length} {shown.length === 1 ? 'item' : 'items'}</span>
+            <button type="button" className="button ghost" disabled={current === 0} onClick={() => setPage(current - 1)}>Previous</button>
+            <button type="button" className="button ghost" disabled={current >= pages - 1} onClick={() => setPage(current + 1)}>Next</button>
+          </div>
+        </>
+      )}
       {open && <Dialog open={open} onClose={() => setOpen(null)} look={looks[open.item.kind]?.find((l) => l.key === open.item.key)} card={open.item.kind === 'backgrounds' ? art[open.item.key] : undefined} />}
-    </div>
+    </>
   );
 }
