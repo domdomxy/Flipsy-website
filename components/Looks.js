@@ -21,8 +21,9 @@ export default async function Looks({ guildId, sent, title, kinds }) {
       ...i,
       card: kind === 'backgrounds' ? cards[i.key] : undefined,
       fresh: !!i.starts && i.starts <= now && now - i.starts < 7 * 86400,
+      featured: (!i.starts || i.starts <= now) && (i.until > now || (!!i.starts && now - i.starts < 7 * 86400)),
       ends: i.until > now ? (i.until - now >= 86400 ? `${Math.ceil((i.until - now) / 86400)}d` : `${Math.ceil((i.until - now) / 3600)}h`) : null,
-    }))]));
+    })).sort((a, b) => b.featured - a.featured)]));
 
   return (
     <>

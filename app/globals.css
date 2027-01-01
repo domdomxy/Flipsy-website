@@ -1032,7 +1032,7 @@ li[data-state=removed] .thumb { filter:grayscale(1); opacity:.5; }
 li[data-state=limited] .badge { background:color-mix(in srgb,#c98a12 20%,transparent); }
 li[data-state=removed] .badge { background:color-mix(in srgb,#d1434b 16%,transparent); }
 .linklike { border:0; padding:0; background:none; color:var(--accent); font:inherit; text-decoration:underline; cursor:pointer; }
-.shopdialog header { display:flex; align-items:start; justify-content:space-between; gap:var(--s3); }
+.shopdialog header { display:flex; align-items:flex-start; justify-content:space-between; gap:var(--s3); }
 .shopdialog p { margin:0; color:var(--muted); }
 .shopdialog { width:min(34rem,calc(100% - 2rem)); max-height:90dvh; padding:var(--s4); border:1px solid var(--line); border-radius:var(--r-card); background:var(--bg); color:var(--ink); }
 .shopdialog::backdrop { background:#0009; }
