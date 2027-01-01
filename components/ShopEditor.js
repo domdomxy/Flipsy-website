@@ -6,6 +6,7 @@ import InfoTip from './InfoTip';
 import PictureField from './PictureField';
 import ReasonDialog from './ReasonDialog';
 import ShopPreview from './ShopPreview';
+import { coins } from './Coins';
 
 const KINDS = { weapons: ['Hunting', Crosshair], kitchen: ['Cooking and delivery', CookingPot], backgrounds: ['Rank cards', Image], boards: ['Leaderboards', Trophy], frames: ['Decorations', Frame], collectibles: ['Collectibles', Gem] };
 const PATTERNS = ['none', 'dots', 'grid', 'waves', 'noodles', 'naruto', 'bowls', 'stars'];
@@ -115,10 +116,9 @@ function Dialog({ open, onClose, look, card }) {
     <dialog ref={ref} className="shopdialog" onClose={onClose} aria-labelledby="shopdialog-title">
       <form action={shopDo} onSubmit={() => ref.current.close()}>
         <header>
-          {!editing && !LOOKS.includes(item.kind) && <Thumb item={item} look={look} card={card} />}
-          <div>
+                    <div>
             <h2 id="shopdialog-title">{editing ? (item.id ? `Edit ${item.name}` : 'New item') : item.name}</h2>
-            {!editing && <p>{item.price.toLocaleString('en')} noodles · {item.about}</p>}
+            {!editing && <p>{coins(item.price)} · {item.about}</p>}
           </div>
           <button type="button" className="iconbutton" aria-label="Close" onClick={() => ref.current.close()}><X size={20} /></button>
         </header>
@@ -133,6 +133,14 @@ function Dialog({ open, onClose, look, card }) {
         <input type="hidden" name="image" value={pictured ? upload : ''} />
         <div className="dialogbody">
         {preview && <div className="dialogpreview">{preview}</div>}
+        {!editing && GEAR.includes(form.kind) && (
+          <div className="dialogpreview gearcard">
+            <Thumb item={item} />
+            <b>{form.name}</b>
+            <small>{form.about}</small>
+            <span className="button" aria-hidden="true">Buy for {coins(Number(form.price || 0))}</span>
+          </div>
+        )}
         {editing && GEAR.includes(form.kind) && (
           <div className="dialogpreview">
             {item.thumb && !upload && <img src={item.thumb} alt="Current level cards" style={{ width: '100%' }} />}
@@ -140,9 +148,16 @@ function Dialog({ open, onClose, look, card }) {
           </div>
         )}
         <div className="dialogfields">
+        {!editing && (
+          <>
+            {form.kind !== 'weapons' && <label>Name<input name="name" value={form.name} onChange={set('name')} minLength={2} maxLength={40} required /></label>}
+            {form.kind !== 'kitchen' && <label>Description<input name="about" value={form.about} onChange={set('about')} maxLength={100} required /></label>}
+            <label>{form.kind === 'kitchen' ? 'Level 1 price' : 'Price'}<input name="price" type="number" min="1" max="10000000" value={form.price} onChange={set('price')} required /></label>
+          </>
+        )}
         {editing && (
           <>
-            {!item.id && <label>Type<select value={form.kind} onChange={(e) => { setUpload(''); put({ kind: e.target.value, look: { backgrounds: 'colors', weapons: 'image', kitchen: 'image' }[e.target.value] ?? 'none' }); }}><option value="backgrounds">Rank card background</option><option value="collectibles">Collectible</option><option value="weapons">Hunting weapon</option><option value="kitchen">Cooking or delivery tool</option></select></label>}
+            {!item.id && <label>Type<select value={form.kind} onChange={(e) => { setUpload(''); put({ kind: e.target.value, look: { backgrounds: 'colors', weapons: 'image', kitchen: 'image' }[e.target.value] ?? 'none' }); }}>{GEAR.includes(item.kind) ? <><option value="weapons">Hunting weapon</option><option value="kitchen">Cooking or delivery tool</option></> : <><option value="backgrounds">Rank card background</option><option value="collectibles">Collectible</option></>}</select></label>}
             <label>Name<input name="name" value={form.name} onChange={set('name')} readOnly={form.kind === 'weapons' && !!item.id} minLength={2} maxLength={40} required /></label>
             {form.kind !== 'kitchen' && <label>Description<input name="about" value={form.about} onChange={set('about')} maxLength={100} required /></label>}
             <label>Price in noodles<input name="price" type="number" min="1" max="10000000" value={form.price} onChange={set('price')} required /></label>
@@ -234,14 +249,16 @@ function Dialog({ open, onClose, look, card }) {
     {/* beside the item dialog, not inside it, so closing one doesn't close the other */}
     {sure && (
       <ReasonDialog title={`Delete ${item.name}?`} text="It leaves the shop and this list for good. Members who bought it keep it."
-        confirmLabel="Delete for good" danger fields={{ type: 'item_delete', id: item.id }} onClose={() => setSure(false)}
+        confirmLabel="Delete for good" danger fields={{ type: 'item_delete', id: item.id, kind: item.kind }} onClose={() => setSure(false)}
         action={(data) => { ref.current.close(); return shopDo(data); }} />
     )}
     </>
   );
 }
 
-export default function ShopEditor({ items, looks, art }) {
+export default function ShopEditor({ items: everything, looks, art, section }) {
+  const kinds = Object.entries(KINDS).filter(([k]) => GEAR.includes(k) === (section === 'gear'));
+  const items = everything.filter((i) => kinds.some(([k]) => k === i.kind));
   const [tab, setTab] = useState('all');
   const [status, setStatus] = useState('all');
   const [sort, setSort] = useState('cheap');
@@ -275,7 +292,7 @@ export default function ShopEditor({ items, looks, art }) {
             <input type="search" className="search" placeholder="Search items by name…" aria-label="Search items" value={find} onChange={change(setFind)} />
             <select aria-label="Category" value={tab} onChange={change(setTab)}>
               <option value="all">Category: all</option>
-              {Object.entries(KINDS).map(([k, [name]]) => <option key={k} value={k}>{name}</option>)}
+              {kinds.map(([k, [name]]) => <option key={k} value={k}>{name}</option>)}
             </select>
             <select aria-label="Status" value={status} onChange={change(setStatus)}>
               <option value="all">Status: all</option>
@@ -283,7 +300,7 @@ export default function ShopEditor({ items, looks, art }) {
             </select>
             <select aria-label="Sort by" value={sort} onChange={change(setSort)}>{Object.entries(SORTS).map(([k, name]) => <option key={k} value={k}>{name}</option>)}</select>
             {filtered && <button type="button" className="button ghost" onClick={clear}>Clear filters</button>}
-            <button type="button" className="button" onClick={() => setOpen({ item: BLANK, editing: true })}><Plus size={18} aria-hidden="true" /> New item</button>
+            <button type="button" className="button" onClick={() => setOpen({ item: section === 'gear' ? { ...BLANK, kind: 'weapons' } : BLANK, editing: true })}><Plus size={18} aria-hidden="true" /> New item</button>
           </div>
           <div className="card table shoptable">
             <table>
@@ -300,7 +317,7 @@ export default function ShopEditor({ items, looks, art }) {
                         </div>
                       </td>
                       <td data-label="Category"><span className="primary">{KINDS[i.kind][0]}</span></td>
-                      <td data-label="Price"><span className="primary">{i.price ? `${i.kind === 'kitchen' ? 'From ' : ''}${i.price.toLocaleString('en')} noodles` : 'Free'}</span></td>
+                      <td data-label="Price"><span className="primary">{i.price ? coins(i.price) : 'Free'}</span></td>
                       <td data-label="Status"><span className={`badge ${TONES[state]}`}>{state === 'limited' && now ? `Ends in ${left(i.until - now)}` : state === 'scheduled' ? `Out ${when(i.starts)}` : STATES[state]}</span></td>
                       <td>
                         <div className="rowactions">

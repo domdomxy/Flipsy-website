@@ -5,7 +5,7 @@ import { Waiting } from '../../../../components/Editor';
 import { reviewer } from '../../../../lib/owner';
 import { redis } from '../../../../lib/redis';
 
-export const metadata = { title: 'Shop items' };
+export const metadata = { title: 'Cosmetics' };
 
 export default async function Page({ searchParams }) {
   const user = await reviewer();
@@ -14,9 +14,9 @@ export default async function Page({ searchParams }) {
   const [items, looks, art, notice] = await Promise.all([redis('GET', 'shop:items'), redis('GET', 'cosmetics'), redis('GET', 'cardart'), redis('GET', `ownernotice:${user.id}`)]);
   return (
     <>
-      <h1>Shop items<InfoTip text="Everything Flipsy sells. Changes apply in every server." /></h1>
+      <h1>Cosmetics<InfoTip text="Cards, decorations and collectibles. Changes apply in every server." /></h1>
       <Waiting sent={sent} notice={notice} />
-      <ShopEditor items={JSON.parse(items ?? '[]').filter((i) => 'kind' in i && 'key' in i)} looks={JSON.parse(looks ?? '{}')} art={JSON.parse(art ?? '{}')} />
+      <ShopEditor section="looks" items={JSON.parse(items ?? '[]').filter((i) => 'kind' in i && 'key' in i)} looks={JSON.parse(looks ?? '{}')} art={JSON.parse(art ?? '{}')} />
     </>
   );
 }

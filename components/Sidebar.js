@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutGrid, Bell, CircleUser, Globe, Flag, ScrollText, ShieldAlert, UserX, Image, Trophy, Terminal, Server, ChevronsUpDown, Bug, Hand, DoorOpen, Mail, Tag, Zap, Ticket, LogOut, Menu, X, Rss, Send, Store } from 'lucide-react';
+import { LayoutGrid, Bell, CircleUser, Globe, Flag, ScrollText, ShieldAlert, UserX, Image, Trophy, Terminal, Server, ChevronsUpDown, Bug, Hand, DoorOpen, Mail, Tag, Zap, Ticket, LogOut, Menu, X, Rss, Send, Store, Crosshair } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 function Icon({ src, name }) {
@@ -59,9 +59,9 @@ export default function Sidebar({ user, servers, owner, moderator }) {
 
   const moderation = [{ heading: 'Moderation' }, ['/dashboard/owner/reports', 'Reports', Flag],
     ['/dashboard/owner/blacklist/users', 'Blacklisted users', UserX], ['/dashboard/owner/blacklist/servers', 'Blacklisted servers', ShieldAlert]];
-  const shop = ['/dashboard/owner/shop', 'Shop items', Store];
-  const staffLinks = owner ? [{ heading: 'Bot' }, ['/dashboard/owner', 'All servers', Globe], shop, ...moderation, { heading: 'Website' }, ['/dashboard/owner/issues', 'Website issues', Bug]]
-    : moderator ? [...moderation, { heading: 'Bot' }, shop] : [];
+  const shop = [{ heading: 'Shop' }, ['/dashboard/owner/shop/gear', 'Economy gear', Crosshair], ['/dashboard/owner/shop', 'Cosmetics', Store]];
+  const staffLinks = owner ? [{ heading: 'Bot' }, ['/dashboard/owner', 'All servers', Globe], ...shop, ...moderation, { heading: 'Website' }, ['/dashboard/owner/issues', 'Website issues', Bug]]
+    : moderator ? [...moderation, ...shop] : [];
 
   // close open menus on an outside click, a link click or Escape
   useEffect(() => {

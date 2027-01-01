@@ -1102,3 +1102,5 @@ li[data-state=scheduled] .badge { background:color-mix(in srgb,var(--accent) 16%
   .shopdialog:has(.dialogpreview) .dialogbody { grid-template-columns:20rem minmax(0,1fr); }
   .dialogpreview { position:sticky; top:0; }
 }
+.gearcard { display:grid; gap:var(--s2); text-align:center; }
+.gearcard small { color:var(--muted); }
