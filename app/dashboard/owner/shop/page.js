@@ -11,12 +11,12 @@ export default async function Page({ searchParams }) {
   const user = await reviewer();
   if (!user) redirect('/dashboard');
   const { sent } = await searchParams;
-  const [items, notice] = await Promise.all([redis('GET', 'shop:items'), redis('GET', `ownernotice:${user.id}`)]);
+  const [items, looks, notice] = await Promise.all([redis('GET', 'shop:items'), redis('GET', 'cosmetics'), redis('GET', `ownernotice:${user.id}`)]);
   return (
     <>
-      <h1>Shop items<InfoTip text="Items added here are sold in every server Flipsy is in." /></h1>
+      <h1>Shop items<InfoTip text="Everything Flipsy sells. Changes apply in every server." /></h1>
       <Waiting sent={sent} notice={notice} />
-      <ShopEditor items={JSON.parse(items ?? '[]')} />
+      <ShopEditor items={JSON.parse(items ?? '[]').filter((i) => 'kind' in i && 'key' in i)} looks={JSON.parse(looks ?? '{}')} />
     </>
   );
 }
