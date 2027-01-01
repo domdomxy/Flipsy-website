@@ -1089,3 +1089,38 @@ li[data-state=scheduled] .badge { background:color-mix(in srgb,var(--accent) 16%
 .shopdialog .summary { padding:var(--s3); border-radius:var(--r-button); background:color-mix(in srgb,var(--ink) 5%,transparent); color:var(--ink); }
 .thumb.art, .shopdialog header .thumb.art { display:block; aspect-ratio:auto; overflow:visible; }
 .thumb.art img { display:block; width:100%; height:auto; }
+
+/* item dialog: buyer's view, pictures and delete */
+.shopdialog { padding-bottom:0; }
+.shopdialog .savebar { bottom:0; padding-bottom:var(--s4); border-radius:0; } /* round corners let the page show through */
+.shopfilter button { white-space:nowrap; }
+.shopdialog .savebar .remove { margin-right:auto; }
+.shopdialog .savebar small { color:var(--muted); }
+.shopdialog .savebar .button:disabled { opacity:.55; cursor:default; }
+.buyerview { display:grid; gap:var(--s2); margin:0; }
+.buyerview figcaption { font-weight:500; }
+.buyerview > p { font-size:.875rem; }
+.shell .shopdialog .buyerview .card.look { width:min(20rem,100%); justify-self:center; }
+.buyerview .button { text-align:center; justify-content:center; pointer-events:none; }
+.shopdialog .buyerview .swatch { display:block; min-height:0; padding:0; border:0; border-radius:.625rem; }
+.shopdialog .buyerview .swatch.backgrounds { aspect-ratio:1200/352; height:auto; background:none; }
+.shopdialog .buyerview .swatch.backgrounds img { object-fit:contain; }
+.shopdialog .buyerview .swatch.boards, .shopdialog .buyerview .swatch.frames { height:6rem; }
+.shopdialog .buyerview .swatch.collectibles { aspect-ratio:1; width:8rem; height:auto; justify-self:center; align-self:center; }
+.shopdialog .buyerview .swatch.nopicture { display:grid; place-items:center; color:var(--muted); font-size:.8125rem; }
+.picturefield, .collectpicture { display:grid; gap:var(--s2); }
+.picturefield .shopfilter { justify-self:start; margin:0; }
+.picturefield .dropzone { position:relative; display:grid; justify-items:center; gap:var(--s1); padding:var(--s3); border:1px dashed var(--line); border-radius:var(--r-button); text-align:center; }
+.picturefield .dropzone input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.picturefield .dropzone:focus-within { outline:2px solid var(--accent); }
+.linkrow { display:flex; align-items:center; gap:var(--s2); }
+.linkrow input { flex:1; min-width:0; }
+.fielderror { color:#d1434b !important; font-size:.875rem; }
+.cropper { display:grid; gap:var(--s2); }
+.cropbox { position:relative; width:100%; max-width:100%; overflow:hidden; border-radius:var(--r-button); cursor:grab; touch-action:none; user-select:none; }
+.cropbox:active { cursor:grabbing; }
+.cropbox img { position:absolute; max-width:none; height:auto; pointer-events:none; }
+.collectpicture .cropbox { width:min(16rem,100%); justify-self:center; }
+.shopdialog .zoom { display:flex !important; align-items:center; gap:var(--s3); }
+.shopdialog .zoom input { flex:1; min-height:0; padding:0; border:0; background:none; accent-color:var(--accent); }
+.collectpicture > .button { justify-self:start; }

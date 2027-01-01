@@ -71,15 +71,18 @@ export default function Fitting({ guildId, items, mine, kinds }) {
         {Object.keys(tried).length > 0 && <button type="button" className="button ghost" onClick={() => setTried({})}>Back to equipped</button>}</p>
 
       <div className="shopfilter" role="group" aria-label="Show items">
-        {[['all', 'All'], ['owned', 'Owned'], ['shop', 'Not owned']].map(([value, label]) => (
+        {[['all', 'All'], ['owned', 'Owned'], ['shop', 'Not owned'], ['exclusive', 'Exclusive']].map(([value, label]) => (
           <button key={value} type="button" aria-pressed={show === value} onClick={() => setShow(value)}>{label}</button>
         ))}
       </div>
-      {kinds.map(([kind, heading]) => (
+      {kinds.map(([kind, heading]) => {
+        const list = items[kind].filter((item) => show === 'all' || (show === 'exclusive' ? !!item.ends : mine[kind].owned.includes(item.key) === (show === 'owned')));
+        return (
         <section key={kind}>
           <h2>{heading}</h2>
+          {!list.length && <p className="note">{show === 'exclusive' ? 'No exclusive items right now. They appear here for a limited time.' : show === 'owned' ? 'You don’t own any of these yet.' : 'You own everything here.'}</p>}
           <div className="looks">
-            {items[kind].filter((item) => show === 'all' || mine[kind].owned.includes(item.key) === (show === 'owned')).map((item) => {
+            {list.map((item) => {
               const owned = mine[kind].owned.includes(item.key);
               const active = mine[kind].active === item.key;
               return (
@@ -90,7 +93,7 @@ export default function Fitting({ guildId, items, mine, kinds }) {
                   </button>
                   <b>{item.name}</b>
                   {(item.fresh || item.ends) && (
-                    <span className="tags">{item.fresh && <span className="tag new">New</span>}{item.ends && <span className="tag limited">Limited · {item.ends} left</span>}</span>
+                    <span className="tags">{item.fresh && <span className="tag new">New</span>}{item.ends && <span className="tag limited">Exclusive · {item.ends} left</span>}</span>
                   )}
                   <small>{item.about}</small>
                   <button type="button" className="button ghost" onClick={() => tryOn(kind, item.key)}>Try it</button>
@@ -101,7 +104,8 @@ export default function Fitting({ guildId, items, mine, kinds }) {
             })}
           </div>
         </section>
-      ))}
+        );
+      })}
 
       {/* the form fills the dialog, so a click that lands on the dialog itself is outside it */}
       <dialog ref={dialog} className="confirm" aria-labelledby="buytitle"
