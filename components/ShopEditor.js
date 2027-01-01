@@ -12,6 +12,26 @@ const PATTERNS = ['none', 'dots', 'grid', 'waves', 'noodles', 'naruto', 'bowls',
 const BLANK = { kind: 'backgrounds', name: '', about: '', price: 1000, color1: '#5865f2', color2: '#23244a', pattern: 'dots', until: null };
 const STATES = { all: 'All', permanent: 'Permanent', limited: 'Limited time', scheduled: 'Scheduled', removed: 'Removed' };
 const SIZE = 10;
+const GEAR = ['weapons', 'kitchen'];
+const EFFECTS = { pot: '+15% cooking pay', stove: '13% shorter cooldown', chopsticks: 'Better chance of rare dishes', wok: '+20% cooking XP', knife: '+10% cooking pay', bag: '+10% delivery pay', charm: '+4% chance of double cooking pay' };
+
+// The three level cards, sent as one tall picture
+function LevelCards({ onChange }) {
+  const cards = useRef([]);
+  const pick = useCallback((index, data) => {
+    cards.current[index] = data;
+    if (![0, 1, 2].every((i) => cards.current[i])) return onChange('');
+    Promise.all(cards.current.map((src) => new Promise((done) => { const img = new window.Image(); img.onload = () => done(img); img.src = src; }))).then((images) => {
+      const canvas = Object.assign(document.createElement('canvas'), { width: 800, height: 1020 });
+      images.forEach((img, i) => canvas.getContext('2d').drawImage(img, 0, i * 340, 800, 340));
+      onChange(canvas.toDataURL('image/jpeg', 0.8));
+    });
+  }, [onChange]);
+  const pickers = useRef([0, 1, 2].map((i) => (data) => pickRef.current(i, data)));
+  const pickRef = useRef(pick);
+  pickRef.current = pick;
+  return pickers.current.map((send, i) => <div key={i}><span>Level {i + 1} card</span><PictureField width={800} height={340} onChange={send} /></div>);
+}
 const TONES = { permanent: 'good', limited: 'warn', scheduled: 'plain', removed: 'plain' };
 const SORTS = { cheap: 'Lowest price', dear: 'Highest price', name: 'Name' };
 const LOOKS = ['backgrounds', 'boards', 'frames', 'collectibles']; // what members can be shown a picture of
@@ -45,8 +65,9 @@ function Dialog({ open, onClose, look, card }) {
   const [form, setForm] = useState(() => ({
     shots: item.stats?.[0] ?? 3, accuracy: item.stats?.[1] ?? 60, spread: item.stats?.[2] ?? 0, lasts: item.stats?.[3] ?? 10, level: item.stats?.[4] ?? 0,
     ...item,
+    ...(item.kind === 'kitchen' && item.stats && { effect: item.stats[0], price2: item.stats[1], price3: item.stats[2], uses: item.stats[3], level: item.stats[4] }),
     pattern: item.pattern === 'image' ? 'none' : item.pattern,
-    look: item.picture || item.kind === 'weapons' ? 'image' : item.kind === 'backgrounds' ? 'colors' : 'none',
+    look: item.picture || GEAR.includes(item.kind) ? 'image' : item.kind === 'backgrounds' ? 'colors' : 'none',
     sale: item.until != null && item.until <= now ? 'removed' : item.until != null ? 'limited' : 'permanent',
     release: item.starts > now ? 'later' : 'now',
     begin: local(item.starts > now ? item.starts : now + 86400),
@@ -62,7 +83,7 @@ function Dialog({ open, onClose, look, card }) {
   useEffect(() => { ref.current.showModal(); }, []);
   const painted = form.kind === 'backgrounds';
   const pictured = form.look === 'image';
-  const missing = editing && (painted || form.kind === 'weapons') && pictured && !upload && !item.picture;
+  const missing = editing && (painted || GEAR.includes(form.kind)) && pictured && !upload && !item.picture;
   const epoch = (value) => (value ? Math.floor(new Date(value).getTime() / 1000) : '');
   const later = form.sale !== 'removed' && form.release === 'later';
   const starts = later ? epoch(form.begin) : '';
@@ -112,12 +133,18 @@ function Dialog({ open, onClose, look, card }) {
         <input type="hidden" name="image" value={pictured ? upload : ''} />
         <div className="dialogbody">
         {preview && <div className="dialogpreview">{preview}</div>}
+        {editing && GEAR.includes(form.kind) && (
+          <div className="dialogpreview">
+            {item.thumb && !upload && <img src={item.thumb} alt="Current level cards" style={{ width: '100%' }} />}
+            {form.kind === 'weapons' ? <><span>Level card</span><PictureField width={800} height={340} onChange={setUpload} /></> : <LevelCards onChange={setUpload} />}
+          </div>
+        )}
         <div className="dialogfields">
         {editing && (
           <>
-            {!item.id && <label>Type<select value={form.kind} onChange={(e) => { setUpload(''); put({ kind: e.target.value, look: { backgrounds: 'colors', weapons: 'image' }[e.target.value] ?? 'none' }); }}><option value="backgrounds">Rank card background</option><option value="collectibles">Collectible</option><option value="weapons">Hunting weapon</option></select></label>}
+            {!item.id && <label>Type<select value={form.kind} onChange={(e) => { setUpload(''); put({ kind: e.target.value, look: { backgrounds: 'colors', weapons: 'image', kitchen: 'image' }[e.target.value] ?? 'none' }); }}><option value="backgrounds">Rank card background</option><option value="collectibles">Collectible</option><option value="weapons">Hunting weapon</option><option value="kitchen">Cooking or delivery tool</option></select></label>}
             <label>Name<input name="name" value={form.name} onChange={set('name')} readOnly={form.kind === 'weapons' && !!item.id} minLength={2} maxLength={40} required /></label>
-            <label>Description<input name="about" value={form.about} onChange={set('about')} maxLength={100} required /></label>
+            {form.kind !== 'kitchen' && <label>Description<input name="about" value={form.about} onChange={set('about')} maxLength={100} required /></label>}
             <label>Price in noodles<input name="price" type="number" min="1" max="10000000" value={form.price} onChange={set('price')} required /></label>
             {form.kind === 'weapons' && (
               <>
@@ -127,9 +154,17 @@ function Dialog({ open, onClose, look, card }) {
                   ))}
                   <label>Reach<select name="spread" value={form.spread} onChange={set('spread')}><option value={0}>Aimed square only</option><option value={1}>Neighbouring squares too</option></select></label>
                 </div>
-                <span>Level card</span>
-                {item.thumb && !upload && <img src={item.thumb} alt="Current level card" />}
-                <PictureField width={800} height={340} onChange={setUpload} />
+              </>
+            )}
+            {form.kind === 'kitchen' && (
+              <>
+                <input type="hidden" name="about" value={EFFECTS[form.effect ?? 'pot']} />
+                <label>Effect per level<select name="effect" value={form.effect ?? 'pot'} onChange={set('effect')}>{Object.entries(EFFECTS).map(([k, text]) => <option key={k} value={k}>{text}</option>)}</select></label>
+                <div className="pair">
+                  {[['price2', 'Level 2 price'], ['price3', 'Level 3 price'], ['uses', 'Level 1 uses'], ['level', 'Player level needed']].map(([key, text]) => (
+                    <label key={key}>{text}<input type="number" name={key} min={key === 'level' ? 0 : 1} value={form[key] ?? ''} onChange={set(key)} required /></label>
+                  ))}
+                </div>
               </>
             )}
             {painted && (
