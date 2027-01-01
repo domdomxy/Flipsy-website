@@ -1121,3 +1121,8 @@ li[data-state=scheduled] .badge { background:color-mix(in srgb,var(--accent) 16%
 .table .who .thumb { flex:none; width:4.5rem; }
 /* the cell's text rule was turning the icon box into a block, which left the icon off-centre */
 .table .who span.thumb:not(.art) { display:grid; place-items:center; margin:0; }
+
+.additem { position:relative; }
+.additem > div { position:absolute; right:0; top:calc(100% + var(--s1)); z-index:5; display:grid; min-width:13rem; padding:var(--s2); background:var(--panel); border:1px solid var(--line); border-radius:var(--r-card); box-shadow:0 1rem 2rem -1rem #0005; }
+.additem > div button { display:flex; align-items:center; gap:var(--s3); min-height:2.75rem; padding:var(--s2); border:0; border-radius:var(--r-button); background:none; color:var(--ink); font:inherit; font-weight:500; text-align:left; cursor:pointer; }
+.additem > div button:hover, .additem > div button:focus-visible { background:color-mix(in srgb,var(--ink) 7%,transparent); }

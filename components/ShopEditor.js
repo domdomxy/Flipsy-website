@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CookingPot, Crosshair, Bike, EyeOff, Frame, Gem, Hourglass, Image, Infinity as Forever, Plus, Trophy, X } from 'lucide-react';
+import { CookingPot, Crosshair, Bike, ChevronDown, EyeOff, Frame, Gem, Hourglass, Image, Infinity as Forever, Plus, Trophy, X } from 'lucide-react';
 import { shopDo } from '../lib/actions';
 import InfoTip from './InfoTip';
 import PictureField from './PictureField';
@@ -15,11 +15,30 @@ const STATES = { all: 'All', permanent: 'Permanent', limited: 'Limited time', sc
 const SIZE = 10;
 const GEAR = ['weapons', 'kitchen'];
 const NEW = { kitchen: 'New kitchen tool', delivery: 'New delivery item', weapons: 'New weapon' };
+
+// One button for the three kinds of gear. Closes on Escape or when focus leaves it.
+function AddMenu({ onPick }) {
+  const [shown, setShown] = useState(false);
+  return (
+    <div className="additem"
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setShown(false); }}
+      onKeyDown={(e) => { if (e.key === 'Escape') setShown(false); }}>
+      <button type="button" className="button" aria-expanded={shown} onClick={(e) => { e.currentTarget.focus(); setShown(!shown); }}><Plus size={18} aria-hidden="true" /> Add item <ChevronDown size={16} aria-hidden="true" /></button>
+      {shown && (
+        <div>
+          {[['kitchen', 'Kitchen tool', CookingPot], ['delivery', 'Delivery item', Bike], ['weapons', 'Weapon', Crosshair]].map(([kind, text, Icon]) => (
+            <button key={kind} type="button" onClick={(e) => { e.currentTarget.blur(); setShown(false); onPick(kind); }}><Icon size={18} aria-hidden="true" />{text}</button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 const EFFECTS = { pot: '+15% cooking pay', stove: '13% shorter cooldown', chopsticks: 'Better chance of rare dishes', wok: '+20% cooking XP', knife: '+10% cooking pay', charm: '+4% chance of double cooking pay' };
 const RIDES = { bag: '+10% delivery pay', ride: '8% shorter delivery wait', tip: '+5% chance of double delivery pay' };
 const ALL_EFFECTS = { ...EFFECTS, ...RIDES };
 // delivery items are stored as kitchen tools; only this page tells them apart
-const groupOf = (i) => (i.kind === 'kitchen' && (i.delivery || i.stats?.[0] in RIDES) ? 'delivery' : i.kind);
+const groupOf = (i) => (i.kind === 'kitchen' && (i.delivery || i.key === 'bag' || i.stats?.[0] in RIDES) ? 'delivery' : i.kind);
 
 // One card per level, sent as one tall picture
 function LevelCards({ count, onChange }) {
@@ -75,11 +94,12 @@ function Dialog({ open, onClose, look, card }) {
   const { item, editing } = open;
   const now = Date.now() / 1000;
   const [form, setForm] = useState(() => ({
-    shots: item.stats?.[0] ?? 3, accuracy: item.stats?.[1] ?? 60, spread: item.stats?.[2] ?? 0, lasts: item.stats?.[3] ?? 10, level: item.stats?.[4] ?? 0,
+    shots: item.stats?.[0] ?? 3, accuracy: item.stats?.[1] ?? 60, spread: item.stats?.[2] ?? 0, level: item.stats?.[4] ?? 0,
     ...item,
-    ...(item.kind === 'kitchen' && item.stats && { effect: item.stats[0], uses: item.stats[2], level: item.stats[3] }),
-    levels: item.stats ? ((item.kind === 'kitchen' ? item.stats[1] : item.stats[5])?.length ?? 0) + 1 : item.id ? 1 : 3,
-    prices: [...((item.kind === 'kitchen' ? item.stats?.[1] : item.stats?.[5]) ?? [])],
+    ...(item.kind === 'kitchen' && item.stats && { effect: item.stats[0], level: item.stats[3] }),
+    levels: item.uses?.length ?? (item.id ? 1 : 3),
+    prices: [...(item.prices ?? [])],
+    uses: [...(item.uses ?? [])],
     pattern: item.pattern === 'image' ? 'none' : item.pattern,
     look: item.picture || GEAR.includes(item.kind) ? 'image' : item.kind === 'backgrounds' ? 'colors' : 'none',
     sale: item.until != null && item.until <= now ? 'removed' : item.until != null ? 'limited' : 'permanent',
@@ -99,7 +119,25 @@ function Dialog({ open, onClose, look, card }) {
   const rides = groupOf(item) === 'delivery';
   const effects = rides ? RIDES : EFFECTS;
   const effect = form.effect ?? Object.keys(effects)[0];
-  const resized = !!item.id && GEAR.includes(form.kind) && Number(form.levels) !== (((form.kind === 'kitchen' ? item.stats?.[1] : item.stats?.[5])?.length ?? 0) + 1);
+  const resized = !!item.id && GEAR.includes(form.kind) && Number(form.levels) !== (item.uses?.length ?? 1);
+  const unit = form.kind === 'weapons' ? 'hunts' : rides ? 'deliveries' : 'dishes';
+  // new gear, or gear the bot has sent level details for
+  const levelled = GEAR.includes(form.kind) && (!item.key || !!item.uses);
+  const row = (key, i, value) => { const next = [...form[key]]; next[i] = value; put({ [key]: next }); };
+  const usual = (i) => (form.uses[i] ?? (form.kind === 'weapons' ? 10 : rides ? 30 : 150));
+  const levelFields = levelled && (
+    <>
+      <label>Number of levels<select name="levels" value={form.levels} onChange={(e) => { setUpload(''); put({ levels: Number(e.target.value) }); }}>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}</select></label>
+      <input type="hidden" name="prices" value={form.prices.slice(0, form.levels - 1).join(',')} />
+      <input type="hidden" name="uses" value={Array.from({ length: form.levels }, (_, i) => usual(i)).join(',')} />
+      {Array.from({ length: form.levels }, (_, i) => (
+        <div className="pair" key={i}>
+          {i > 0 && <label>Level {i + 1} price<input type="number" min="1" max="10000000" required value={form.prices[i - 1] ?? ''} onChange={(e) => row('prices', i - 1, e.target.value)} /></label>}
+          <label>Level {i + 1} uses ({unit})<input type="number" min="1" max="1000" required value={usual(i)} onChange={(e) => row('uses', i, e.target.value)} /></label>
+        </div>
+      ))}
+    </>
+  );
   const pictured = form.look === 'image';
   const missing = editing && (painted || GEAR.includes(form.kind)) && pictured && !upload && (!item.picture || resized);
   const epoch = (value) => (value ? Math.floor(new Date(value).getTime() / 1000) : '');
@@ -170,6 +208,7 @@ function Dialog({ open, onClose, look, card }) {
             {form.kind !== 'weapons' && <label>Name<input name="name" value={form.name} onChange={set('name')} minLength={2} maxLength={40} required /></label>}
             {form.kind !== 'kitchen' && <label>Description<input name="about" value={form.about} onChange={set('about')} maxLength={100} required /></label>}
             <label>{form.kind === 'kitchen' ? 'Level 1 price' : 'Price'}<input name="price" type="number" min="1" max="10000000" value={form.price} onChange={set('price')} required /></label>
+            {levelFields}
           </>
         )}
         {editing && (
@@ -181,7 +220,7 @@ function Dialog({ open, onClose, look, card }) {
             {form.kind === 'weapons' && (
               <>
                 <div className="pair">
-                  {[['shots', 'Shots', 1, 6], ['accuracy', 'Hit chance %', 10, 95], ['lasts', 'Lasts (hunts)', 1, 500], ['level', 'Level needed', 0, 100]].map(([key, text, min, max]) => (
+                  {[['shots', 'Shots', 1, 6], ['accuracy', 'Hit chance %', 10, 95], ['level', 'Player level needed', 0, 100]].map(([key, text, min, max]) => (
                     <label key={key}>{text}<input type="number" name={key} min={min} max={max} value={form[key]} onChange={set(key)} required /></label>
                   ))}
                   <label>Reach<select name="spread" value={form.spread} onChange={set('spread')}><option value={0}>Aimed square only</option><option value={1}>Neighbouring squares too</option></select></label>
@@ -193,26 +232,13 @@ function Dialog({ open, onClose, look, card }) {
                 <input type="hidden" name="about" value={ALL_EFFECTS[effect]} />
                 <label>Effect per level<select name="effect" value={effect} onChange={set('effect')}>{Object.entries(effects).map(([k, text]) => <option key={k} value={k}>{text}</option>)}</select></label>
                 <div className="pair">
-                  {[['uses', 'Level 1 uses', 1, 1000], ['level', 'Player level needed', 0, 100]].map(([key, text, min, max]) => (
+                  {[['level', 'Player level needed', 0, 100]].map(([key, text, min, max]) => (
                     <label key={key}>{text}<input type="number" name={key} min={min} max={max} value={form[key] ?? ''} onChange={set(key)} required /></label>
                   ))}
                 </div>
               </>
             )}
-            {GEAR.includes(form.kind) && (
-              <>
-                <label>Number of levels<select name="levels" value={form.levels} onChange={(e) => { setUpload(''); put({ levels: Number(e.target.value) }); }}>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}</select></label>
-                <input type="hidden" name="prices" value={form.prices.slice(0, form.levels - 1).join(',')} />
-                {form.levels > 1 && (
-                  <div className="pair">
-                    {Array.from({ length: form.levels - 1 }, (_, i) => (
-                      <label key={i}>Level {i + 2} price<input type="number" min="1" max="10000000" required value={form.prices[i] ?? ''}
-                        onChange={(e) => { const prices = [...form.prices]; prices[i] = e.target.value; put({ prices }); }} /></label>
-                    ))}
-                  </div>
-                )}
-              </>
-            )}
+            {levelFields}
             {painted && (
               <fieldset className="choice two">
                 <legend>Background</legend>
@@ -331,9 +357,9 @@ export default function ShopEditor({ items: everything, looks, art, section }) {
             </select>
             <select aria-label="Sort by" value={sort} onChange={change(setSort)}>{Object.entries(SORTS).map(([k, name]) => <option key={k} value={k}>{name}</option>)}</select>
             {filtered && <button type="button" className="button ghost" onClick={clear}>Clear filters</button>}
-            {(section === 'gear' ? ['kitchen', 'delivery', 'weapons'] : ['backgrounds']).map((kind, n) => (
-              <button key={kind} type="button" className={n ? 'button ghost' : 'button'} aria-haspopup="dialog" onClick={() => setOpen({ item: { ...BLANK, kind: kind === 'delivery' ? 'kitchen' : kind, delivery: kind === 'delivery' }, editing: true })}><Plus size={18} aria-hidden="true" /> {NEW[kind] ?? 'New item'}</button>
-            ))}
+            {section === 'gear'
+              ? <AddMenu onPick={(kind) => setOpen({ item: { ...BLANK, kind: kind === 'delivery' ? 'kitchen' : kind, delivery: kind === 'delivery' }, editing: true })} />
+              : <button type="button" className="button" aria-haspopup="dialog" onClick={() => setOpen({ item: BLANK, editing: true })}><Plus size={18} aria-hidden="true" /> New item</button>}
           </div>
           <div className="card table shoptable">
             <table>
