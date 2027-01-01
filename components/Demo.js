@@ -9,6 +9,9 @@ const SCENES = {
   moderation: ['mod', '!timeout @spammer 10m Spamming', 'spammer is timed out.', [['Length', '10 minutes'], ['Reason', 'Spamming']]],
   tickets: ['nour', '!ticket', 'Here are your open tickets.', [['Open', 'Ticket 12'], ['Need help?', 'Press Open a ticket']]],
   utility: ['adam', '!remind 2h Check the oven', 'Reminder saved.', [['In', '2 hours'], ['About', 'Check the oven']]],
+  economy: ['lina', '!daily', 'You claimed your daily noodles.', [['Streak', '3 days'], ['Next claim', 'Tomorrow']]],
+  voice: ['sam', '!vc lock', 'Your voice channel is locked.', [['Channel', 'sam’s room'], ['New joins', 'Blocked']]],
+  fun: ['adam', '!hug @lina', 'adam gives lina a warm hug. 🤗', []],
 };
 
 export default function Demo() {
@@ -26,7 +29,7 @@ export default function Demo() {
         <Message name={user} bot={false}><p>{command}</p></Message>
         <Message>
           <p>{reply}</p>
-          <dl className="card-reply">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          {rows.length > 0 && <dl className="card-reply">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
         </Message>
         <p className="composer" aria-hidden="true">Message #{tab}</p>
       </Chat>

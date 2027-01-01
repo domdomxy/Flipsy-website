@@ -11,7 +11,7 @@ export const metadata = { title: { default: 'Flipsy', template: '%s · Flipsy' }
 const initTheme = `try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}`;
 
 const FOOTER = [
-  ['Product', [['Features', '/#features'], ['Commands list', '/commands'], ['Dashboard', '/dashboard'], ['Add to Discord', invite()]]],
+  ['Product', [['Features', '/#features'], ['Commands list', '/commands'], ['TagScript docs', '/docs'], ['Dashboard', '/dashboard'], ['Add to Discord', invite()]]],
   ['Resources', [['Support server', SUPPORT], ['About', '/about'], ['Status', '/status'], ['Bot source code', 'https://github.com/domdomxy/Flipsy'], ['Website source code', 'https://github.com/domdomxy/Flipsy-website'], ['Report a website problem', '/report-issue']]],
   ['Legal', [['Terms of use', '/terms'], ['Privacy', '/privacy'], ['Copyright', '/copyright']]],
 ];

@@ -67,3 +67,6 @@ main.home .faq details[open] { border-color:color-mix(in srgb,var(--accent) 45%,
   .live dl { gap:.5rem; }
 }
 @media (max-width:40rem) { .live dl { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.bento .full { grid-column:1 / -1; }
+.bento code { overflow-wrap:anywhere; }
