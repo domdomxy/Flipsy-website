@@ -1288,10 +1288,11 @@
   "name": "pot",
   "category": "economy",
   "description": "Start a midnight pot and cook for a customer together.",
-  "usage": "",
+  "usage": "[minimum] [maximum]",
   "permissions": "Manage Messages, Manage Server or Timeout Members",
   "examples": [
-   "{prefix}pot"
+   "{prefix}pot",
+   "{prefix}pot 3000 6000"
   ],
   "aliases": [
    "pt",
