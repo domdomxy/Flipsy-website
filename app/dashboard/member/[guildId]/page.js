@@ -55,7 +55,7 @@ export default async function Page({ params, searchParams }) {
       {!mine ? <p>Flipsy hasn’t shared your information yet. Try again shortly.</p> : (
         <div className="facts">
           <section className="card">
-            <h2>Level progress<InfoTip text="You earn XP by chatting. A full bar takes you to the next level." /></h2>
+            <h2>Level progress<InfoTip text="You earn XP by chatting, at most once a minute. A full bar takes you to the next level." /></h2>
             {mine.rank ? (
               <>
                 <progress value={mine.rank.xp} max={mine.rank.needed} aria-label="XP towards the next level" />

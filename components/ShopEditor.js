@@ -34,7 +34,7 @@ function AddMenu({ onPick }) {
     </div>
   );
 }
-const EFFECTS = { pot: '+15% cooking pay', stove: '13% shorter cooldown', chopsticks: 'Better chance of rare dishes', wok: '+20% cooking XP', knife: '+10% cooking pay', charm: '+4% chance of double cooking pay' };
+const EFFECTS = { pot: '+10% cooking pay', stove: '13% shorter cooldown', chopsticks: 'Better chance of rare dishes', wok: '+20% cooking XP', knife: '+8% cooking pay', charm: '+6% chance of double cooking pay' };
 const RIDES = { bag: '+10% delivery pay', ride: '8% shorter delivery wait', tip: '+5% chance of double delivery pay' };
 const ALL_EFFECTS = { ...EFFECTS, ...RIDES };
 // delivery items are stored as kitchen tools; only this page tells them apart
