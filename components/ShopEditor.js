@@ -100,6 +100,7 @@ function Dialog({ open, onClose, look, card }) {
     levels: item.uses?.length ?? (item.id ? 1 : 3),
     prices: [...(item.prices ?? [])],
     uses: [...(item.uses ?? [])],
+    art: '',
     pattern: item.pattern === 'image' ? 'none' : item.pattern,
     look: item.picture || GEAR.includes(item.kind) ? 'image' : item.kind === 'backgrounds' ? 'colors' : 'none',
     sale: item.until != null && item.until <= now ? 'removed' : item.until != null ? 'limited' : 'permanent',
@@ -186,6 +187,7 @@ function Dialog({ open, onClose, look, card }) {
         <input type="hidden" name="release" value={form.release} />
         <input type="hidden" name="look" value={form.look} />
         <input type="hidden" name="image" value={pictured ? upload : ''} />
+        <input type="hidden" name="art" value={form.art === 'original' ? 'original' : ''} />
         <div className="dialogbody">
         {preview && <div className="dialogpreview">{preview}</div>}
         {!editing && GEAR.includes(form.kind) && (
@@ -194,6 +196,13 @@ function Dialog({ open, onClose, look, card }) {
             <b>{form.name}</b>
             <small>{form.about}</small>
             <span className="button" aria-hidden="true">Buy for {coins(Number(form.price || 0))}</span>
+            {levelled && item.key && (
+              <>
+                {form.art !== 'original' && <LevelCards count={Number(form.levels)} onChange={setUpload} />}
+                <small>{form.art === 'original' ? 'Saving brings back the original drawing.' : `To replace the art, add all ${form.levels} cards.`}</small>
+                {item.art && <label><input type="checkbox" name="art-choice" checked={form.art === 'original'} onChange={(e) => { setUpload(''); put({ art: e.target.checked ? 'original' : '' }); }} /> Use the original drawing</label>}
+              </>
+            )}
           </div>
         )}
         {editing && GEAR.includes(form.kind) && (
