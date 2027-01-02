@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Lock, Search, Copy, Check } from 'lucide-react';
+import { withMentions } from '../../components/Mentions';
 import commands from '../../data/commands.json';
 import { Chat, Message } from '../../components/Preview';
 import './commands.css';
@@ -84,7 +85,7 @@ function Detail({ command }) {
               {examples.map((e, i) => <button key={e} type="button" aria-pressed={i === example} onClick={() => setExample(i)}>{e}</button>)}
             </div>
           )}
-          <Chat channel="general"><Message name="mira" bot={false}><p>{examples[example]}</p></Message></Chat>
+          <Chat channel="general"><Message name="mira" bot={false}><p>{withMentions(examples[example])}</p></Message></Chat>
         </>
       )}
 

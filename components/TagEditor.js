@@ -37,7 +37,7 @@ export default function TagEditor({ guild, tag = BLANK }) {
             <Variables />
           </>
         );
-        return embed ? <EmbedFields value={look} onChange={setLook}>{body}</EmbedFields> : body;
+        return embed ? <EmbedFields value={look} onChange={setLook} description={value.content} onDescription={(content) => setValue((v) => ({ ...v, content }))}>{body}</EmbedFields> : body;
       })()}
       <LinkButtons value={buttons} onChange={setButtons} />
 

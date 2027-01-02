@@ -86,7 +86,7 @@ export default function GreetingEditor({ guild, kind, command, saved, channels, 
               <Variables only={['user', 'username', 'server', 'membercount', 'channel']} />
             </>
           );
-          return embed ? <EmbedFields value={look} onChange={setLook}>{body}</EmbedFields> : body;
+          return embed ? <EmbedFields value={look} onChange={setLook} description={content} onDescription={setContent}>{body}</EmbedFields> : body;
         })()}
         {kind === 'dm' && <LinkButtons value={buttons} onChange={setButtons} />}
       </div>

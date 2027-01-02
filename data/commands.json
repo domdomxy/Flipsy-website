@@ -963,6 +963,25 @@
   ]
  },
  {
+  "name": "message source",
+  "category": "utility",
+  "description": "Get a message's embed as JSON.",
+  "usage": "<link or ID> (or reply to the message)",
+  "permissions": "Manage Server",
+  "examples": [
+   "{prefix}message source 123456789012345678"
+  ],
+  "aliases": [],
+  "slash": [
+   {
+    "name": "link",
+    "required": false,
+    "type": "string",
+    "about": "Message link or ID"
+   }
+  ]
+ },
+ {
   "name": "trigger",
   "category": "utility",
   "description": "List the react and reply triggers.",

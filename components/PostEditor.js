@@ -90,7 +90,7 @@ export default function PostEditor({ guild, channels }) {
               <Variables only={VARIABLES} />
             </>
           );
-          return embed ? <EmbedFields value={look} onChange={setLook}>{body}</EmbedFields> : body;
+          return embed ? <EmbedFields value={look} onChange={setLook} description={content} onDescription={setContent} max={4096}>{body}</EmbedFields> : body;
         })()}
       </div>
       <div className="previewpane">

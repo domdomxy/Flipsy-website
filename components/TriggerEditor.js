@@ -60,7 +60,7 @@ export default function TriggerEditor({ guild, trigger, tags, emojis }) {
         return t.kind !== 'embed' ? body : (
           <>
             <AboveField value={look} onChange={setLook} />
-            <EmbedFields value={look} onChange={setLook}>{body}</EmbedFields>
+            <EmbedFields value={look} onChange={setLook} description={t.value} onDescription={(value) => change({ value })}>{body}</EmbedFields>
           </>
         );
       })()}

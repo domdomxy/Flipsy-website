@@ -30,7 +30,7 @@ export function PanelEditor({ guild, panel = {}, channels }) {
         <label>Button text<input name="button" value={button} maxLength={80} placeholder="Open a ticket" onChange={(e) => setButton(e.target.value)} /></label>
       </div>
       <AboveField value={embed} onChange={setEmbed} />
-      <EmbedFields value={embed} onChange={setEmbed}>
+      <EmbedFields value={embed} onChange={setEmbed} description={description} onDescription={setDescription}>
         <label>Message<textarea name="description" value={description} maxLength={2000} placeholder="Open a private ticket to talk with our staff." onChange={(e) => setDescription(e.target.value)} /></label>
         <Variables only={PANEL} />
       </EmbedFields>
@@ -71,7 +71,7 @@ export function TopicEditor({ guild, topic }) {
       </div>
       <AboveField value={embed} onChange={setEmbed} />
       <label className="toggle">Members can open a ticket<input type="checkbox" role="switch" name="tickets" checked={tickets} onChange={(e) => setTickets(e.target.checked)} /></label>
-      <EmbedFields value={embed} onChange={setEmbed}>
+      <EmbedFields value={embed} onChange={setEmbed} description={answer} onDescription={setAnswer} max={4000}>
         <label>Information shown when picked<textarea name="answer" value={answer} required={!tickets} maxLength={4000} onChange={(e) => setAnswer(e.target.value)} /></label>
         <Variables />
       </EmbedFields>

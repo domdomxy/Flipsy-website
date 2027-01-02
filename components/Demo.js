@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Chat, Message } from './Preview';
+import { withMentions } from './Mentions';
 
 // Each reply mirrors what the bot really sends: its wording, colors, buttons and the rank card it draws
 const COIN = <img className="coin" src="https://cdn.discordapp.com/emojis/1586467132043034774.png" alt="🪙" />;
@@ -67,7 +68,7 @@ export default function Demo() {
         ))}
       </div>
       <Chat channel={tab}>
-        <Message name={user} bot={false}><p>{command}</p></Message>
+        <Message name={user} bot={false}><p>{withMentions(command)}</p></Message>
         <Message>{reply}</Message>
         <p className="composer" aria-hidden="true">Message #{tab}</p>
       </Chat>

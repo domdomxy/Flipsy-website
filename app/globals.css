@@ -301,6 +301,7 @@ input[role="switch"]:disabled { opacity:.5; cursor:not-allowed; }
 .message b { color:#f2f3f5; font-weight:600; }
 .message time { color:#949ba4; font-size:.75rem; margin-left:var(--s1); }
 .preview .mention { padding:0 .125rem; border-radius:3px; background:#5865f24d; color:#c9cdfb; font-weight:500; }
+.preview .mention[style] { background:color-mix(in srgb,var(--mention) 10%,transparent); color:var(--mention); }
 .preview .embed { max-width:27rem; border-radius:4px; font-size:.875rem; }
 .window .preview { border:0; border-radius:0; box-shadow:none; }
 .window .messages { min-height:12rem; }
@@ -1126,3 +1127,5 @@ li[data-state=scheduled] .badge { background:color-mix(in srgb,var(--accent) 16%
 .additem > div { position:absolute; right:0; top:calc(100% + var(--s1)); z-index:5; display:grid; min-width:13rem; padding:var(--s2); background:var(--panel); border:1px solid var(--line); border-radius:var(--r-card); box-shadow:0 1rem 2rem -1rem #0005; }
 .additem > div button { display:flex; align-items:center; gap:var(--s3); min-height:2.75rem; padding:var(--s2); border:0; border-radius:var(--r-button); background:none; color:var(--ink); font:inherit; font-weight:500; text-align:left; cursor:pointer; }
 .additem > div button:hover, .additem > div button:focus-visible { background:color-mix(in srgb,var(--ink) 7%,transparent); }
+
+.editor textarea.jsonbox { font-family:ui-monospace,monospace; font-size:.8125rem; white-space:pre; }

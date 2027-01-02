@@ -1,4 +1,6 @@
 // The embed builder shared by the tag, trigger, ticket panel and category editors
+import EmbedJson from './EmbedJson';
+
 const isLink = (key) => ['url', 'authoricon', 'thumbnail', 'image', 'footericon'].includes(key);
 
 export const embedState = (options = {}, title = '') => ({
@@ -14,7 +16,7 @@ export function AboveField({ value, onChange }) {
 }
 
 // children is the description box, so it sits right above the fields
-export default function EmbedFields({ value, onChange, children }) {
+export default function EmbedFields({ value, onChange, description, onDescription, max = 2000, children }) {
   const set = (next) => onChange({ ...value, ...next });
   const setField = (i, next) => set({ fields: value.fields.map((f, j) => (j === i ? { ...f, ...next } : f)) });
   const text = (key, label, max = 256) => (
@@ -49,6 +51,7 @@ export default function EmbedFields({ value, onChange, children }) {
       {part('Images', <>{text('thumbnail', 'Thumbnail URL (top right)')}{text('image', 'Large image URL (bottom)')}</>)}
       {part('Footer', <>{text('footer', 'Footer text', 200)}{text('footericon', 'Footer image URL')}</>)}
       <section className="part"><div><label>Side colour<input type="color" name="color" value={`#${value.color.replace('#', '')}`} onChange={(e) => set({ color: e.target.value.slice(1) })} /></label></div></section>
+      <EmbedJson value={value} description={description} max={max} onLoad={(made) => { set(made.look); onDescription(made.description); }} />
     </div>
   );
 }
